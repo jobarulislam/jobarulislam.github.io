@@ -21,6 +21,7 @@
         <a href="#interests">Interests</a>
         <a href="#education">Education</a>
         <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#learning">Learning</a>
         <a href="#career">Career</a>
@@ -43,6 +44,7 @@
         <p class="lead">Final-year CSE student at American International University-Bangladesh (AIUB), Dhaka.
           I build web applications, break and secure systems, and research post-quantum cryptography.</p>
         <p class="status">● Available for internship from January 2027</p>
+        <p class="news">🎉 Paper accepted for <strong>oral presentation</strong> at ICCIT 2026 · <a href="#publications">details</a></p>
         <div class="btns">
           <a class="btn primary" href="cv.pdf" target="_blank">Download CV</a>
           <a class="btn" href="#contact">Get in touch</a>
@@ -57,8 +59,10 @@
         <strong>building software</strong> and <strong>securing systems</strong>. I build web apps with JavaScript,
         PHP and MySQL, practise competitive programming in C/C++, and have hands-on experience in penetration testing,
         network reconnaissance and web application security.</p>
-      <p>For my undergraduate thesis I'm working on <strong>post-quantum cryptography</strong>: how the new NIST
-        standards perform across different kinds of devices, from small IoT boards to servers.</p>
+      <p>My research spans <strong>machine learning for system reliability</strong> and <strong>applied
+        cryptography</strong>. Our work on label-free drift adaptation for log anomaly detection was accepted for
+        oral presentation at ICCIT 2026, and for my undergraduate thesis I'm working on <strong>post-quantum
+        cryptography</strong>: how the new NIST standards perform across devices, from small IoT boards to servers.</p>
       <p>Outside the lab I volunteer with the Bangladesh Red Crescent Society and have a long-standing love for theatre
         and visual storytelling. I'm looking for an internship in <strong>software development</strong>,
         <strong>cybersecurity</strong> or <strong>networking</strong>.</p>
@@ -68,6 +72,7 @@
     <section id="interests" class="wrap">
       <h2>Academic &amp; Research Interests</h2>
       <div class="tags">
+        <span>Log Anomaly Detection</span><span>Concept Drift &amp; Adaptive ML</span><span>Explainable AI</span>
         <span>Post-Quantum Cryptography</span><span>Lightweight Cryptography</span><span>IoT Security</span>
         <span>Penetration Testing</span><span>Web Application Security</span><span>Computer Networks</span>
         <span>Software Development</span><span>Machine Learning</span>
@@ -94,6 +99,21 @@
       <h2>Research</h2>
       <div class="cards">
         <article class="card wide">
+          <span class="badge">ICCIT 2026 · Accepted (Oral)</span>
+          <h3>Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection</h3>
+          <p>System logs change as software is patched and hardware replaced, so anomaly detectors trained on old data
+            quietly lose accuracy. Existing adaptive methods need immediate ground-truth labels, which real deployments
+            don't have. We present a detector that spots drift from the input stream alone and explains
+            <em>which log templates</em> caused it.</p>
+          <ul class="list results">
+            <li><strong>BGL:</strong> recall raised from 0.534 to 0.696 with precision held at 1.000; drift detected
+              ~3 days earlier than an error-driven detector given immediate labels</li>
+            <li><strong>HDFS:</strong> zero false alarms across 172,519 blocks</li>
+            <li>Seven months of adaptation in under 3 CPU-seconds, with no GPU at any stage</li>
+          </ul>
+          <p class="meta">Log Anomaly Detection · Concept Drift · Explainability · BGL · HDFS</p>
+        </article>
+        <article class="card wide">
           <span class="badge">Undergraduate Thesis · Ongoing</span>
           <h3>Hardware-Independent, Reproducible Benchmarking of NIST Post-Quantum KEMs and Signatures Across Device Classes</h3>
           <p>Quantum computers threaten today's public-key cryptography, and NIST has standardised replacements
@@ -104,11 +124,32 @@
           <p class="meta">ML-KEM · HQC · ML-DSA · Falcon · IoT · Benchmarking · Reproducibility</p>
         </article>
       </div>
-      <h3>Publications</h3>
-      <ul class="list">
+    </section>
+
+    <!-- PUBLICATIONS & CONFERENCES -->
+    <section id="publications" class="wrap">
+      <h2>Publications &amp; Conferences</h2>
+      <h3>Conference papers</h3>
+      <ol class="pubs">
+        <li>Md. Fahad Islam Togor, Md. Jobayed Hazary, <strong>Md. Jobarul Islam</strong>, Mehedy Sazzat, and
+          Nahar Sultana. “Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection.”
+          In <em>Proceedings of the 29th International Conference on Computer and Information Technology (ICCIT 2026)</em>.
+          <span class="badge">Accepted · Oral</span></li>
+      </ol>
+      <h3>In preparation</h3>
+      <ol class="pubs">
         <li><strong>Md Jobarul Islam</strong> et al. “Hardware-Independent, Reproducible Benchmarking of NIST
           Post-Quantum KEMs and Signatures Across Device Classes.” <em>Manuscript in preparation.</em></li>
-      </ul>
+      </ol>
+      <h3>Conferences</h3>
+      <div class="timeline">
+        <article>
+          <span class="date">2026</span>
+          <h3>29th International Conference on Computer and Information Technology (ICCIT 2026)</h3>
+          <p class="sub">Co-author · Oral presentation (in person)</p>
+          <p>Paper: “Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection.”</p>
+        </article>
+      </div>
     </section>
 
     <!-- PROJECTS -->

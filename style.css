@@ -105,3 +105,6 @@ section p + p { margin-top: 12px; }
 .skills h4 { font-size: 14px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
 .mail { margin-top: 16px; color: var(--muted); font-size: 15px; }
 #projects .card h3 { margin-top: 0; }
+.news { font-size: 15px; margin-top: 6px; color: var(--text); }
+.results { margin-top: 10px; font-size: 15px; }
+.pubs .badge { margin-left: 6px; white-space: nowrap; }
