@@ -3,32 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Md Jobarul Islam — Portfolio</title>
-  <meta name="description" content="Md Jobarul Islam — final-year CSE student at AIUB. Software development, cybersecurity, networking and post-quantum cryptography research.">
+  <title>Md Jobarul Islam — Cybersecurity, Networking &amp; Competitive Programming</title>
+  <meta name="description" content="Md Jobarul Islam: final-year CSE student at AIUB majoring in Cybersecurity & Networking. Ethical hacking, competitive programming and published research.">
   <meta property="og:title" content="Md Jobarul Islam — Portfolio">
-  <meta property="og:description" content="Software Developer • Cybersecurity & Networking • Post-Quantum Cryptography research">
+  <meta property="og:description" content="Cybersecurity & Networking • Competitive Programmer • Researcher">
   <meta property="og:image" content="https://jobarulislam.github.io/photo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- floating doodles -->
+  <div class="doodles" aria-hidden="true">
+    <span style="top:12%;left:4%">🔐</span><span style="top:30%;right:5%">🛡️</span>
+    <span style="top:55%;left:2%">🐞</span><span style="top:72%;right:3%">📡</span>
+    <span style="top:88%;left:6%">⚡</span><span style="top:45%;right:2%">🧠</span>
+  </div>
+
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="#top" class="logo">MJI</a>
+      <a href="#top" class="logo"><span class="logo-bracket">&lt;</span>MJI<span class="logo-bracket">/&gt;</span></a>
       <nav id="menu">
         <a href="#about">About</a>
-        <a href="#interests">Interests</a>
-        <a href="#education">Education</a>
         <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
+        <a href="#publications">Papers</a>
         <a href="#projects">Projects</a>
-        <a href="#learning">Learning</a>
-        <a href="#career">Career</a>
+        <a href="#cp">CP</a>
+        <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button id="theme" aria-label="Toggle dark mode">◐</button>
+        <button id="theme" title="Switch theme: light → dark → hacker">🌞</button>
         <button id="burger" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -37,70 +43,81 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero wrap">
-      <img class="avatar" src="photo.jpg" alt="Md Jobarul Islam" onerror="this.style.display='none'">
-      <div>
-        <p class="eyebrow">Software Developer · Cybersecurity &amp; Networking</p>
+      <div class="hero-text">
+        <p class="hello">👋 Hi there, I'm</p>
         <h1>Md Jobarul Islam</h1>
-        <p class="lead">Final-year CSE student at American International University-Bangladesh (AIUB), Dhaka.
-          I build web applications, break and secure systems, and research post-quantum cryptography.</p>
-        <p class="status">● Available for internship from January 2027</p>
-        <p class="news">🎉 2 conference papers accepted: <strong>ICCIT 2026 (Oral)</strong> and <strong>IEEE COMPAS 2025</strong> · <a href="#publications">details</a></p>
+        <p class="role">I'm a <span id="typed" class="typed">Cybersecurity Enthusiast</span><span class="caret">|</span></p>
+        <p class="lead">Final-year CSE student at <strong>AIUB</strong> majoring in <mark>Cybersecurity &amp; Networking</mark>.
+          I break things to make them safer, solve problems for fun, and publish research along the way.</p>
+        <p class="status"><span class="pulse"></span> Open to internships from January 2027</p>
         <div class="btns">
-          <a class="btn primary" href="cv.pdf" target="_blank">Download CV</a>
-          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn primary" href="cv.pdf" target="_blank">📄 Download CV</a>
+          <a class="btn" href="#contact">✉️ Say hello</a>
         </div>
+      </div>
+      <div class="hero-art">
+        <div class="sticker">
+          <img src="photo.jpg" alt="Md Jobarul Islam" onerror="this.parentElement.style.display='none'">
+          <span class="tag t1">🛡️ CEH-trained</span>
+          <span class="tag t2">🏆 2 papers accepted</span>
+        </div>
+        <div class="terminal" aria-label="Terminal animation">
+          <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span></div>
+          <pre id="term"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="wrap stats-wrap">
+      <div class="stats">
+        <div class="stat c1"><b data-count="2">0</b><span>papers accepted</span></div>
+        <div class="stat c2"><b data-count="50" data-suffix="+">0</b><span>problems solved</span></div>
+        <div class="stat c3"><b data-count="30" data-suffix="+">0</b><span>GitHub repos</span></div>
+        <div class="stat c4"><b data-count="6">0</b><span>certifications</span></div>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="wrap">
-      <h2>About Me</h2>
-      <p>I'm a final-year Computer Science &amp; Engineering student at AIUB who enjoys both
-        <strong>building software</strong> and <strong>securing systems</strong>. I build web apps with JavaScript,
-        PHP and MySQL, practise competitive programming in C/C++, and have hands-on experience in penetration testing,
-        network reconnaissance and web application security.</p>
-      <p>My research spans <strong>machine learning for system reliability</strong> and <strong>applied
-        cryptography</strong>. Our work on label-free drift adaptation for log anomaly detection was accepted for
-        oral presentation at ICCIT 2026, our IoT smart-parking system SmartParkX was published at IEEE COMPAS 2025,
-        and for my undergraduate thesis I'm working on <strong>post-quantum
-        cryptography</strong>: how the new NIST standards perform across devices, from small IoT boards to servers.</p>
-      <p>Outside the lab I volunteer with the Bangladesh Red Crescent Society and have a long-standing love for theatre
-        and visual storytelling. I'm looking for an internship in <strong>software development</strong>,
-        <strong>cybersecurity</strong> or <strong>networking</strong>.</p>
-    </section>
-
-    <!-- INTERESTS -->
-    <section id="interests" class="wrap">
-      <h2>Academic &amp; Research Interests</h2>
-      <div class="tags">
-        <span>Log Anomaly Detection</span><span>Concept Drift &amp; Adaptive ML</span><span>Explainable AI</span>
-        <span>Post-Quantum Cryptography</span><span>Lightweight Cryptography</span><span>IoT Security</span><span>IoT &amp; Embedded Systems</span>
-        <span>Penetration Testing</span><span>Web Application Security</span><span>Computer Networks</span>
-        <span>Software Development</span><span>Machine Learning</span>
+      <h2><span class="num">01</span> About me <span class="emoji">🧑‍💻</span></h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm a final-year Computer Science &amp; Engineering student at <strong>American International
+            University-Bangladesh (AIUB)</strong>, majoring in <strong>Cybersecurity &amp; Networking</strong>.
+            I completed a CEH-track ethical hacking course at Creative IT Institute and have hands-on experience in
+            penetration testing, network reconnaissance and web application security.</p>
+          <p>I'm also a <strong>competitive programmer</strong> in training. I'm working through Phitron's CP course
+            (C and C++ done, Python next) and solving problems on Codeforces and HackerRank.</p>
+          <p>On the research side, I work on <strong>ML for system reliability</strong> and <strong>applied
+            cryptography</strong>: a paper accepted for oral presentation at ICCIT 2026, a paper at IEEE COMPAS 2025,
+            and a thesis on post-quantum cryptography.</p>
+        </div>
+        <div class="card fun">
+          <h3>🎲 Fun facts</h3>
+          <ul class="facts">
+            <li>🎭 Theatre artist &amp; organizational secretary</li>
+            <li>🎬 Assistant director at a visual production house</li>
+            <li>🩸 Red Crescent volunteer</li>
+            <li>🦖 Rebuilt the T-Rex Run game in Pygame</li>
+            <li>🐧 Lives in Kali Linux most days</li>
+          </ul>
+        </div>
       </div>
-      <h3>Beyond academics</h3>
-      <p>Theatre and acting, film direction, volunteering and community work, and competitive programming.</p>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="wrap">
-      <h2>Education</h2>
-      <div class="timeline">
-        <article>
-          <span class="date">2022 — Present</span>
-          <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-          <p class="sub">American International University-Bangladesh (AIUB), Dhaka</p>
-          <p>Thesis area: Post-Quantum Cryptography: benchmarking NIST PQC algorithms across device classes.</p>
-        </article>
+      <h3>What I'm into</h3>
+      <div class="tags">
+        <span>🔐 Penetration Testing</span><span>🌐 Network Security</span><span>🕵️ OSINT</span>
+        <span>🧮 Competitive Programming</span><span>🔑 Post-Quantum Cryptography</span><span>🪶 Lightweight Crypto</span>
+        <span>📈 Log Anomaly Detection</span><span>📟 IoT &amp; Embedded</span>
       </div>
     </section>
 
     <!-- RESEARCH -->
     <section id="research" class="wrap">
-      <h2>Research</h2>
+      <h2><span class="num">02</span> Research <span class="emoji">🔬</span></h2>
       <div class="cards">
         <article class="card wide">
-          <span class="badge">ICCIT 2026 · Accepted (Oral)</span>
+          <span class="badge b-green">🎤 ICCIT 2026 · Accepted (Oral)</span>
           <h3>Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection</h3>
           <p>System logs change as software is patched and hardware replaced, so anomaly detectors trained on old data
             quietly lose accuracy. Existing adaptive methods need immediate ground-truth labels, which real deployments
@@ -114,95 +131,76 @@
           </ul>
           <p class="meta">Log Anomaly Detection · Concept Drift · Explainability · BGL · HDFS</p>
         </article>
-        <article class="card wide">
-          <span class="badge">Under Review · ICEEICT 2027</span>
-          <h3>Lightweight Cryptography for Secure IoT Video Transmission</h3>
-          <p>A benchmark-driven comparison of ASCON-128 (the 2023 NIST lightweight standard), ChaCha20-Poly1305 and
-            AES-128-GCM for real-time H.264/MJPEG video streaming over DTLS 1.3 on ESP32-CAM, Arduino Mega 2560 and
-            Raspberry Pi Zero 2W, with an ATECC608A secure element for key custody. ASCON fits in under 600 B of RAM,
-            making it the only usable AEAD on 8-bit controllers. ChaCha20 reaches 24.6 fps at 480p on the ESP32-CAM
-            and uses 22.3% less energy per frame than software AES-GCM.</p>
-          <p class="meta">ASCON · ChaCha20-Poly1305 · AES-GCM · DTLS 1.3 · ESP32 · IoT Video Security</p>
+        <article class="card">
+          <span class="badge b-yellow">⏳ Under Review · ICEEICT 2027</span>
+          <h3>Lightweight Cryptography for Secure IoT Video</h3>
+          <p>Benchmarks ASCON-128, ChaCha20-Poly1305 and AES-128-GCM for real-time video over DTLS 1.3 on ESP32-CAM,
+            Arduino Mega and Raspberry Pi Zero 2W. ASCON fits in under 600 B of RAM, and ChaCha20 reaches 24.6 fps at
+            480p while using 22.3% less energy per frame than AES-GCM.</p>
+          <p class="meta">ASCON · ChaCha20 · AES-GCM · DTLS 1.3 · ESP32</p>
         </article>
-        <article class="card wide">
-          <span class="badge">Undergraduate Thesis · Ongoing</span>
-          <h3>Hardware-Independent, Reproducible Benchmarking of NIST Post-Quantum KEMs and Signatures Across Device Classes</h3>
-          <p>Quantum computers threaten today's public-key cryptography, and NIST has standardised replacements
-            (ML-KEM, ML-DSA, SLH-DSA, HQC). These schemes differ a lot in speed, memory and key sizes, and
-            existing benchmarks are scattered across platforms and setups that can't be compared. This work builds a
-            reproducible, emulation-based method to benchmark them across device classes, from microcontrollers and IoT
-            boards to servers, to help choose the right algorithm for each device.</p>
-          <p class="meta">ML-KEM · HQC · ML-DSA · Falcon · IoT · Benchmarking · Reproducibility</p>
+        <article class="card">
+          <span class="badge b-blue">🎓 Undergraduate Thesis · Ongoing</span>
+          <h3>Benchmarking NIST Post-Quantum Cryptography Across Devices</h3>
+          <p>A reproducible, emulation-based way to compare ML-KEM, HQC, ML-DSA and Falcon from microcontrollers and
+            IoT boards up to servers, to help pick the right quantum-safe algorithm for each device.</p>
+          <p class="meta">ML-KEM · HQC · ML-DSA · Falcon · IoT · Reproducibility</p>
         </article>
       </div>
     </section>
 
-    <!-- PUBLICATIONS & CONFERENCES -->
+    <!-- PUBLICATIONS -->
     <section id="publications" class="wrap">
-      <h2>Publications &amp; Conferences</h2>
-      <h3>Conference papers</h3>
+      <h2><span class="num">03</span> Papers &amp; conferences <span class="emoji">📚</span></h2>
       <ol class="pubs">
         <li>Md. Fahad Islam Togor, Md. Jobayed Hazary, <strong>Md. Jobarul Islam</strong>, Mehedy Sazzat, and
           Nahar Sultana. “Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection.”
-          In <em>Proceedings of the 29th International Conference on Computer and Information Technology (ICCIT 2026)</em>.
-          <span class="badge">Accepted · Oral</span></li>
+          <em>29th International Conference on Computer and Information Technology (ICCIT 2026)</em>, Cox's Bazar,
+          Bangladesh. <span class="badge b-green">Accepted · Oral</span></li>
         <li>Koushik Arko, <strong>Md. Jobarul Islam</strong>, Md. Mainul Islam, Abida Afrin, Sadia Afrin,
           Fahmida Sultana Oishi, A.K.M Tamim Rahman, Bishwajit Banik Pathik, and Md. Mortuza Ahmmed. “SmartParkX: A
           Real-Time IoT-Based Smart Parking System with RFID Authentication, Infrared Slot Monitoring, and
-          Web-Controlled Gate Automation.” In <em>Proceedings of the 2nd IEEE Conference on Computing Applications and
-          Systems (COMPAS 2025)</em>, Kushtia, Bangladesh, 2025. <span class="badge">Accepted</span></li>
+          Web-Controlled Gate Automation.” <em>2nd IEEE Conference on Computing Applications and Systems
+          (COMPAS 2025)</em>, Kushtia, Bangladesh. <span class="badge b-green">Accepted</span></li>
+        <li><strong>Md. Jobarul Islam</strong> et al. A benchmark-driven evaluation of lightweight cryptography for
+          secure IoT video transmission. <span class="badge b-yellow">Under review · ICEEICT 2027</span></li>
+        <li><strong>Md. Jobarul Islam</strong> et al. Hardware-independent, reproducible benchmarking of NIST
+          post-quantum KEMs and signatures across device classes. <span class="badge b-blue">In preparation</span></li>
       </ol>
-      <h3>Under review &amp; in preparation</h3>
-      <ol class="pubs">
-        <li><strong>Md. Jobarul Islam</strong> et al. A benchmark-driven evaluation of lightweight cryptography (ASCON,
-          ChaCha20, AES-GCM) for secure IoT video transmission. <em>Under review at ICEEICT 2027.</em></li>
-        <li><strong>Md Jobarul Islam</strong> et al. “Hardware-Independent, Reproducible Benchmarking of NIST
-          Post-Quantum KEMs and Signatures Across Device Classes.” <em>Manuscript in preparation.</em></li>
-      </ol>
-      <h3>Conferences</h3>
-      <div class="timeline">
-        <article>
-          <span class="date">December 2026</span>
-          <h3>29th International Conference on Computer and Information Technology (ICCIT 2026)</h3>
-          <p class="sub">Cox's Bazar, Bangladesh · Co-author · Oral presentation</p>
-          <p>Paper: “Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection.”</p>
-        </article>
-        <article>
-          <span class="date">October 2025</span>
-          <h3>2nd IEEE Conference on Computing Applications and Systems (COMPAS 2025)</h3>
-          <p class="sub">Kushtia, Bangladesh · Co-author · Track: IoT &amp; Data Analytics</p>
-          <p>Paper: “SmartParkX: A Real-Time IoT-Based Smart Parking System with RFID Authentication, Infrared Slot
-            Monitoring, and Web-Controlled Gate Automation.”</p>
-        </article>
+      <div class="confs">
+        <div class="conf card"><span class="big">🎤</span><div><b>ICCIT 2026</b><small>Dec 2026 · Cox's Bazar · Oral presentation</small></div></div>
+        <div class="conf card"><span class="big">🅿️</span><div><b>IEEE COMPAS 2025</b><small>Oct 2025 · Kushtia · IoT &amp; Data Analytics track</small></div></div>
       </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects" class="wrap">
-      <h2>Projects</h2>
-      <h3 class="group">Cybersecurity &amp; Networking</h3>
-      <div class="cards">
-        <article class="card">
-          <h3>Network Pen-Testing Lab (Metasploitable2)</h3>
-          <p>Exploited Telnet, FTP and SSH services; performed sniffing and man-in-the-middle attacks.</p>
-          <p class="meta">Nmap · Hydra · Bettercap</p>
-          <a class="link" href="https://drive.google.com/drive/folders/1bfmuQxHG0j2C5mU7z7vWp5gSOYEB_NN8" target="_blank">View on Drive →</a>
+      <h2><span class="num">04</span> Projects <span class="emoji">🛠️</span></h2>
+      <div class="filters" role="tablist">
+        <button class="on" data-f="all">All</button>
+        <button data-f="sec">🔐 Security</button>
+        <button data-f="iot">📟 IoT</button>
+        <button data-f="dev">💻 Dev &amp; ML</button>
+      </div>
+      <div class="cards" id="project-grid">
+        <article class="card proj" data-cat="sec">
+          <div class="p-icon">🧨</div>
+          <h3>Network Pen-Testing Lab</h3>
+          <p>Exploited Telnet, FTP and SSH on Metasploitable2; performed sniffing and man-in-the-middle attacks.</p>
+          <p class="meta">Nmap · Hydra · Bettercap · Metasploit</p>
+          <a class="link" href="https://drive.google.com/drive/folders/1bfmuQxHG0j2C5mU7z7vWp5gSOYEB_NN8" target="_blank">View report →</a>
         </article>
-        <article class="card">
-          <h3>Reconnaissance &amp; Information Gathering</h3>
-          <p>Mapped open ports, DNS records, IP ranges and subdomains of a target.</p>
-          <p class="meta">Nmap · Whois · DNSenum · Google Dorking</p>
-          <a class="link" href="https://drive.google.com/drive/folders/1Uo4kLSw7jEkouULMwdvaXEwk8CnqBIcv" target="_blank">View on Drive →</a>
-        </article>
-        <article class="card">
-          <h3>Penetration Test Report</h3>
-          <p>A structured penetration test with findings, risk levels and remediation documented.</p>
+        <article class="card proj" data-cat="sec">
+          <div class="p-icon">📝</div>
+          <h3>Penetration Test Report (CEH)</h3>
+          <p>A full, structured pen test with findings, risk ratings and remediation, written for the CEH course.</p>
           <p class="meta">Reporting · Risk assessment</p>
           <a class="link" href="https://github.com/jobarulislam/PENETRATION_TEST_REPORT_CEH_1" target="_blank">GitHub →</a>
         </article>
-        <article class="card">
-          <h3>Web App Security: bWAPP &amp; DVWA</h3>
-          <p>Exploited SQL Injection, XSS and other web flaws with Burp Suite and reported the fixes.</p>
+        <article class="card proj" data-cat="sec">
+          <div class="p-icon">🕸️</div>
+          <h3>Web App Exploitation: bWAPP &amp; DVWA</h3>
+          <p>Exploited SQL Injection, XSS and other web flaws with Burp Suite, and reported the fixes.</p>
           <p class="meta">Burp Suite · SQLi · XSS</p>
           <span class="links">
             <a class="link" href="https://github.com/jobarulislam/Exploit2_web_application-_PENETRATION_TEST_REPORT-" target="_blank">bWAPP →</a>
@@ -210,135 +208,163 @@
             <a class="link" href="https://github.com/jobarulislam/Cross-Site-Scripting-XSS-vulnerabilities" target="_blank">XSS →</a>
           </span>
         </article>
-      </div>
-
-      <h3 class="group">IoT &amp; Embedded Systems</h3>
-      <div class="cards">
-        <article class="card">
-          <h3>SmartParkX: IoT Smart Parking System</h3>
-          <p>RFID-authenticated gate entry, infrared slot detection and a live web dashboard with admin gate control,
-            logs, cost calculation and simulated QR payment. Published at IEEE COMPAS 2025.</p>
-          <p class="meta">Arduino Mega · ESP8266 · RFID · IR sensors · Web dashboard</p>
+        <article class="card proj" data-cat="sec">
+          <div class="p-icon">🔎</div>
+          <h3>Website Vulnerability Scanning</h3>
+          <p>Scanned a web server with Nikto to find misconfigurations and outdated components, with a written report.</p>
+          <p class="meta">Nikto · Web server security</p>
+          <a class="link" href="https://github.com/jobarulislam/Website-Vulnerability-Scanning-by-nikto" target="_blank">GitHub →</a>
         </article>
-        <article class="card">
-          <h3>SoilSyncX: IoT Smart Irrigation</h3>
-          <p>Low-cost irrigation prototype that senses soil moisture, rain, water level, temperature and humidity, and
-            runs the pump automatically or remotely through a real-time web dashboard to prevent over-watering.</p>
-          <p class="meta">Arduino Uno · ESP8266 · Sensors · Web monitoring</p>
+        <article class="card proj" data-cat="sec">
+          <div class="p-icon">🎣</div>
+          <h3>Social Engineering with BeEF</h3>
+          <p>Demonstrated browser-hooking social engineering attacks in a lab with the Browser Exploitation Framework.</p>
+          <p class="meta">BeEF · Social engineering</p>
+          <a class="link" href="https://github.com/jobarulislam/use-of-BeEF" target="_blank">GitHub →</a>
         </article>
-      </div>
-
-      <h3 class="group">Software Development</h3>
-      <div class="cards">
-        <article class="card">
-          <h3>Amazon Clone: E-commerce Front-end</h3>
-          <p>Product listing and a working shopping cart in vanilla JavaScript.</p>
-          <p class="meta">HTML · CSS · JavaScript</p>
-          <a class="link" href="https://github.com/jobarulislam/Amazon_clone_project" target="_blank">GitHub →</a>
+        <article class="card proj" data-cat="sec">
+          <div class="p-icon">🗺️</div>
+          <h3>Recon &amp; Information Gathering</h3>
+          <p>Mapped open ports, DNS records, IP ranges and subdomains of a target, plus a Kali tools walkthrough.</p>
+          <p class="meta">Nmap · Whois · DNSenum · Dorking</p>
+          <span class="links">
+            <a class="link" href="https://drive.google.com/drive/folders/1Uo4kLSw7jEkouULMwdvaXEwk8CnqBIcv" target="_blank">Recon →</a>
+            <a class="link" href="https://github.com/jobarulislam/Use-of-kali-tools" target="_blank">Kali tools →</a>
+          </span>
         </article>
-        <article class="card">
-          <h3>Web Technologies Team Project</h3>
-          <p>A database-driven web application built as a team, collaborating through Git/GitHub.</p>
-          <p class="meta">PHP · MySQL · JavaScript</p>
-          <a class="link" href="https://github.com/jobarulislam/WebTech_Summer25-26_Group_2" target="_blank">GitHub →</a>
+        <article class="card proj" data-cat="iot">
+          <div class="p-icon">🅿️</div>
+          <h3>SmartParkX</h3>
+          <p>IoT smart parking with RFID gate entry, infrared slot detection and a live web dashboard. Published at IEEE COMPAS 2025.</p>
+          <p class="meta">Arduino Mega · ESP8266 · RFID · IR sensors</p>
         </article>
-        <article class="card">
+        <article class="card proj" data-cat="iot">
+          <div class="p-icon">🌱</div>
+          <h3>SoilSyncX</h3>
+          <p>Smart irrigation that senses soil moisture, rain and water level, and runs the pump automatically or from a web dashboard.</p>
+          <p class="meta">Arduino Uno · ESP8266 · Sensors</p>
+          <a class="link" href="https://github.com/jobarulislam/SoilSyncX" target="_blank">GitHub →</a>
+        </article>
+        <article class="card proj" data-cat="dev">
+          <div class="p-icon">🧠</div>
           <h3>CNN Image Classification</h3>
           <p>Built and trained a convolutional neural network for image classification.</p>
           <p class="meta">Python · Jupyter · Deep Learning</p>
           <a class="link" href="https://github.com/jobarulislam/CVPR_ASSIGNMENT_CNN_22-49971-3" target="_blank">GitHub →</a>
         </article>
-        <article class="card">
-          <h3>Python Mini-Projects</h3>
-          <p>A collection of utilities, functions and small programs.</p>
-          <p class="meta">Python</p>
-          <a class="link" href="https://github.com/jobarulislam/Python_code" target="_blank">GitHub →</a>
+        <article class="card proj" data-cat="dev">
+          <div class="p-icon">🛒</div>
+          <h3>Amazon Clone</h3>
+          <p>E-commerce front-end with product listing and a working cart in vanilla JavaScript.</p>
+          <p class="meta">HTML · CSS · JavaScript</p>
+          <a class="link" href="https://github.com/jobarulislam/Amazon_clone_project" target="_blank">GitHub →</a>
+        </article>
+        <article class="card proj" data-cat="dev">
+          <div class="p-icon">🗄️</div>
+          <h3>Web Technologies Team Project</h3>
+          <p>A database-driven web application built as a team with Git/GitHub.</p>
+          <p class="meta">PHP · MySQL · JavaScript</p>
+          <a class="link" href="https://github.com/jobarulislam/WebTech_Summer25-26_Group_2" target="_blank">GitHub →</a>
+        </article>
+        <article class="card proj" data-cat="dev">
+          <div class="p-icon">🦖</div>
+          <h3>T-Rex Run Game</h3>
+          <p>The classic offline dino game rebuilt in Python with Pygame: jumping physics, obstacles and graphics.</p>
+          <p class="meta">Python · Pygame</p>
+          <a class="link" href="https://github.com/jobarulislam/T_REX_RUN" target="_blank">GitHub →</a>
         </article>
       </div>
     </section>
 
-    <!-- LEARNING -->
-    <section id="learning" class="wrap">
-      <h2>Learning</h2>
-      <div class="cols">
-        <div>
-          <h3>Currently learning</h3>
-          <ul class="list">
-            <li><strong>Phitron: Competitive Programming Course</strong> (ongoing). C &amp; C++ modules completed,
-              Python next. <a href="https://github.com/jobarulislam/Phitron" target="_blank">GitHub</a></li>
-            <li>50+ problems solved on
-              <a href="https://codeforces.com/profile/jobarul" target="_blank">Codeforces</a> &amp;
-              <a href="https://www.hackerrank.com/profile/jobarulislam1203" target="_blank">HackerRank</a></li>
-            <li>Post-quantum cryptography (thesis research)</li>
-          </ul>
+    <!-- COMPETITIVE PROGRAMMING -->
+    <section id="cp" class="wrap">
+      <h2><span class="num">05</span> Competitive programming <span class="emoji">🏁</span></h2>
+      <div class="cp-grid">
+        <div class="card cp-main">
+          <h3>🚀 Phitron CP course <span class="badge b-yellow">Ongoing</span></h3>
+          <div class="progress">
+            <div class="step done">C ✓</div><div class="step done">C++ ✓</div><div class="step next">Python ⏳</div><div class="step">Contests 🏆</div>
+          </div>
+          <p>Data structures, algorithms and problem solving in C/C++. I'm working toward regular rated contests.</p>
+          <a class="link" href="https://github.com/jobarulislam/Phitron" target="_blank">Practice code on GitHub →</a>
         </div>
-        <div>
-          <h3>Certifications</h3>
-          <ul class="list">
-            <li>Ethical Hacking Course, Creative IT Institute</li>
-            <li>Cisco: Ethical Hacker, Cybersecurity Essentials, IT Essentials</li>
-            <li>Cybersecurity Job Simulation, Mastercard</li>
-            <li>Python: codedex.io; UniAthena &amp; Cambridge Intl.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3>Technical skills</h3>
-      <div class="skills">
-        <div><h4>Programming</h4><div class="tags"><span>Python</span><span>JavaScript</span><span>C</span><span>C++</span><span>PHP</span><span>SQL</span><span>Git &amp; GitHub</span></div></div>
-        <div><h4>Web Development</h4><div class="tags"><span>HTML5</span><span>CSS3</span><span>JS (DOM, ES6)</span><span>MySQL</span></div></div>
-        <div><h4>Cybersecurity</h4><div class="tags"><span>Penetration Testing</span><span>Vulnerability Assessment</span><span>Web App Security</span><span>OSINT</span><span>MITM</span></div></div>
-        <div><h4>Networking</h4><div class="tags"><span>TCP/IP &amp; OSI</span><span>DNS</span><span>Network Scanning</span><span>Packet Analysis</span></div></div>
-        <div><h4>Security Tools</h4><div class="tags"><span>Kali Linux</span><span>Nmap</span><span>Metasploit</span><span>Burp Suite</span><span>Wireshark</span><span>Bettercap</span><span>Hydra</span></div></div>
+        <a class="card cp-link" href="https://codeforces.com/profile/jobarul" target="_blank">
+          <span class="big">📊</span><b>Codeforces</b><small>@jobarul</small>
+        </a>
+        <a class="card cp-link" href="https://www.hackerrank.com/profile/jobarulislam1203" target="_blank">
+          <span class="big">💚</span><b>HackerRank</b><small>@jobarulislam1203</small>
+        </a>
+        <a class="card cp-link" href="https://github.com/jobarulislam/Assembly_language" target="_blank">
+          <span class="big">⚙️</span><b>8086 Assembly</b><small>low-level programs</small>
+        </a>
       </div>
     </section>
 
-    <!-- CAREER -->
-    <section id="career" class="wrap">
-      <h2>Career &amp; Activities</h2>
-      <h3>Career goal</h3>
-      <p>To start my career through an internship in software development, cybersecurity or networking (available
-        from January 2027), and to keep growing as a researcher in applied cryptography and system security.</p>
+    <!-- SKILLS -->
+    <section id="skills" class="wrap">
+      <h2><span class="num">06</span> Toolbox &amp; certifications <span class="emoji">🧰</span></h2>
+      <div class="toolbox">
+        <div class="card tool"><h4>🔐 Cybersecurity</h4><div class="tags"><span>Penetration Testing</span><span>Vulnerability Assessment</span><span>Web App Security</span><span>OSINT</span><span>MITM</span><span>Social Engineering</span></div></div>
+        <div class="card tool"><h4>🌐 Networking</h4><div class="tags"><span>TCP/IP &amp; OSI</span><span>DNS</span><span>Network Scanning</span><span>Packet Analysis</span></div></div>
+        <div class="card tool"><h4>🧰 Security tools</h4><div class="tags"><span>Kali Linux</span><span>Nmap</span><span>Metasploit</span><span>Burp Suite</span><span>Wireshark</span><span>Bettercap</span><span>Hydra</span><span>Nikto</span><span>BeEF</span></div></div>
+        <div class="card tool"><h4>⌨️ Programming</h4><div class="tags"><span>C</span><span>C++</span><span>Python</span><span>JavaScript</span><span>PHP</span><span>SQL</span><span>Assembly</span><span>Git</span></div></div>
+        <div class="card tool"><h4>🖥️ Web</h4><div class="tags"><span>HTML5</span><span>CSS3</span><span>JS (DOM, ES6)</span><span>MySQL</span></div></div>
+        <div class="card tool"><h4>📟 IoT</h4><div class="tags"><span>Arduino</span><span>ESP8266 / ESP32</span><span>Raspberry Pi</span><span>Sensors &amp; RFID</span></div></div>
+      </div>
+      <h3>🏅 Certifications</h3>
+      <div class="certs">
+        <div class="cert"><span>🛡️</span><b>CEH-track Ethical Hacking Course</b><small>Creative IT Institute · Completed</small></div>
+        <div class="cert"><span>🕵️</span><b>Ethical Hacker</b><small>Cisco Networking Academy</small></div>
+        <div class="cert"><span>🔒</span><b>Cybersecurity Essentials</b><small>Cisco Networking Academy</small></div>
+        <div class="cert"><span>🖥️</span><b>IT Essentials</b><small>Cisco Networking Academy</small></div>
+        <div class="cert"><span>💳</span><b>Cybersecurity Job Simulation</b><small>Mastercard (Forage)</small></div>
+        <div class="cert"><span>🐍</span><b>Python</b><small>codedex.io · UniAthena &amp; Cambridge Intl.</small></div>
+      </div>
+    </section>
 
-      <h3>Extracurricular &amp; leadership</h3>
+    <!-- JOURNEY -->
+    <section id="journey" class="wrap">
+      <h2><span class="num">07</span> Journey <span class="emoji">🧭</span></h2>
       <div class="timeline">
-        <article>
-          <h3>Volunteer</h3>
-          <p class="sub">Bangladesh Red Crescent Society</p>
-        </article>
-        <article>
-          <h3>Organizational Secretary &amp; Theatre Artist</h3>
-          <p class="sub">Theatre Repertory, Bagerhat</p>
-        </article>
-        <article>
-          <h3>Assistant Director</h3>
-          <p class="sub">Prekkha Greehoo Visual Factory</p>
-        </article>
+        <article><span class="dot">🎯</span><span class="date">Jan 2027 →</span>
+          <h3>Looking for an internship</h3><p class="sub">Cybersecurity · Networking · Software</p></article>
+        <article><span class="dot">🎤</span><span class="date">Dec 2026</span>
+          <h3>Oral presentation at ICCIT 2026</h3><p class="sub">Log anomaly detection paper</p></article>
+        <article><span class="dot">🏁</span><span class="date">2026</span>
+          <h3>Started competitive programming at Phitron</h3><p class="sub">C &amp; C++ modules completed</p></article>
+        <article><span class="dot">🅿️</span><span class="date">Oct 2025</span>
+          <h3>First paper accepted at IEEE COMPAS 2025</h3><p class="sub">SmartParkX</p></article>
+        <article><span class="dot">🛡️</span><span class="date">2025</span>
+          <h3>Completed CEH-track ethical hacking course</h3><p class="sub">Creative IT Institute</p></article>
+        <article><span class="dot">🎓</span><span class="date">2022</span>
+          <h3>Started B.Sc. in CSE at AIUB</h3><p class="sub">Major: Cybersecurity &amp; Networking</p></article>
       </div>
-
-      <h3>Soft skills</h3>
-      <div class="tags">
-        <span>Problem solving &amp; analytical thinking</span><span>Punctual, reliable &amp; disciplined</span>
-        <span>Teamwork</span><span>Self-motivation</span>
+      <h3>🤝 Beyond the screen</h3>
+      <div class="cards">
+        <div class="card mini"><span class="big">🩸</span><b>Volunteer</b><small>Bangladesh Red Crescent Society</small></div>
+        <div class="card mini"><span class="big">🎭</span><b>Organizational Secretary &amp; Theatre Artist</b><small>Theatre Repertory, Bagerhat</small></div>
+        <div class="card mini"><span class="big">🎬</span><b>Assistant Director</b><small>Prekkha Greehoo Visual Factory</small></div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="wrap contact">
-      <h2>Contact</h2>
-      <p>Open to internships, research collaboration and interesting projects. Based in Dhaka, Bangladesh.</p>
-      <div class="btns">
-        <a class="btn primary" href="mailto:jobarulislam1203@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/jobarulislam/" target="_blank">LinkedIn</a>
-        <a class="btn" href="https://github.com/jobarulislam" target="_blank">GitHub</a>
-        <a class="btn" href="https://codeforces.com/profile/jobarul" target="_blank">Codeforces</a>
-        <a class="btn" href="https://www.hackerrank.com/profile/jobarulislam1203" target="_blank">HackerRank</a>
+      <h2>Let's connect <span class="emoji wave">👋</span></h2>
+      <p>Open to internships, research collaboration and CTF teammates. Based in Dhaka, Bangladesh.</p>
+      <div class="btns center">
+        <a class="btn primary" href="mailto:jobarulislam1203@gmail.com">✉️ Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/jobarulislam/" target="_blank">💼 LinkedIn</a>
+        <a class="btn" href="https://github.com/jobarulislam" target="_blank">🐙 GitHub</a>
+        <a class="btn" href="https://codeforces.com/profile/jobarul" target="_blank">📊 Codeforces</a>
       </div>
       <p class="mail">jobarulislam1203@gmail.com</p>
     </section>
   </main>
 
-  <footer class="wrap foot">© <span id="year"></span> Md Jobarul Islam</footer>
+  <footer class="wrap foot">
+    <p>Built with ☕ and curiosity · © <span id="year"></span> Md Jobarul Islam</p>
+    <p class="hint">psst… try the 🌞 button a few times</p>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
