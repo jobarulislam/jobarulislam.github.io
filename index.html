@@ -159,6 +159,13 @@ layout: default
   <h2><span class="num">05</span> Competitive programming</h2>
   <div class="cp-grid">
     <div class="card cp-main">
+      {% if cp.solved and cp.solved > 0 %}
+      <div class="solved">
+        <b>{{ cp.solved }}+</b>
+        <div><span>{{ cp.solved_note }}</span>
+          <small>Since {{ cp.solved_since }}{% if cp.solved_updated %} · count updated {{ cp.solved_updated | date: "%b %-d, %Y" }}{% endif %}{% if cp.submissions_url and cp.submissions_url != "" %} · <a href="{{ cp.submissions_url }}" target="_blank" rel="noopener">see every submission ↗</a>{% endif %}</small></div>
+      </div>
+      {% endif %}
       <h3>{{ cp.course }} <span class="badge b-yellow">{{ cp.course_status }}</span></h3>
       <div class="progress">{% for s in cp.steps %}<div class="step {{ s.state }}">{{ s.label }}</div>{% endfor %}</div>
       <p>{{ cp.course_text }}</p>
@@ -169,6 +176,11 @@ layout: default
       <a class="cp-link" href="{{ pf.url }}" target="_blank"><span>{{ pf.icon }}</span><b>{{ pf.name }}</b><small>{{ pf.handle }}</small></a>
       {% endfor %}
     </div>
+  </div>
+  <div class="gh-activity" id="ghActivity" data-user="jobarulislam" hidden>
+    <h3 class="sub-h">Recent code on GitHub <small class="live">live</small></h3>
+    <div class="gh-list" id="ghList"></div>
+    <a class="link" href="https://github.com/jobarulislam?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
   </div>
 </section>
 

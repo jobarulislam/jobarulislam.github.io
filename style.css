@@ -177,6 +177,20 @@ h1 { font-size: clamp(40px, 6vw, 62px); margin: 4px 0 10px; letter-spacing: -.02
 .cp-link b { font-family: var(--head); }
 .cp-link small { color: var(--muted); }
 
+.solved { display: flex; gap: 16px; align-items: center; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.solved > b { font: 700 40px var(--head); color: var(--accent); line-height: 1; }
+.solved span { display: block; font-weight: 500; }
+.solved small { color: var(--muted); font-size: 13px; }
+.solved small a { color: var(--accent); }
+.gh-activity[hidden] { display: none; }
+.gh-activity .sub-h { display: flex; align-items: center; gap: 10px; }
+.live { font: 600 11px var(--mono); color: var(--green); background: var(--green-soft); padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+.gh-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.gh-item { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; transition: border-color .2s; }
+.gh-item:hover { border-color: var(--accent); }
+.gh-item b { display: block; font-family: var(--head); font-weight: 600; }
+.gh-item small { color: var(--muted); font-size: 13px; }
+
 /* ===== Experience ===== */
 .exp-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; }
 .timeline { position: relative; display: grid; gap: 22px; padding-left: 46px; }

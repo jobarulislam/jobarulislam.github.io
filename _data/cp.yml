@@ -4,10 +4,15 @@ steps:
   - { label: "C ✓", state: done }
   - { label: "C++ ✓", state: done }
   - { label: "Python ⏳", state: next }
-  - { label: "Contests 🏆", state: todo }
-course_text: Data structures, algorithms and problem solving in C/C++. I'm working toward regular rated contests.
+  - { label: "Rated contests", state: todo }
+course_text: Data structures, algorithms and problem solving in C and C++. Graded mid-term and assignment contests are held on HackerRank and marked by Phitron. Next goal is regular rated Codeforces contests.
 course_link: https://github.com/jobarulislam/Phitron
+solved: 49
+solved_since: Oct 2026
+solved_updated: 2026-12-01
+solved_note: "Unique problems accepted on Codeforces, mostly Phitron practice sheets (Gym)"
+submissions_url: https://codeforces.com/submissions/jobarul
 profiles:
-  - { icon: "📊", name: Codeforces, handle: "@jobarul", url: "https://codeforces.com/profile/jobarul" }
-  - { icon: "💚", name: HackerRank, handle: "@jobarulislam1203", url: "https://www.hackerrank.com/profile/jobarulislam1203" }
+  - { icon: "📊", name: Codeforces, handle: "@jobarul · practice sheets", url: "https://codeforces.com/profile/jobarul" }
+  - { icon: "💚", name: HackerRank, handle: "C++ badge (1★) · Phitron graded contests", url: "https://www.hackerrank.com/profile/jobarulislam1203" }
   - { icon: "⚙️", name: 8086 Assembly, handle: low-level programs, url: "https://github.com/jobarulislam/Assembly_language" }

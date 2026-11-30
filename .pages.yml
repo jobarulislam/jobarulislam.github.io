@@ -209,6 +209,11 @@ content:
             options: { values: [done, next, todo] }
       - { name: course_text, label: Description, type: text }
       - { name: course_link, label: Code link, type: string }
+      - { name: solved, label: "Problems solved on Codeforces (update monthly)", type: number }
+      - { name: solved_since, label: "Solving since (e.g. Oct 2026)", type: string }
+      - { name: solved_updated, label: "Count last updated", type: date, options: { format: yyyy-MM-dd } }
+      - { name: solved_note, label: Short note under the number, type: string }
+      - { name: submissions_url, label: Submissions page link (proof), type: string }
       - name: profiles
         label: Profiles
         type: object

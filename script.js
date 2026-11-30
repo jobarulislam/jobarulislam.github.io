@@ -176,4 +176,31 @@ $$("main section").forEach(s => {
 });
 if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "/blog/"));
 
+// ---- Live GitHub activity (public API, no token needed) ----
+(async function ghActivity() {
+  const box = $("#ghActivity");
+  if (!box) return;
+  const user = box.dataset.user;
+  const ago = iso => {
+    const d = (Date.now() - new Date(iso)) / 86400000;
+    if (d < 1) return "today";
+    if (d < 2) return "yesterday";
+    if (d < 30) return Math.floor(d) + " days ago";
+    if (d < 365) return Math.floor(d / 30) + " months ago";
+    return Math.floor(d / 365) + " years ago";
+  };
+  try {
+    const r = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=12`);
+    if (!r.ok) return;
+    const repos = (await r.json()).filter(x => !x.fork && x.name !== `${user}.github.io`).slice(0, 4);
+    if (!repos.length) return;
+    $("#ghList").innerHTML = repos.map(x => `
+      <a class="gh-item" href="${x.html_url}" target="_blank" rel="noopener">
+        <b>${esc(x.name.replace(/[_-]+/g, " "))}</b>
+        <small>${x.language ? esc(x.language) + " · " : ""}updated ${ago(x.pushed_at)}</small>
+      </a>`).join("");
+    box.hidden = false;
+  } catch (e) { /* stay hidden if GitHub is unreachable */ }
+})();
+
 $("#year").textContent = new Date().getFullYear();
