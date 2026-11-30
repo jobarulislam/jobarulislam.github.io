@@ -7,12 +7,12 @@ layout: default
   <div class="hero-text">
     <p class="hello">{{ p.hello }}</p>
     <h1>{{ p.name }}</h1>
-    <p class="role">I'm a <span id="typed" class="typed">{{ p.roles | first }}</span><span class="caret">|</span></p>
+    <p class="role"><span id="typed" class="typed">{{ p.roles | first }}</span><span class="caret">|</span></p>
     <p class="lead">{{ p.lead | markdownify | remove: "<p>" | remove: "</p>" }}</p>
     {% if p.status and p.status != "" %}<p class="status"><span class="pulse"></span> {{ p.status }}</p>{% endif %}
     <div class="btns">
-      {% if p.cv and p.cv != "" %}<a class="btn primary" href="{{ p.cv }}" target="_blank">📄 Download CV</a>{% endif %}
-      <a class="btn" href="#contact">✉️ Say hello</a>
+      {% if p.cv and p.cv != "" %}<a class="btn primary" href="{{ p.cv }}" target="_blank">Download CV</a>{% endif %}
+      <a class="btn" href="#contact">Get in touch</a>
     </div>
   </div>
   <div class="hero-art">
@@ -21,13 +21,13 @@ layout: default
       {% for t in p.photo_tags limit: 2 %}<span class="tag t{{ forloop.index }}">{{ t }}</span>{% endfor %}
     </div>
     <div class="terminal" id="terminal">
-      <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span><b class="ctf-badge" id="ctfBadge" hidden>🏴 flag captured</b></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span><b class="ctf-badge" id="ctfBadge" hidden>flag captured</b></div>
       <div class="term-body" id="termBody">
         <pre id="term"></pre>
         <div class="term-input" id="termLine" hidden><span class="p">$&nbsp;</span><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a terminal command"></div>
       </div>
     </div>
-    <p class="ctf-hint">🏴 This terminal is real! Click it, type <code>help</code> and capture the flag.</p>
+    <p class="ctf-hint">This terminal is interactive. Type <code>help</code> and try to capture the flag.</p>
   </div>
 </section>
 
@@ -35,50 +35,40 @@ layout: default
 <section class="wrap stats-wrap">
   <div class="stats">
     {% for s in p.stats limit: 4 %}
-    <div class="stat c{{ forloop.index }}"><b data-count="{{ s.value }}" data-suffix="{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</b><span>{{ s.label }}</span></div>
+    <div class="stat"><b data-count="{{ s.value }}" data-suffix="{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</b><span>{{ s.label }}</span></div>
     {% endfor %}
   </div>
+  {% assign updates = site.data.updates | sort: "date" | reverse %}
+  {% if updates.size > 0 %}{% assign u = updates.first %}
+  <p class="latest"><span class="latest-label">Latest</span> <span class="date">{{ u.date | date: "%b %Y" }}</span> {{ u.text | markdownify | remove: "<p>" | remove: "</p>" }}</p>
+  {% endif %}
 </section>
-
-<!-- UPDATES -->
-{% assign updates = site.data.updates | sort: "date" | reverse %}
-{% if updates.size > 0 %}
-<section class="wrap updates-wrap">
-  <div class="card updates">
-    <h3>📣 Latest updates</h3>
-    <ul>
-      {% for u in updates limit: 5 %}
-      <li><span class="u-icon">{{ u.icon | default: "✨" }}</span><span class="date">{{ u.date | date: "%b %Y" }}</span>
-        <span>{{ u.text | markdownify | remove: "<p>" | remove: "</p>" }}</span></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-{% endif %}
 
 <!-- ABOUT -->
 <section id="about" class="wrap">
-  <h2><span class="num">01</span> About me <span class="emoji">🧑‍💻</span></h2>
+  <h2><span class="num">01</span> About</h2>
   <div class="about-grid">
-    <div>{{ p.about | markdownify }}</div>
-    {% if p.fun_facts.size > 0 %}
-    <div class="card fun">
-      <h3>🎲 Fun facts</h3>
-      <ul class="facts">{% for f in p.fun_facts %}<li>{{ f }}</li>{% endfor %}</ul>
-    </div>
-    {% endif %}
+    <div class="md">{{ p.about | markdownify }}</div>
+    <aside class="card focus">
+      <h3>Focus areas</h3>
+      <div class="tags">{% for i in p.interests %}<span>{{ i }}</span>{% endfor %}</div>
+      {% if updates.size > 1 %}
+      <h3>Recent updates</h3>
+      <ul class="mini-list">
+        {% for u in updates limit: 3 %}<li><span class="date">{{ u.date | date: "%b %Y" }}</span> {{ u.text | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </aside>
   </div>
-  <h3>What I'm into</h3>
-  <div class="tags">{% for i in p.interests %}<span>{{ i }}</span>{% endfor %}</div>
 </section>
 
-<!-- RESEARCH -->
+<!-- RESEARCH & PUBLICATIONS -->
 <section id="research" class="wrap">
-  <h2><span class="num">02</span> Research <span class="emoji">🔬</span></h2>
+  <h2><span class="num">02</span> Research &amp; publications</h2>
   <div class="cards">
     {% for r in site.data.research %}
     <article class="card{% if r.wide %} wide{% endif %}">
-      <span class="badge b-{{ r.color | default: 'blue' }}">{{ r.status }}</span>
+      <div class="badges"><span class="badge b-{{ r.color | default: 'blue' }}">{{ r.status }}</span>{% if r.role and r.role != "" %}<span class="badge b-plain">{{ r.role }}</span>{% endif %}</div>
       <h3>{{ r.title }}</h3>
       <div class="md">{{ r.description | markdownify }}</div>
       {% if r.tags and r.tags != "" %}<p class="meta">{{ r.tags }}</p>{% endif %}
@@ -86,52 +76,48 @@ layout: default
     </article>
     {% endfor %}
   </div>
-</section>
 
-<!-- PUBLICATIONS -->
-<section id="publications" class="wrap">
-  <h2><span class="num">03</span> Papers &amp; conferences <span class="emoji">📚</span></h2>
+  <h3 class="sub-h">Publications</h3>
   <ol class="pubs">
     {% for pub in site.data.publications %}
     <li>{{ pub.citation | markdownify | remove: "<p>" | remove: "</p>" }}
       {% if pub.status and pub.status != "" %}<span class="badge b-{{ pub.color | default: 'green' }}">{{ pub.status }}</span>{% endif %}
-      {% if pub.link and pub.link != "" %}<a class="link" href="{{ pub.link }}" target="_blank">[paper]</a>{% endif %}</li>
+      {% if pub.link and pub.link != "" %}<a class="link" href="{{ pub.link }}" target="_blank">Paper →</a>{% endif %}</li>
     {% endfor %}
   </ol>
+  {% if site.data.conferences.size > 0 %}
   <div class="confs">
     {% for c in site.data.conferences %}
-    <div class="conf card"><span class="big">{{ c.icon }}</span><div><b>{{ c.name }}</b><small>{{ c.detail }}</small></div></div>
+    <div class="conf"><span class="conf-icon">{{ c.icon }}</span><div><b>{{ c.name }}</b><small>{{ c.detail }}</small></div></div>
     {% endfor %}
   </div>
+  {% endif %}
 </section>
 
 <!-- PROJECTS -->
 <section id="projects" class="wrap">
-  <h2><span class="num">04</span> Projects <span class="emoji">🛠️</span></h2>
+  <h2><span class="num">03</span> Projects</h2>
+  <p class="section-intro">Lab work and builds, each with a report or source code you can check.</p>
   <div class="filters" role="tablist">
     <button class="on" data-f="all">All</button>
-    <button data-f="sec">🔐 Security</button>
-    <button data-f="iot">📟 IoT</button>
-    <button data-f="dev">💻 Dev &amp; ML</button>
+    <button data-f="sec">Security</button>
+    <button data-f="iot">IoT</button>
+    <button data-f="dev">Software &amp; ML</button>
   </div>
   <div class="cards" id="project-grid">
     {% for pr in site.data.projects %}
     <article class="card proj" data-cat="{{ pr.category }}">
-      {% if pr.image and pr.image != "" %}<img class="p-img" src="{{ pr.image }}" alt="{{ pr.title }}" loading="lazy">
-      {% else %}<div class="p-icon">{{ pr.icon | default: "🧩" }}</div>{% endif %}
-      <h3>{{ pr.title }}</h3>
+      {% if pr.image and pr.image != "" %}<img class="p-img" src="{{ pr.image }}" alt="{{ pr.title }}" loading="lazy">{% endif %}
+      <div class="p-head">{% unless pr.image and pr.image != "" %}<span class="p-icon">{{ pr.icon | default: "🧩" }}</span>{% endunless %}<h3>{{ pr.title }}</h3></div>
       <p>{{ pr.description }}</p>
       {% if pr.tech and pr.tech != "" %}<p class="meta">{{ pr.tech }}</p>{% endif %}
       {% if pr.links.size > 0 %}<span class="links">{% for l in pr.links %}<a class="link" href="{{ l.url }}" target="_blank">{{ l.label }} →</a>{% endfor %}</span>{% endif %}
     </article>
     {% endfor %}
   </div>
-</section>
 
-<!-- SHORTS -->
-{% if site.data.shorts.size > 0 %}
-<section id="shorts" class="wrap">
-  <h2><span class="num">🎬</span> Project shorts <span class="emoji">📱</span></h2>
+  {% if site.data.shorts.size > 0 %}
+  <h3 class="sub-h">Project videos</h3>
   <div class="shorts">
     {% for s in site.data.shorts %}
     <div class="card short">
@@ -141,101 +127,91 @@ layout: default
     </div>
     {% endfor %}
   </div>
+  {% endif %}
 </section>
-{% endif %}
+
+<!-- SKILLS & CERTIFICATIONS -->
+<section id="skills" class="wrap">
+  <h2><span class="num">04</span> Skills &amp; certifications</h2>
+  <div class="toolbox">
+    {% for g in site.data.skills %}
+    <div class="tool"><h4>{{ g.group }}</h4><div class="tags">{% for s in g.items %}<span>{{ s }}</span>{% endfor %}</div></div>
+    {% endfor %}
+  </div>
+  <h3 class="sub-h">Certifications</h3>
+  <div class="certs">
+    {% for c in site.data.certifications %}
+    <div class="cert{% if c.name contains 'in progress' %} pending{% endif %}">
+      <span class="cert-icon">{{ c.icon | default: "🏅" }}</span>
+      <div>
+        <b>{{ c.name }}</b>
+        <small>{{ c.issuer }}</small>
+        {% if c.link and c.link != "" %}<a class="verify" href="{{ c.link }}" target="_blank" rel="noopener">Verify ↗</a>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 
 <!-- COMPETITIVE PROGRAMMING -->
 {% assign cp = site.data.cp %}
 <section id="cp" class="wrap">
-  <h2><span class="num">05</span> Competitive programming <span class="emoji">🏁</span></h2>
+  <h2><span class="num">05</span> Competitive programming</h2>
   <div class="cp-grid">
     <div class="card cp-main">
-      <h3>🚀 {{ cp.course }} <span class="badge b-yellow">{{ cp.course_status }}</span></h3>
+      <h3>{{ cp.course }} <span class="badge b-yellow">{{ cp.course_status }}</span></h3>
       <div class="progress">{% for s in cp.steps %}<div class="step {{ s.state }}">{{ s.label }}</div>{% endfor %}</div>
       <p>{{ cp.course_text }}</p>
       {% if cp.course_link and cp.course_link != "" %}<a class="link" href="{{ cp.course_link }}" target="_blank">Practice code on GitHub →</a>{% endif %}
     </div>
-    {% for pf in cp.profiles %}
-    <a class="card cp-link" href="{{ pf.url }}" target="_blank"><span class="big">{{ pf.icon }}</span><b>{{ pf.name }}</b><small>{{ pf.handle }}</small></a>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- CODE SNIPPETS -->
-{% if site.data.snippets.size > 0 %}
-<section id="code" class="wrap">
-  <h2><span class="num">06</span> Code corner <span class="emoji">⌨️</span></h2>
-  <div class="snippets">
-    {% for sn in site.data.snippets %}
-    <details class="card snippet"{% if forloop.first %} open{% endif %}>
-      <summary><span class="badge b-blue">{{ sn.language }}</span> {{ sn.title }}</summary>
-      {% if sn.description and sn.description != "" %}<p>{{ sn.description }}</p>{% endif %}
-      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code class="language-{{ sn.language }}">{{ sn.code | escape }}</code></pre></div>
-    </details>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
-
-<!-- BLOG PREVIEW -->
-{% if site.posts.size > 0 %}
-<section id="blog" class="wrap">
-  <h2><span class="num">07</span> From the blog <span class="emoji">✍️</span></h2>
-  <div class="cards">
-    {% for post in site.posts limit: 3 %}
-    <a class="card post-card" href="{{ post.url }}">
-      {% if post.cover and post.cover != "" %}<img src="{{ post.cover }}" alt="">{% endif %}
-      <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
-      <h3>{{ post.title }}</h3>
-      <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 25 }}{% endif %}</p>
-    </a>
-    {% endfor %}
-  </div>
-  <p class="more"><a class="btn" href="/blog/">All posts →</a></p>
-</section>
-{% endif %}
-
-<!-- SKILLS & ACHIEVEMENTS -->
-<section id="skills" class="wrap">
-  <h2><span class="num">08</span> Toolbox &amp; certifications <span class="emoji">🧰</span></h2>
-  <div class="toolbox">
-    {% for g in site.data.skills %}
-    <div class="card tool"><h4>{{ g.group }}</h4><div class="tags">{% for s in g.items %}<span>{{ s }}</span>{% endfor %}</div></div>
-    {% endfor %}
-  </div>
-  <h3>🏅 Certifications</h3>
-  <div class="certs">
-    {% for c in site.data.certifications %}
-    {% if c.link and c.link != "" %}<a class="cert" href="{{ c.link }}" target="_blank">{% else %}<div class="cert">{% endif %}
-      <span>{{ c.icon | default: "🏅" }}</span><b>{{ c.name }}</b><small>{{ c.issuer }}</small>
-    {% if c.link and c.link != "" %}</a>{% else %}</div>{% endif %}
-    {% endfor %}
-  </div>
-</section>
-
-{% assign wins = site.data.achievements | sort: "date" | reverse %}
-{% if wins.size > 0 %}
-<section id="achievements" class="wrap">
-  <h2><span class="num">09</span> Achievements <span class="emoji">🏆</span></h2>
-  <div class="cards">
-    {% for a in wins %}
-    <div class="card win">
-      <span class="big">{{ a.icon | default: "🏆" }}</span>
-      <span class="date">{{ a.date | date: "%b %Y" }}</span>
-      <h3>{{ a.title }}</h3>
-      {% if a.description and a.description != "" %}<p>{{ a.description }}</p>{% endif %}
-      {% if a.image and a.image != "" %}<img class="win-img zoomable" src="{{ a.image }}" alt="{{ a.title }}" loading="lazy">{% endif %}
+    <div class="cp-links">
+      {% for pf in cp.profiles %}
+      <a class="cp-link" href="{{ pf.url }}" target="_blank"><span>{{ pf.icon }}</span><b>{{ pf.name }}</b><small>{{ pf.handle }}</small></a>
+      {% endfor %}
     </div>
-    {% endfor %}
   </div>
 </section>
-{% endif %}
+
+<!-- EXPERIENCE & MILESTONES -->
+<section id="experience" class="wrap">
+  <h2><span class="num">06</span> Experience &amp; milestones</h2>
+  <div class="exp-grid">
+    <div class="timeline">
+      {% for j in site.data.journey %}
+      <article><span class="dot">{{ j.icon }}</span><span class="date">{{ j.date }}</span>
+        <h3>{{ j.title }}</h3>{% if j.sub and j.sub != "" %}<p class="sub">{{ j.sub }}</p>{% endif %}</article>
+      {% endfor %}
+    </div>
+    <aside>
+      {% assign wins = site.data.achievements | sort: "date" | reverse %}
+      {% if wins.size > 0 %}
+      <div class="card highlights">
+        <h3>Highlights</h3>
+        <ul>
+          {% for a in wins %}
+          <li><b>{{ a.title }}</b><span class="date">{{ a.date | date: "%b %Y" }}</span>
+            {% if a.description and a.description != "" %}<small>{{ a.description }}</small>{% endif %}
+            {% if a.image and a.image != "" %}<img class="win-img zoomable" src="{{ a.image }}" alt="{{ a.title }}" loading="lazy">{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if site.data.activities.size > 0 %}
+      <div class="card activities">
+        <h3>Leadership &amp; volunteering</h3>
+        <ul>
+          {% for a in site.data.activities %}<li><span>{{ a.icon }}</span><div><b>{{ a.role }}</b><small>{{ a.org }}</small></div></li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
 
 <!-- MOMENTS -->
 {% if site.data.moments.size > 0 %}
 <section id="moments" class="wrap">
-  <h2><span class="num">📸</span> Moments <span class="emoji">✨</span></h2>
-  <p class="lead">A few snapshots from life beyond the keyboard.</p>
+  <h2><span class="num">07</span> Beyond the screen</h2>
   <div class="moments">
     {% for m in site.data.moments %}
     <figure class="polaroid">
@@ -247,31 +223,30 @@ layout: default
 </section>
 {% endif %}
 
-<!-- JOURNEY -->
-<section id="journey" class="wrap">
-  <h2><span class="num">10</span> Journey <span class="emoji">🧭</span></h2>
-  <div class="timeline">
-    {% for j in site.data.journey %}
-    <article><span class="dot">{{ j.icon }}</span><span class="date">{{ j.date }}</span>
-      <h3>{{ j.title }}</h3>{% if j.sub and j.sub != "" %}<p class="sub">{{ j.sub }}</p>{% endif %}</article>
-    {% endfor %}
-  </div>
-  {% if site.data.activities.size > 0 %}
-  <h3>🤝 Beyond the screen</h3>
+<!-- BLOG -->
+{% if site.posts.size > 0 %}
+<section id="blog" class="wrap">
+  <h2><span class="num">{% if site.data.moments.size > 0 %}08{% else %}07{% endif %}</span> Writing</h2>
   <div class="cards">
-    {% for a in site.data.activities %}
-    <div class="card mini"><span class="big">{{ a.icon }}</span><b>{{ a.role }}</b><small>{{ a.org }}</small></div>
+    {% for post in site.posts limit: 3 %}
+    <a class="card post-card" href="{{ post.url }}">
+      {% if post.cover and post.cover != "" %}<img src="{{ post.cover }}" alt="">{% endif %}
+      <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <h3>{{ post.title }}</h3>
+      <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 25 }}{% endif %}</p>
+    </a>
     {% endfor %}
   </div>
-  {% endif %}
+  <p class="more"><a class="btn" href="/blog/">All posts{% if site.data.snippets.size > 0 %} &amp; code snippets{% endif %} →</a></p>
 </section>
+{% endif %}
 
 <!-- CONTACT -->
 <section id="contact" class="wrap contact">
-  <h2>Let's connect <span class="emoji wave">👋</span></h2>
+  <h2>Let's talk</h2>
   <p>{{ p.contact_text }} Based in {{ p.location }}.</p>
   <div class="btns center">
-    <a class="btn primary" href="mailto:{{ p.email }}">✉️ Email me</a>
+    <a class="btn primary" href="mailto:{{ p.email }}">Email me</a>
     {% for s in p.socials %}<a class="btn" href="{{ s.url }}" target="_blank">{{ s.label }}</a>{% endfor %}
   </div>
   <p class="mail">{{ p.email }}</p>

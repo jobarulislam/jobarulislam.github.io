@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Blog
-description: Write-ups, competitive programming notes and research updates by Md Jobarul Islam.
+title: Blog & code
+description: Write-ups from security labs, competitive programming notes, code snippets and research updates by Md Jobarul Islam.
 ---
 <section class="wrap">
-  <h2><span class="num">✍️</span> Blog <span class="emoji">📝</span></h2>
-  <p class="lead">Write-ups from my security labs, competitive programming notes and research updates.</p>
+  <h2><span class="num">✍</span> Writing</h2>
+  <p class="section-intro">Write-ups from my security labs, competitive programming notes and research updates.</p>
   <div class="cards blog-list">
     {% for post in site.posts %}
     <a class="card post-card" href="{{ post.url }}">
@@ -16,7 +16,23 @@ description: Write-ups, competitive programming notes and research updates by Md
       {% if post.tags.size > 0 %}<div class="tags">{% for t in post.tags %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
     </a>
     {% else %}
-    <p>No posts yet. Coming soon!</p>
+    <p>No posts yet. Coming soon.</p>
     {% endfor %}
   </div>
 </section>
+
+{% if site.data.snippets.size > 0 %}
+<section id="code" class="wrap">
+  <h2><span class="num">&lt;/&gt;</span> Code snippets</h2>
+  <p class="section-intro">Small pieces of code I wrote while learning and practising.</p>
+  <div class="snippets">
+    {% for sn in site.data.snippets %}
+    <details class="card snippet"{% if forloop.first %} open{% endif %}>
+      <summary><span class="badge b-blue">{{ sn.language }}</span> {{ sn.title }}</summary>
+      {% if sn.description and sn.description != "" %}<p>{{ sn.description }}</p>{% endif %}
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code class="language-{{ sn.language }}">{{ sn.code | escape }}</code></pre></div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

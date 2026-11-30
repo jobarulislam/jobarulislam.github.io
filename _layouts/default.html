@@ -1,41 +1,88 @@
 <!doctype html>
+{% assign p = site.data.profile %}
+{% if page.title %}{% capture seo_title %}{{ page.title }} · {{ p.name }}{% endcapture %}{% else %}{% capture seo_title %}{{ p.name }} | Cybersecurity & Networking · AIUB{% endcapture %}{% endif %}
+{% if page.description %}{% assign seo_desc = page.description %}{% else %}{% capture seo_desc %}{{ p.name }} (Jobarul Islam) is a final-year CSE student at American International University-Bangladesh (AIUB) majoring in Cybersecurity & Networking: ethical hacking, penetration testing reports, competitive programming and published research.{% endcapture %}{% endif %}
+{% capture canonical %}{{ site.url }}{{ page.url | replace: 'index.html', '' }}{% endcapture %}
+{% if page.cover and page.cover != "" %}{% capture seo_img %}{{ site.url }}{{ page.cover }}{% endcapture %}{% else %}{% capture seo_img %}{{ site.url }}{{ p.photo }}{% endcapture %}{% endif %}
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {{ site.data.profile.name }}{% else %}{{ site.data.profile.name }} — Cybersecurity, Networking &amp; Competitive Programming{% endif %}</title>
-  <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.data.profile.name }}: final-year CSE student at AIUB majoring in Cybersecurity & Networking. Ethical hacking, competitive programming and published research.{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.data.profile.name }} — Portfolio{% endif %}">
-  <meta property="og:description" content="{{ site.description | escape }}">
-  <meta property="og:image" content="{{ site.url }}{% if page.cover and page.cover != '' %}{{ page.cover }}{% else %}{{ site.data.profile.photo }}{% endif %}">
+  <title>{{ seo_title | strip }}</title>
+  <meta name="description" content="{{ seo_desc | strip | escape }}">
+  <meta name="author" content="{{ p.name }}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ canonical | strip }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}profile{% endif %}">
+  <meta property="og:site_name" content="{{ p.name }}">
+  <meta property="og:title" content="{{ seo_title | strip | escape }}">
+  <meta property="og:description" content="{{ seo_desc | strip | escape }}">
+  <meta property="og:url" content="{{ canonical | strip }}">
+  <meta property="og:image" content="{{ seo_img | strip }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ seo_title | strip | escape }}">
+  <meta name="twitter:description" content="{{ seo_desc | strip | escape }}">
+  <meta name="twitter:image" content="{{ seo_img | strip }}">
+  <meta name="theme-color" content="#fffaf3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231b1b1f%22/><text x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22%23ff5d5d%22 font-family=%22monospace%22 font-weight=%22700%22>MJ</text></svg>">
+  {% if site.google_site_verification and site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "{{ p.name }}",
+        "alternateName": ["Jobarul Islam", "MD JOBARUL ISLAM", "Md. Jobarul Islam"],
+        "url": "{{ site.url }}/",
+        "image": "{{ site.url }}{{ p.photo }}",
+        "email": "mailto:{{ p.email }}",
+        "jobTitle": "Cybersecurity & Networking student",
+        "description": {{ seo_desc | strip | jsonify }},
+        "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "American International University-Bangladesh (AIUB)", "url": "https://www.aiub.edu" },
+        "knowsAbout": {{ p.interests | jsonify }},
+        "sameAs": [{% for s in p.socials %}"{{ s.url }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "url": "{{ site.url }}/",
+        "name": "{{ p.name }}",
+        "publisher": { "@id": "{{ site.url }}/#person" }
+      }{% if page.layout == 'post' %},
+      {
+        "@type": "BlogPosting",
+        "headline": {{ page.title | jsonify }},
+        "datePublished": "{{ page.date | date_to_xmlschema }}",
+        "author": { "@id": "{{ site.url }}/#person" },
+        "url": "{{ canonical | strip }}"
+      }{% endif %}
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <link rel="stylesheet" href="/style.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-  <div class="doodles" aria-hidden="true">
-    <span style="top:12%;left:4%">🔐</span><span style="top:30%;right:5%">🛡️</span>
-    <span style="top:55%;left:2%">🐞</span><span style="top:72%;right:3%">📡</span>
-    <span style="top:88%;left:6%">⚡</span><span style="top:45%;right:2%">🧠</span>
-  </div>
-
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="/" class="logo"><span class="logo-bracket">&lt;</span>MJI<span class="logo-bracket">/&gt;</span></a>
-      <nav id="menu">
+      <a href="/" class="logo" aria-label="{{ p.name }}, home"><span class="logo-bracket">&lt;</span>MJI<span class="logo-bracket">/&gt;</span></a>
+      <nav id="menu" aria-label="Main">
         <a href="/#about">About</a>
         <a href="/#research">Research</a>
         <a href="/#projects">Projects</a>
+        <a href="/#skills">Skills</a>
         <a href="/#cp">CP</a>
-        <a href="/#achievements">Wins</a>
+        <a href="/#experience">Experience</a>
         <a href="/blog/">Blog</a>
-        {% if site.data.snippets.size > 0 %}<a href="/#code">Code</a>{% endif %}
-        {% if site.data.moments.size > 0 %}<a href="/#moments">Moments</a>{% endif %}
         <a href="/#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button id="theme" title="Switch theme: light → dark → hacker">🌞</button>
+        <button id="theme" title="Switch theme: light, dark, hacker" aria-label="Switch theme">🌞</button>
         <button id="burger" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -46,8 +93,8 @@
   </main>
 
   <footer class="wrap foot">
-    <p>Built with ☕ and curiosity · © <span id="year"></span> {{ site.data.profile.name }}</p>
-    <p class="hint">psst… try the 🌞 button a few times</p>
+    <p>© <span id="year"></span> {{ p.name }} · Dhaka, Bangladesh</p>
+    <p class="hint">Tip: the terminal on the home page is interactive, and the theme button has a third mode.</p>
   </footer>
 
   <div id="lightbox" class="lightbox" hidden>
@@ -55,7 +102,7 @@
     <figure><img alt=""><figcaption></figcaption></figure>
   </div>
 
-  <script>window.SITE_ROLES = {{ site.data.profile.roles | jsonify }};</script>
+  <script>window.SITE_ROLES = {{ p.roles | jsonify }};</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script src="/ctf.js?v={{ site.time | date: '%s' }}"></script>
   <script src="/script.js?v={{ site.time | date: '%s' }}"></script>

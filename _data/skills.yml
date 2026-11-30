@@ -1,12 +1,12 @@
-- group: "🔐 Cybersecurity"
+- group: Cybersecurity
   items: [Penetration Testing, Vulnerability Assessment, Vulnerability Scanning, Web App Security, OSINT, MITM, Social Engineering]
-- group: "🌐 Networking"
+- group: Security tools
+  items: [Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, Bettercap, Hydra, Nikto, BeEF]
+- group: Networking
   items: ["TCP/IP & OSI", DNS, Network Scanning, Packet Analysis, Cisco Packet Tracer]
-- group: "🧰 Security tools"
-  items: [Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, Bettercap, Hydra, Nikto, BeEF, TryHackMe, Hack The Box]
-- group: "⌨️ Programming"
-  items: [C, C++, Python, JavaScript, PHP, SQL, Assembly, Git]
-- group: "🖥️ Web"
-  items: [HTML5, CSS3, "JS (DOM, ES6)", MySQL]
-- group: "📟 IoT"
-  items: [Arduino, ESP8266 / ESP32, Raspberry Pi, "Sensors & RFID"]
+- group: Programming
+  items: [C, C++, Python, JavaScript, PHP, SQL, Assembly (8086), Git]
+- group: Web & IoT
+  items: [HTML, CSS, "JavaScript (DOM, ES6)", MySQL, Arduino, ESP8266 / ESP32, Raspberry Pi]
+- group: Practice platforms
+  items: [TryHackMe, Hack The Box, Codeforces, HackerRank]

@@ -1,50 +1,41 @@
 name: Md Jobarul Islam
-hello: "👋 Hi there, I'm"
+hello: "Hi, I'm"
 roles:
-  - Cybersecurity Enthusiast
-  - Ethical Hacker (CEH-trained)
-  - Network Security Learner
-  - Competitive Programmer
-  - Researcher
-  - Web Developer
-lead: "Final-year CSE student at **AIUB** majoring in **Cybersecurity & Networking**. I break things to make them safer, solve problems for fun, and publish research along the way."
+  - Cybersecurity & Networking student
+  - Aspiring penetration tester
+  - Competitive programming learner
+  - Undergraduate researcher
+lead: "Final-year CSE student at **AIUB**, majoring in **Cybersecurity & Networking**. I practise ethical hacking in lab environments, sharpen my problem solving through competitive programming, and contribute to research in log anomaly detection and applied cryptography."
 status: "Open to internships from Jan 2027 · on-site, hybrid or remote"
 photo: /photo.jpg
 cv: /cv.pdf
 photo_tags:
-  - "🛡️ CEH-trained"
-  - "🏆 2 papers accepted"
+  - "CEH course · Grade A"
+  - "2 papers accepted"
 stats:
-  - { value: 2, suffix: "", label: papers accepted }
-  - { value: 50, suffix: "+", label: problems solved }
-  - { value: 30, suffix: "+", label: GitHub repos }
-  - { value: 6, suffix: "", label: certifications }
+  - { value: 2, suffix: "", label: conference papers accepted }
+  - { value: 1, suffix: "", label: oral presentation (ICCIT 2026) }
+  - { value: 12, suffix: "", label: projects with reports & code }
+  - { value: 6, suffix: "", label: completed certifications }
 about: |
-  I'm a final-year Computer Science & Engineering student at **American International University-Bangladesh (AIUB)**, majoring in **Cybersecurity & Networking**. I completed a CEH course in ethical hacking at Creative IT Institute, and since January 2025 I have been sharpening my skills on **TryHackMe** and **Hack The Box**: vulnerability scanning, penetration testing, reconnaissance and web application security.
+  I'm a final-year Computer Science & Engineering student at **American International University-Bangladesh (AIUB)**, majoring in **Cybersecurity & Networking**. I completed the Certified Ethical Hacker (CEH) course at Creative IT Institute with grade A, and since January 2025 I have been practising on **TryHackMe** and **Hack The Box**: reconnaissance, vulnerability scanning, penetration testing and web application security, documented in written reports.
 
-  I'm also a **competitive programmer** in training. I'm working through Phitron's CP course (C and C++ done, Python next) and solving problems on Codeforces and HackerRank.
-
-  On the research side, I work on **ML for system reliability** and **applied cryptography**: a paper accepted for oral presentation at ICCIT 2026, a paper at IEEE COMPAS 2025, and a thesis on post-quantum cryptography.
-fun_facts:
-  - "🎭 Theatre artist & organizational secretary"
-  - "🎬 Assistant director at a visual production house"
-  - "🩸 Red Crescent volunteer"
-  - "🦖 Rebuilt the T-Rex Run game in Pygame"
-  - "🐧 Lives in Kali Linux most days"
+  I'm also learning **competitive programming** through Phitron's course (C and C++ modules done, Python next), and I co-authored two accepted conference papers on log anomaly detection and IoT systems. My undergraduate thesis looks at post-quantum cryptography on constrained devices.
+fun_facts: []
 interests:
-  - "🔐 Penetration Testing"
-  - "🌐 Network Security"
-  - "🕵️ OSINT"
-  - "🧮 Competitive Programming"
-  - "🔑 Post-Quantum Cryptography"
-  - "🪶 Lightweight Crypto"
-  - "📈 Log Anomaly Detection"
-  - "📟 IoT & Embedded"
+  - Penetration Testing
+  - Network Security
+  - Web Application Security
+  - OSINT
+  - Log Anomaly Detection
+  - Post-Quantum Cryptography
+  - Lightweight Cryptography
+  - IoT Security
 email: jobarulislam1203@gmail.com
 location: Dhaka, Bangladesh
-contact_text: Open to internships, research collaboration and CTF teammates.
+contact_text: "I'm looking for an internship in cybersecurity, networking or software, and I'm happy to talk about research collaboration."
 socials:
-  - { label: "💼 LinkedIn", url: "https://www.linkedin.com/in/jobarulislam/" }
-  - { label: "🐙 GitHub", url: "https://github.com/jobarulislam" }
-  - { label: "📊 Codeforces", url: "https://codeforces.com/profile/jobarul" }
-  - { label: "💚 HackerRank", url: "https://www.hackerrank.com/profile/jobarulislam1203" }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/jobarulislam/" }
+  - { label: GitHub, url: "https://github.com/jobarulislam" }
+  - { label: Codeforces, url: "https://codeforces.com/profile/jobarul" }
+  - { label: HackerRank, url: "https://www.hackerrank.com/profile/jobarulislam1203" }

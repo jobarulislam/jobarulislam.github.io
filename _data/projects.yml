@@ -9,7 +9,7 @@
 - title: Penetration Test Report (CEH)
   icon: "📝"
   category: sec
-  description: A full, structured pen test with findings, risk ratings and remediation, written for the CEH course.
+  description: A structured penetration test report with findings, risk ratings and remediation steps, written for the CEH course.
   tech: Reporting · Risk assessment
   image: ""
   links:
@@ -35,7 +35,7 @@
 - title: Social Engineering with BeEF
   icon: "🎣"
   category: sec
-  description: Demonstrated browser-hooking social engineering attacks in a lab with the Browser Exploitation Framework.
+  description: Demonstrated browser-hooking social engineering attacks in an isolated lab using the Browser Exploitation Framework.
   tech: BeEF · Social engineering
   image: ""
   links:
@@ -52,7 +52,7 @@
 - title: SmartParkX
   icon: "🅿️"
   category: iot
-  description: IoT smart parking with RFID gate entry, infrared slot detection and a live web dashboard. Published at IEEE COMPAS 2025.
+  description: IoT smart parking with RFID gate entry, infrared slot detection and a live web dashboard. Team project, paper accepted at IEEE COMPAS 2025.
   tech: Arduino Mega · ESP8266 · RFID · IR sensors
   image: ""
   links: []

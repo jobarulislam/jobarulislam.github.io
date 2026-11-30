@@ -134,7 +134,8 @@ content:
     list: true
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: status, label: "Status badge (e.g. 🎤 ICCIT 2026 · Accepted)", type: string }
+      - { name: status, label: "Status badge (e.g. ICCIT 2026 · Accepted)", type: string }
+      - { name: role, label: "Your role (e.g. Lead author, Co-author (2nd of 5))", type: string }
       - name: color
         label: Badge colour
         type: select

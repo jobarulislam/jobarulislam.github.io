@@ -1,14 +1,22 @@
 title: Md Jobarul Islam
-description: Cybersecurity & Networking · Competitive Programmer · Researcher
+description: Cybersecurity & Networking student at AIUB · ethical hacking · competitive programming · research
 url: https://jobarulislam.github.io
 markdown: kramdown
 permalink: /blog/:year/:title/
 exclude: [ADMIN-GUIDE.md, README.md]
+plugins:
+  - jekyll-sitemap
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+  - scope:
+      path: "cv.pdf"
+    values:
+      sitemap: false
 future: true
 timezone: Asia/Dhaka
+# Paste the code from Google Search Console here (only the content="..." value):
+google_site_verification: ""
