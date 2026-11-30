@@ -1,0 +1,50 @@
+name: Md Jobarul Islam
+hello: "👋 Hi there, I'm"
+roles:
+  - Cybersecurity Enthusiast
+  - Ethical Hacker (CEH-trained)
+  - Network Security Learner
+  - Competitive Programmer
+  - Researcher
+  - Web Developer
+lead: "Final-year CSE student at **AIUB** majoring in **Cybersecurity & Networking**. I break things to make them safer, solve problems for fun, and publish research along the way."
+status: Open to internships from January 2027
+photo: /photo.jpg
+cv: /cv.pdf
+photo_tags:
+  - "🛡️ CEH-trained"
+  - "🏆 2 papers accepted"
+stats:
+  - { value: 2, suffix: "", label: papers accepted }
+  - { value: 50, suffix: "+", label: problems solved }
+  - { value: 30, suffix: "+", label: GitHub repos }
+  - { value: 6, suffix: "", label: certifications }
+about: |
+  I'm a final-year Computer Science & Engineering student at **American International University-Bangladesh (AIUB)**, majoring in **Cybersecurity & Networking**. I completed a CEH-track ethical hacking course at Creative IT Institute and have hands-on experience in penetration testing, network reconnaissance and web application security.
+
+  I'm also a **competitive programmer** in training. I'm working through Phitron's CP course (C and C++ done, Python next) and solving problems on Codeforces and HackerRank.
+
+  On the research side, I work on **ML for system reliability** and **applied cryptography**: a paper accepted for oral presentation at ICCIT 2026, a paper at IEEE COMPAS 2025, and a thesis on post-quantum cryptography.
+fun_facts:
+  - "🎭 Theatre artist & organizational secretary"
+  - "🎬 Assistant director at a visual production house"
+  - "🩸 Red Crescent volunteer"
+  - "🦖 Rebuilt the T-Rex Run game in Pygame"
+  - "🐧 Lives in Kali Linux most days"
+interests:
+  - "🔐 Penetration Testing"
+  - "🌐 Network Security"
+  - "🕵️ OSINT"
+  - "🧮 Competitive Programming"
+  - "🔑 Post-Quantum Cryptography"
+  - "🪶 Lightweight Crypto"
+  - "📈 Log Anomaly Detection"
+  - "📟 IoT & Embedded"
+email: jobarulislam1203@gmail.com
+location: Dhaka, Bangladesh
+contact_text: Open to internships, research collaboration and CTF teammates.
+socials:
+  - { label: "💼 LinkedIn", url: "https://www.linkedin.com/in/jobarulislam/" }
+  - { label: "🐙 GitHub", url: "https://github.com/jobarulislam" }
+  - { label: "📊 Codeforces", url: "https://codeforces.com/profile/jobarul" }
+  - { label: "💚 HackerRank", url: "https://www.hackerrank.com/profile/jobarulislam1203" }

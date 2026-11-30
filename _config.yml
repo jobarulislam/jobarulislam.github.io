@@ -1,0 +1,12 @@
+title: Md Jobarul Islam
+description: Cybersecurity & Networking · Competitive Programmer · Researcher
+url: https://jobarulislam.github.io
+markdown: kramdown
+permalink: /blog/:year/:title/
+exclude: [ADMIN-GUIDE.md, README.md]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

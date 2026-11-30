@@ -1,0 +1,98 @@
+- title: Network Pen-Testing Lab
+  icon: "🧨"
+  category: sec
+  description: Exploited Telnet, FTP and SSH on Metasploitable2; performed sniffing and man-in-the-middle attacks.
+  tech: Nmap · Hydra · Bettercap · Metasploit
+  image: ""
+  links:
+    - { label: View report, url: "https://drive.google.com/drive/folders/1bfmuQxHG0j2C5mU7z7vWp5gSOYEB_NN8" }
+- title: Penetration Test Report (CEH)
+  icon: "📝"
+  category: sec
+  description: A full, structured pen test with findings, risk ratings and remediation, written for the CEH course.
+  tech: Reporting · Risk assessment
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/PENETRATION_TEST_REPORT_CEH_1" }
+- title: "Web App Exploitation: bWAPP & DVWA"
+  icon: "🕸️"
+  category: sec
+  description: Exploited SQL Injection, XSS and other web flaws with Burp Suite, and reported the fixes.
+  tech: Burp Suite · SQLi · XSS
+  image: ""
+  links:
+    - { label: bWAPP, url: "https://github.com/jobarulislam/Exploit2_web_application-_PENETRATION_TEST_REPORT-" }
+    - { label: SQLi, url: "https://github.com/jobarulislam/SQL-Injection-Attacks-on-DVWA" }
+    - { label: XSS, url: "https://github.com/jobarulislam/Cross-Site-Scripting-XSS-vulnerabilities" }
+- title: Website Vulnerability Scanning
+  icon: "🔎"
+  category: sec
+  description: Scanned a web server with Nikto to find misconfigurations and outdated components, with a written report.
+  tech: Nikto · Web server security
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/Website-Vulnerability-Scanning-by-nikto" }
+- title: Social Engineering with BeEF
+  icon: "🎣"
+  category: sec
+  description: Demonstrated browser-hooking social engineering attacks in a lab with the Browser Exploitation Framework.
+  tech: BeEF · Social engineering
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/use-of-BeEF" }
+- title: "Recon & Information Gathering"
+  icon: "🗺️"
+  category: sec
+  description: Mapped open ports, DNS records, IP ranges and subdomains of a target, plus a Kali tools walkthrough.
+  tech: Nmap · Whois · DNSenum · Dorking
+  image: ""
+  links:
+    - { label: Recon, url: "https://drive.google.com/drive/folders/1Uo4kLSw7jEkouULMwdvaXEwk8CnqBIcv" }
+    - { label: Kali tools, url: "https://github.com/jobarulislam/Use-of-kali-tools" }
+- title: SmartParkX
+  icon: "🅿️"
+  category: iot
+  description: IoT smart parking with RFID gate entry, infrared slot detection and a live web dashboard. Published at IEEE COMPAS 2025.
+  tech: Arduino Mega · ESP8266 · RFID · IR sensors
+  image: ""
+  links: []
+- title: SoilSyncX
+  icon: "🌱"
+  category: iot
+  description: Smart irrigation that senses soil moisture, rain and water level, and runs the pump automatically or from a web dashboard.
+  tech: Arduino Uno · ESP8266 · Sensors
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/SoilSyncX" }
+- title: CNN Image Classification
+  icon: "🧠"
+  category: dev
+  description: Built and trained a convolutional neural network for image classification.
+  tech: Python · Jupyter · Deep Learning
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/CVPR_ASSIGNMENT_CNN_22-49971-3" }
+- title: Amazon Clone
+  icon: "🛒"
+  category: dev
+  description: E-commerce front-end with product listing and a working cart in vanilla JavaScript.
+  tech: HTML · CSS · JavaScript
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/Amazon_clone_project" }
+- title: Web Technologies Team Project
+  icon: "🗄️"
+  category: dev
+  description: A database-driven web application built as a team with Git/GitHub.
+  tech: PHP · MySQL · JavaScript
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/WebTech_Summer25-26_Group_2" }
+- title: T-Rex Run Game
+  icon: "🦖"
+  category: dev
+  description: "The classic offline dino game rebuilt in Python with Pygame: jumping physics, obstacles and graphics."
+  tech: Python · Pygame
+  image: ""
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/T_REX_RUN" }

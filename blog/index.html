@@ -1,0 +1,22 @@
+---
+layout: default
+title: Blog
+description: Write-ups, competitive programming notes and research updates by Md Jobarul Islam.
+---
+<section class="wrap">
+  <h2><span class="num">✍️</span> Blog <span class="emoji">📝</span></h2>
+  <p class="lead">Write-ups from my security labs, competitive programming notes and research updates.</p>
+  <div class="cards blog-list">
+    {% for post in site.posts %}
+    <a class="card post-card" href="{{ post.url }}">
+      {% if post.cover and post.cover != "" %}<img src="{{ post.cover }}" alt="">{% endif %}
+      <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <h3>{{ post.title }}</h3>
+      <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 25 }}{% endif %}</p>
+      {% if post.tags.size > 0 %}<div class="tags">{% for t in post.tags %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
+    </a>
+    {% else %}
+    <p>No posts yet. Coming soon!</p>
+    {% endfor %}
+  </div>
+</section>

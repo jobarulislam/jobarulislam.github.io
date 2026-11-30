@@ -1,0 +1,26 @@
+- title: Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection
+  status: "🎤 ICCIT 2026 · Accepted (Oral)"
+  color: green
+  wide: true
+  description: |
+    System logs change as software is patched and hardware replaced, so anomaly detectors trained on old data quietly lose accuracy. Existing adaptive methods need immediate ground-truth labels, which real deployments don't have. We present a detector that spots drift from the input stream alone and explains *which log templates* caused it.
+
+    - **BGL:** recall raised from 0.534 to 0.696 with precision held at 1.000; drift detected ~3 days earlier than an error-driven detector given immediate labels
+    - **HDFS:** zero false alarms across 172,519 blocks
+    - Seven months of adaptation in under 3 CPU-seconds, with no GPU at any stage
+  tags: Log Anomaly Detection · Concept Drift · Explainability · BGL · HDFS
+  link: ""
+- title: Lightweight Cryptography for Secure IoT Video
+  status: "⏳ Under Review · ICEEICT 2027"
+  color: yellow
+  wide: false
+  description: Benchmarks ASCON-128, ChaCha20-Poly1305 and AES-128-GCM for real-time video over DTLS 1.3 on ESP32-CAM, Arduino Mega and Raspberry Pi Zero 2W. ASCON fits in under 600 B of RAM, and ChaCha20 reaches 24.6 fps at 480p while using 22.3% less energy per frame than AES-GCM.
+  tags: ASCON · ChaCha20 · AES-GCM · DTLS 1.3 · ESP32
+  link: ""
+- title: Benchmarking NIST Post-Quantum Cryptography Across Devices
+  status: "🎓 Undergraduate Thesis · Ongoing"
+  color: blue
+  wide: false
+  description: A reproducible, emulation-based way to compare ML-KEM, HQC, ML-DSA and Falcon from microcontrollers and IoT boards up to servers, to help pick the right quantum-safe algorithm for each device.
+  tags: ML-KEM · HQC · ML-DSA · Falcon · IoT · Reproducibility
+  link: ""

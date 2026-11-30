@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {{ site.data.profile.name }}{% else %}{{ site.data.profile.name }} — Cybersecurity, Networking &amp; Competitive Programming{% endif %}</title>
+  <meta name="description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.data.profile.name }}: final-year CSE student at AIUB majoring in Cybersecurity & Networking. Ethical hacking, competitive programming and published research.{% endif %}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.data.profile.name }} — Portfolio{% endif %}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:image" content="{{ site.url }}{% if page.cover and page.cover != '' %}{{ page.cover }}{% else %}{{ site.data.profile.photo }}{% endif %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="doodles" aria-hidden="true">
+    <span style="top:12%;left:4%">🔐</span><span style="top:30%;right:5%">🛡️</span>
+    <span style="top:55%;left:2%">🐞</span><span style="top:72%;right:3%">📡</span>
+    <span style="top:88%;left:6%">⚡</span><span style="top:45%;right:2%">🧠</span>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo"><span class="logo-bracket">&lt;</span>MJI<span class="logo-bracket">/&gt;</span></a>
+      <nav id="menu">
+        <a href="/#about">About</a>
+        <a href="/#research">Research</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#cp">CP</a>
+        <a href="/#achievements">Wins</a>
+        <a href="/blog/">Blog</a>
+        {% if site.data.snippets.size > 0 %}<a href="/#code">Code</a>{% endif %}
+        {% if site.data.moments.size > 0 %}<a href="/#moments">Moments</a>{% endif %}
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme" title="Switch theme: light → dark → hacker">🌞</button>
+        <button id="burger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+{{ content }}
+  </main>
+
+  <footer class="wrap foot">
+    <p>Built with ☕ and curiosity · © <span id="year"></span> {{ site.data.profile.name }}</p>
+    <p class="hint">psst… try the 🌞 button a few times</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">✕</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </div>
+
+  <script>window.SITE_ROLES = {{ site.data.profile.roles | jsonify }};</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

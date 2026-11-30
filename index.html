@@ -1,370 +1,274 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Md Jobarul Islam — Cybersecurity, Networking &amp; Competitive Programming</title>
-  <meta name="description" content="Md Jobarul Islam: final-year CSE student at AIUB majoring in Cybersecurity & Networking. Ethical hacking, competitive programming and published research.">
-  <meta property="og:title" content="Md Jobarul Islam — Portfolio">
-  <meta property="og:description" content="Cybersecurity & Networking • Competitive Programmer • Researcher">
-  <meta property="og:image" content="https://jobarulislam.github.io/photo.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <!-- floating doodles -->
-  <div class="doodles" aria-hidden="true">
-    <span style="top:12%;left:4%">🔐</span><span style="top:30%;right:5%">🛡️</span>
-    <span style="top:55%;left:2%">🐞</span><span style="top:72%;right:3%">📡</span>
-    <span style="top:88%;left:6%">⚡</span><span style="top:45%;right:2%">🧠</span>
-  </div>
-
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="logo"><span class="logo-bracket">&lt;</span>MJI<span class="logo-bracket">/&gt;</span></a>
-      <nav id="menu">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Papers</a>
-        <a href="#projects">Projects</a>
-        <a href="#cp">CP</a>
-        <a href="#skills">Skills</a>
-        <a href="#journey">Journey</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="theme" title="Switch theme: light → dark → hacker">🌞</button>
-        <button id="burger" aria-label="Open menu">☰</button>
-      </div>
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="hello">{{ p.hello }}</p>
+    <h1>{{ p.name }}</h1>
+    <p class="role">I'm a <span id="typed" class="typed">{{ p.roles | first }}</span><span class="caret">|</span></p>
+    <p class="lead">{{ p.lead | markdownify | remove: "<p>" | remove: "</p>" }}</p>
+    {% if p.status and p.status != "" %}<p class="status"><span class="pulse"></span> {{ p.status }}</p>{% endif %}
+    <div class="btns">
+      {% if p.cv and p.cv != "" %}<a class="btn primary" href="{{ p.cv }}" target="_blank">📄 Download CV</a>{% endif %}
+      <a class="btn" href="#contact">✉️ Say hello</a>
     </div>
-  </header>
+  </div>
+  <div class="hero-art">
+    <div class="sticker">
+      <img src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.parentElement.style.display='none'">
+      {% for t in p.photo_tags limit: 2 %}<span class="tag t{{ forloop.index }}">{{ t }}</span>{% endfor %}
+    </div>
+    <div class="terminal" aria-label="Terminal animation">
+      <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</section>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero wrap">
-      <div class="hero-text">
-        <p class="hello">👋 Hi there, I'm</p>
-        <h1>Md Jobarul Islam</h1>
-        <p class="role">I'm a <span id="typed" class="typed">Cybersecurity Enthusiast</span><span class="caret">|</span></p>
-        <p class="lead">Final-year CSE student at <strong>AIUB</strong> majoring in <mark>Cybersecurity &amp; Networking</mark>.
-          I break things to make them safer, solve problems for fun, and publish research along the way.</p>
-        <p class="status"><span class="pulse"></span> Open to internships from January 2027</p>
-        <div class="btns">
-          <a class="btn primary" href="cv.pdf" target="_blank">📄 Download CV</a>
-          <a class="btn" href="#contact">✉️ Say hello</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <div class="sticker">
-          <img src="photo.jpg" alt="Md Jobarul Islam" onerror="this.parentElement.style.display='none'">
-          <span class="tag t1">🛡️ CEH-trained</span>
-          <span class="tag t2">🏆 2 papers accepted</span>
-        </div>
-        <div class="terminal" aria-label="Terminal animation">
-          <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span></div>
-          <pre id="term"></pre>
-        </div>
-      </div>
-    </section>
+<!-- STATS -->
+<section class="wrap stats-wrap">
+  <div class="stats">
+    {% for s in p.stats limit: 4 %}
+    <div class="stat c{{ forloop.index }}"><b data-count="{{ s.value }}" data-suffix="{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</b><span>{{ s.label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
 
-    <!-- STATS -->
-    <section class="wrap stats-wrap">
-      <div class="stats">
-        <div class="stat c1"><b data-count="2">0</b><span>papers accepted</span></div>
-        <div class="stat c2"><b data-count="50" data-suffix="+">0</b><span>problems solved</span></div>
-        <div class="stat c3"><b data-count="30" data-suffix="+">0</b><span>GitHub repos</span></div>
-        <div class="stat c4"><b data-count="6">0</b><span>certifications</span></div>
-      </div>
-    </section>
+<!-- UPDATES -->
+{% assign updates = site.data.updates | sort: "date" | reverse %}
+{% if updates.size > 0 %}
+<section class="wrap updates-wrap">
+  <div class="card updates">
+    <h3>📣 Latest updates</h3>
+    <ul>
+      {% for u in updates limit: 5 %}
+      <li><span class="u-icon">{{ u.icon | default: "✨" }}</span><span class="date">{{ u.date | date: "%b %Y" }}</span>
+        <span>{{ u.text | markdownify | remove: "<p>" | remove: "</p>" }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
-    <!-- ABOUT -->
-    <section id="about" class="wrap">
-      <h2><span class="num">01</span> About me <span class="emoji">🧑‍💻</span></h2>
-      <div class="about-grid">
-        <div>
-          <p>I'm a final-year Computer Science &amp; Engineering student at <strong>American International
-            University-Bangladesh (AIUB)</strong>, majoring in <strong>Cybersecurity &amp; Networking</strong>.
-            I completed a CEH-track ethical hacking course at Creative IT Institute and have hands-on experience in
-            penetration testing, network reconnaissance and web application security.</p>
-          <p>I'm also a <strong>competitive programmer</strong> in training. I'm working through Phitron's CP course
-            (C and C++ done, Python next) and solving problems on Codeforces and HackerRank.</p>
-          <p>On the research side, I work on <strong>ML for system reliability</strong> and <strong>applied
-            cryptography</strong>: a paper accepted for oral presentation at ICCIT 2026, a paper at IEEE COMPAS 2025,
-            and a thesis on post-quantum cryptography.</p>
-        </div>
-        <div class="card fun">
-          <h3>🎲 Fun facts</h3>
-          <ul class="facts">
-            <li>🎭 Theatre artist &amp; organizational secretary</li>
-            <li>🎬 Assistant director at a visual production house</li>
-            <li>🩸 Red Crescent volunteer</li>
-            <li>🦖 Rebuilt the T-Rex Run game in Pygame</li>
-            <li>🐧 Lives in Kali Linux most days</li>
-          </ul>
-        </div>
-      </div>
-      <h3>What I'm into</h3>
-      <div class="tags">
-        <span>🔐 Penetration Testing</span><span>🌐 Network Security</span><span>🕵️ OSINT</span>
-        <span>🧮 Competitive Programming</span><span>🔑 Post-Quantum Cryptography</span><span>🪶 Lightweight Crypto</span>
-        <span>📈 Log Anomaly Detection</span><span>📟 IoT &amp; Embedded</span>
-      </div>
-    </section>
+<!-- ABOUT -->
+<section id="about" class="wrap">
+  <h2><span class="num">01</span> About me <span class="emoji">🧑‍💻</span></h2>
+  <div class="about-grid">
+    <div>{{ p.about | markdownify }}</div>
+    {% if p.fun_facts.size > 0 %}
+    <div class="card fun">
+      <h3>🎲 Fun facts</h3>
+      <ul class="facts">{% for f in p.fun_facts %}<li>{{ f }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+  <h3>What I'm into</h3>
+  <div class="tags">{% for i in p.interests %}<span>{{ i }}</span>{% endfor %}</div>
+</section>
 
-    <!-- RESEARCH -->
-    <section id="research" class="wrap">
-      <h2><span class="num">02</span> Research <span class="emoji">🔬</span></h2>
-      <div class="cards">
-        <article class="card wide">
-          <span class="badge b-green">🎤 ICCIT 2026 · Accepted (Oral)</span>
-          <h3>Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection</h3>
-          <p>System logs change as software is patched and hardware replaced, so anomaly detectors trained on old data
-            quietly lose accuracy. Existing adaptive methods need immediate ground-truth labels, which real deployments
-            don't have. We present a detector that spots drift from the input stream alone and explains
-            <em>which log templates</em> caused it.</p>
-          <ul class="list results">
-            <li><strong>BGL:</strong> recall raised from 0.534 to 0.696 with precision held at 1.000; drift detected
-              ~3 days earlier than an error-driven detector given immediate labels</li>
-            <li><strong>HDFS:</strong> zero false alarms across 172,519 blocks</li>
-            <li>Seven months of adaptation in under 3 CPU-seconds, with no GPU at any stage</li>
-          </ul>
-          <p class="meta">Log Anomaly Detection · Concept Drift · Explainability · BGL · HDFS</p>
-        </article>
-        <article class="card">
-          <span class="badge b-yellow">⏳ Under Review · ICEEICT 2027</span>
-          <h3>Lightweight Cryptography for Secure IoT Video</h3>
-          <p>Benchmarks ASCON-128, ChaCha20-Poly1305 and AES-128-GCM for real-time video over DTLS 1.3 on ESP32-CAM,
-            Arduino Mega and Raspberry Pi Zero 2W. ASCON fits in under 600 B of RAM, and ChaCha20 reaches 24.6 fps at
-            480p while using 22.3% less energy per frame than AES-GCM.</p>
-          <p class="meta">ASCON · ChaCha20 · AES-GCM · DTLS 1.3 · ESP32</p>
-        </article>
-        <article class="card">
-          <span class="badge b-blue">🎓 Undergraduate Thesis · Ongoing</span>
-          <h3>Benchmarking NIST Post-Quantum Cryptography Across Devices</h3>
-          <p>A reproducible, emulation-based way to compare ML-KEM, HQC, ML-DSA and Falcon from microcontrollers and
-            IoT boards up to servers, to help pick the right quantum-safe algorithm for each device.</p>
-          <p class="meta">ML-KEM · HQC · ML-DSA · Falcon · IoT · Reproducibility</p>
-        </article>
-      </div>
-    </section>
+<!-- RESEARCH -->
+<section id="research" class="wrap">
+  <h2><span class="num">02</span> Research <span class="emoji">🔬</span></h2>
+  <div class="cards">
+    {% for r in site.data.research %}
+    <article class="card{% if r.wide %} wide{% endif %}">
+      <span class="badge b-{{ r.color | default: 'blue' }}">{{ r.status }}</span>
+      <h3>{{ r.title }}</h3>
+      <div class="md">{{ r.description | markdownify }}</div>
+      {% if r.tags and r.tags != "" %}<p class="meta">{{ r.tags }}</p>{% endif %}
+      {% if r.link and r.link != "" %}<a class="link" href="{{ r.link }}" target="_blank">Read more →</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-    <!-- PUBLICATIONS -->
-    <section id="publications" class="wrap">
-      <h2><span class="num">03</span> Papers &amp; conferences <span class="emoji">📚</span></h2>
-      <ol class="pubs">
-        <li>Md. Fahad Islam Togor, Md. Jobayed Hazary, <strong>Md. Jobarul Islam</strong>, Mehedy Sazzat, and
-          Nahar Sultana. “Label-Free Drift Adaptation with Template-Level Explanation for Log Anomaly Detection.”
-          <em>29th International Conference on Computer and Information Technology (ICCIT 2026)</em>, Cox's Bazar,
-          Bangladesh. <span class="badge b-green">Accepted · Oral</span></li>
-        <li>Koushik Arko, <strong>Md. Jobarul Islam</strong>, Md. Mainul Islam, Abida Afrin, Sadia Afrin,
-          Fahmida Sultana Oishi, A.K.M Tamim Rahman, Bishwajit Banik Pathik, and Md. Mortuza Ahmmed. “SmartParkX: A
-          Real-Time IoT-Based Smart Parking System with RFID Authentication, Infrared Slot Monitoring, and
-          Web-Controlled Gate Automation.” <em>2nd IEEE Conference on Computing Applications and Systems
-          (COMPAS 2025)</em>, Kushtia, Bangladesh. <span class="badge b-green">Accepted</span></li>
-        <li><strong>Md. Jobarul Islam</strong> et al. A benchmark-driven evaluation of lightweight cryptography for
-          secure IoT video transmission. <span class="badge b-yellow">Under review · ICEEICT 2027</span></li>
-        <li><strong>Md. Jobarul Islam</strong> et al. Hardware-independent, reproducible benchmarking of NIST
-          post-quantum KEMs and signatures across device classes. <span class="badge b-blue">In preparation</span></li>
-      </ol>
-      <div class="confs">
-        <div class="conf card"><span class="big">🎤</span><div><b>ICCIT 2026</b><small>Dec 2026 · Cox's Bazar · Oral presentation</small></div></div>
-        <div class="conf card"><span class="big">🅿️</span><div><b>IEEE COMPAS 2025</b><small>Oct 2025 · Kushtia · IoT &amp; Data Analytics track</small></div></div>
-      </div>
-    </section>
+<!-- PUBLICATIONS -->
+<section id="publications" class="wrap">
+  <h2><span class="num">03</span> Papers &amp; conferences <span class="emoji">📚</span></h2>
+  <ol class="pubs">
+    {% for pub in site.data.publications %}
+    <li>{{ pub.citation | markdownify | remove: "<p>" | remove: "</p>" }}
+      {% if pub.status and pub.status != "" %}<span class="badge b-{{ pub.color | default: 'green' }}">{{ pub.status }}</span>{% endif %}
+      {% if pub.link and pub.link != "" %}<a class="link" href="{{ pub.link }}" target="_blank">[paper]</a>{% endif %}</li>
+    {% endfor %}
+  </ol>
+  <div class="confs">
+    {% for c in site.data.conferences %}
+    <div class="conf card"><span class="big">{{ c.icon }}</span><div><b>{{ c.name }}</b><small>{{ c.detail }}</small></div></div>
+    {% endfor %}
+  </div>
+</section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="wrap">
-      <h2><span class="num">04</span> Projects <span class="emoji">🛠️</span></h2>
-      <div class="filters" role="tablist">
-        <button class="on" data-f="all">All</button>
-        <button data-f="sec">🔐 Security</button>
-        <button data-f="iot">📟 IoT</button>
-        <button data-f="dev">💻 Dev &amp; ML</button>
-      </div>
-      <div class="cards" id="project-grid">
-        <article class="card proj" data-cat="sec">
-          <div class="p-icon">🧨</div>
-          <h3>Network Pen-Testing Lab</h3>
-          <p>Exploited Telnet, FTP and SSH on Metasploitable2; performed sniffing and man-in-the-middle attacks.</p>
-          <p class="meta">Nmap · Hydra · Bettercap · Metasploit</p>
-          <a class="link" href="https://drive.google.com/drive/folders/1bfmuQxHG0j2C5mU7z7vWp5gSOYEB_NN8" target="_blank">View report →</a>
-        </article>
-        <article class="card proj" data-cat="sec">
-          <div class="p-icon">📝</div>
-          <h3>Penetration Test Report (CEH)</h3>
-          <p>A full, structured pen test with findings, risk ratings and remediation, written for the CEH course.</p>
-          <p class="meta">Reporting · Risk assessment</p>
-          <a class="link" href="https://github.com/jobarulislam/PENETRATION_TEST_REPORT_CEH_1" target="_blank">GitHub →</a>
-        </article>
-        <article class="card proj" data-cat="sec">
-          <div class="p-icon">🕸️</div>
-          <h3>Web App Exploitation: bWAPP &amp; DVWA</h3>
-          <p>Exploited SQL Injection, XSS and other web flaws with Burp Suite, and reported the fixes.</p>
-          <p class="meta">Burp Suite · SQLi · XSS</p>
-          <span class="links">
-            <a class="link" href="https://github.com/jobarulislam/Exploit2_web_application-_PENETRATION_TEST_REPORT-" target="_blank">bWAPP →</a>
-            <a class="link" href="https://github.com/jobarulislam/SQL-Injection-Attacks-on-DVWA" target="_blank">SQLi →</a>
-            <a class="link" href="https://github.com/jobarulislam/Cross-Site-Scripting-XSS-vulnerabilities" target="_blank">XSS →</a>
-          </span>
-        </article>
-        <article class="card proj" data-cat="sec">
-          <div class="p-icon">🔎</div>
-          <h3>Website Vulnerability Scanning</h3>
-          <p>Scanned a web server with Nikto to find misconfigurations and outdated components, with a written report.</p>
-          <p class="meta">Nikto · Web server security</p>
-          <a class="link" href="https://github.com/jobarulislam/Website-Vulnerability-Scanning-by-nikto" target="_blank">GitHub →</a>
-        </article>
-        <article class="card proj" data-cat="sec">
-          <div class="p-icon">🎣</div>
-          <h3>Social Engineering with BeEF</h3>
-          <p>Demonstrated browser-hooking social engineering attacks in a lab with the Browser Exploitation Framework.</p>
-          <p class="meta">BeEF · Social engineering</p>
-          <a class="link" href="https://github.com/jobarulislam/use-of-BeEF" target="_blank">GitHub →</a>
-        </article>
-        <article class="card proj" data-cat="sec">
-          <div class="p-icon">🗺️</div>
-          <h3>Recon &amp; Information Gathering</h3>
-          <p>Mapped open ports, DNS records, IP ranges and subdomains of a target, plus a Kali tools walkthrough.</p>
-          <p class="meta">Nmap · Whois · DNSenum · Dorking</p>
-          <span class="links">
-            <a class="link" href="https://drive.google.com/drive/folders/1Uo4kLSw7jEkouULMwdvaXEwk8CnqBIcv" target="_blank">Recon →</a>
-            <a class="link" href="https://github.com/jobarulislam/Use-of-kali-tools" target="_blank">Kali tools →</a>
-          </span>
-        </article>
-        <article class="card proj" data-cat="iot">
-          <div class="p-icon">🅿️</div>
-          <h3>SmartParkX</h3>
-          <p>IoT smart parking with RFID gate entry, infrared slot detection and a live web dashboard. Published at IEEE COMPAS 2025.</p>
-          <p class="meta">Arduino Mega · ESP8266 · RFID · IR sensors</p>
-        </article>
-        <article class="card proj" data-cat="iot">
-          <div class="p-icon">🌱</div>
-          <h3>SoilSyncX</h3>
-          <p>Smart irrigation that senses soil moisture, rain and water level, and runs the pump automatically or from a web dashboard.</p>
-          <p class="meta">Arduino Uno · ESP8266 · Sensors</p>
-          <a class="link" href="https://github.com/jobarulislam/SoilSyncX" target="_blank">GitHub →</a>
-        </article>
-        <article class="card proj" data-cat="dev">
-          <div class="p-icon">🧠</div>
-          <h3>CNN Image Classification</h3>
-          <p>Built and trained a convolutional neural network for image classification.</p>
-          <p class="meta">Python · Jupyter · Deep Learning</p>
-          <a class="link" href="https://github.com/jobarulislam/CVPR_ASSIGNMENT_CNN_22-49971-3" target="_blank">GitHub →</a>
-        </article>
-        <article class="card proj" data-cat="dev">
-          <div class="p-icon">🛒</div>
-          <h3>Amazon Clone</h3>
-          <p>E-commerce front-end with product listing and a working cart in vanilla JavaScript.</p>
-          <p class="meta">HTML · CSS · JavaScript</p>
-          <a class="link" href="https://github.com/jobarulislam/Amazon_clone_project" target="_blank">GitHub →</a>
-        </article>
-        <article class="card proj" data-cat="dev">
-          <div class="p-icon">🗄️</div>
-          <h3>Web Technologies Team Project</h3>
-          <p>A database-driven web application built as a team with Git/GitHub.</p>
-          <p class="meta">PHP · MySQL · JavaScript</p>
-          <a class="link" href="https://github.com/jobarulislam/WebTech_Summer25-26_Group_2" target="_blank">GitHub →</a>
-        </article>
-        <article class="card proj" data-cat="dev">
-          <div class="p-icon">🦖</div>
-          <h3>T-Rex Run Game</h3>
-          <p>The classic offline dino game rebuilt in Python with Pygame: jumping physics, obstacles and graphics.</p>
-          <p class="meta">Python · Pygame</p>
-          <a class="link" href="https://github.com/jobarulislam/T_REX_RUN" target="_blank">GitHub →</a>
-        </article>
-      </div>
-    </section>
+<!-- PROJECTS -->
+<section id="projects" class="wrap">
+  <h2><span class="num">04</span> Projects <span class="emoji">🛠️</span></h2>
+  <div class="filters" role="tablist">
+    <button class="on" data-f="all">All</button>
+    <button data-f="sec">🔐 Security</button>
+    <button data-f="iot">📟 IoT</button>
+    <button data-f="dev">💻 Dev &amp; ML</button>
+  </div>
+  <div class="cards" id="project-grid">
+    {% for pr in site.data.projects %}
+    <article class="card proj" data-cat="{{ pr.category }}">
+      {% if pr.image and pr.image != "" %}<img class="p-img" src="{{ pr.image }}" alt="{{ pr.title }}" loading="lazy">
+      {% else %}<div class="p-icon">{{ pr.icon | default: "🧩" }}</div>{% endif %}
+      <h3>{{ pr.title }}</h3>
+      <p>{{ pr.description }}</p>
+      {% if pr.tech and pr.tech != "" %}<p class="meta">{{ pr.tech }}</p>{% endif %}
+      {% if pr.links.size > 0 %}<span class="links">{% for l in pr.links %}<a class="link" href="{{ l.url }}" target="_blank">{{ l.label }} →</a>{% endfor %}</span>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-    <!-- COMPETITIVE PROGRAMMING -->
-    <section id="cp" class="wrap">
-      <h2><span class="num">05</span> Competitive programming <span class="emoji">🏁</span></h2>
-      <div class="cp-grid">
-        <div class="card cp-main">
-          <h3>🚀 Phitron CP course <span class="badge b-yellow">Ongoing</span></h3>
-          <div class="progress">
-            <div class="step done">C ✓</div><div class="step done">C++ ✓</div><div class="step next">Python ⏳</div><div class="step">Contests 🏆</div>
-          </div>
-          <p>Data structures, algorithms and problem solving in C/C++. I'm working toward regular rated contests.</p>
-          <a class="link" href="https://github.com/jobarulislam/Phitron" target="_blank">Practice code on GitHub →</a>
-        </div>
-        <a class="card cp-link" href="https://codeforces.com/profile/jobarul" target="_blank">
-          <span class="big">📊</span><b>Codeforces</b><small>@jobarul</small>
-        </a>
-        <a class="card cp-link" href="https://www.hackerrank.com/profile/jobarulislam1203" target="_blank">
-          <span class="big">💚</span><b>HackerRank</b><small>@jobarulislam1203</small>
-        </a>
-        <a class="card cp-link" href="https://github.com/jobarulislam/Assembly_language" target="_blank">
-          <span class="big">⚙️</span><b>8086 Assembly</b><small>low-level programs</small>
-        </a>
-      </div>
-    </section>
+<!-- SHORTS -->
+{% if site.data.shorts.size > 0 %}
+<section id="shorts" class="wrap">
+  <h2><span class="num">🎬</span> Project shorts <span class="emoji">📱</span></h2>
+  <div class="shorts">
+    {% for s in site.data.shorts %}
+    <div class="card short">
+      <div class="short-frame" data-video="{% if s.video_file and s.video_file != '' %}{{ s.video_file }}{% else %}{{ s.video_url }}{% endif %}"></div>
+      <h3>{{ s.title }}</h3>
+      {% if s.description and s.description != "" %}<p>{{ s.description }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
-    <!-- SKILLS -->
-    <section id="skills" class="wrap">
-      <h2><span class="num">06</span> Toolbox &amp; certifications <span class="emoji">🧰</span></h2>
-      <div class="toolbox">
-        <div class="card tool"><h4>🔐 Cybersecurity</h4><div class="tags"><span>Penetration Testing</span><span>Vulnerability Assessment</span><span>Web App Security</span><span>OSINT</span><span>MITM</span><span>Social Engineering</span></div></div>
-        <div class="card tool"><h4>🌐 Networking</h4><div class="tags"><span>TCP/IP &amp; OSI</span><span>DNS</span><span>Network Scanning</span><span>Packet Analysis</span></div></div>
-        <div class="card tool"><h4>🧰 Security tools</h4><div class="tags"><span>Kali Linux</span><span>Nmap</span><span>Metasploit</span><span>Burp Suite</span><span>Wireshark</span><span>Bettercap</span><span>Hydra</span><span>Nikto</span><span>BeEF</span></div></div>
-        <div class="card tool"><h4>⌨️ Programming</h4><div class="tags"><span>C</span><span>C++</span><span>Python</span><span>JavaScript</span><span>PHP</span><span>SQL</span><span>Assembly</span><span>Git</span></div></div>
-        <div class="card tool"><h4>🖥️ Web</h4><div class="tags"><span>HTML5</span><span>CSS3</span><span>JS (DOM, ES6)</span><span>MySQL</span></div></div>
-        <div class="card tool"><h4>📟 IoT</h4><div class="tags"><span>Arduino</span><span>ESP8266 / ESP32</span><span>Raspberry Pi</span><span>Sensors &amp; RFID</span></div></div>
-      </div>
-      <h3>🏅 Certifications</h3>
-      <div class="certs">
-        <div class="cert"><span>🛡️</span><b>CEH-track Ethical Hacking Course</b><small>Creative IT Institute · Completed</small></div>
-        <div class="cert"><span>🕵️</span><b>Ethical Hacker</b><small>Cisco Networking Academy</small></div>
-        <div class="cert"><span>🔒</span><b>Cybersecurity Essentials</b><small>Cisco Networking Academy</small></div>
-        <div class="cert"><span>🖥️</span><b>IT Essentials</b><small>Cisco Networking Academy</small></div>
-        <div class="cert"><span>💳</span><b>Cybersecurity Job Simulation</b><small>Mastercard (Forage)</small></div>
-        <div class="cert"><span>🐍</span><b>Python</b><small>codedex.io · UniAthena &amp; Cambridge Intl.</small></div>
-      </div>
-    </section>
+<!-- COMPETITIVE PROGRAMMING -->
+{% assign cp = site.data.cp %}
+<section id="cp" class="wrap">
+  <h2><span class="num">05</span> Competitive programming <span class="emoji">🏁</span></h2>
+  <div class="cp-grid">
+    <div class="card cp-main">
+      <h3>🚀 {{ cp.course }} <span class="badge b-yellow">{{ cp.course_status }}</span></h3>
+      <div class="progress">{% for s in cp.steps %}<div class="step {{ s.state }}">{{ s.label }}</div>{% endfor %}</div>
+      <p>{{ cp.course_text }}</p>
+      {% if cp.course_link and cp.course_link != "" %}<a class="link" href="{{ cp.course_link }}" target="_blank">Practice code on GitHub →</a>{% endif %}
+    </div>
+    {% for pf in cp.profiles %}
+    <a class="card cp-link" href="{{ pf.url }}" target="_blank"><span class="big">{{ pf.icon }}</span><b>{{ pf.name }}</b><small>{{ pf.handle }}</small></a>
+    {% endfor %}
+  </div>
+</section>
 
-    <!-- JOURNEY -->
-    <section id="journey" class="wrap">
-      <h2><span class="num">07</span> Journey <span class="emoji">🧭</span></h2>
-      <div class="timeline">
-        <article><span class="dot">🎯</span><span class="date">Jan 2027 →</span>
-          <h3>Looking for an internship</h3><p class="sub">Cybersecurity · Networking · Software</p></article>
-        <article><span class="dot">🎤</span><span class="date">Dec 2026</span>
-          <h3>Oral presentation at ICCIT 2026</h3><p class="sub">Log anomaly detection paper</p></article>
-        <article><span class="dot">🏁</span><span class="date">2026</span>
-          <h3>Started competitive programming at Phitron</h3><p class="sub">C &amp; C++ modules completed</p></article>
-        <article><span class="dot">🅿️</span><span class="date">Oct 2025</span>
-          <h3>First paper accepted at IEEE COMPAS 2025</h3><p class="sub">SmartParkX</p></article>
-        <article><span class="dot">🛡️</span><span class="date">2025</span>
-          <h3>Completed CEH-track ethical hacking course</h3><p class="sub">Creative IT Institute</p></article>
-        <article><span class="dot">🎓</span><span class="date">2022</span>
-          <h3>Started B.Sc. in CSE at AIUB</h3><p class="sub">Major: Cybersecurity &amp; Networking</p></article>
-      </div>
-      <h3>🤝 Beyond the screen</h3>
-      <div class="cards">
-        <div class="card mini"><span class="big">🩸</span><b>Volunteer</b><small>Bangladesh Red Crescent Society</small></div>
-        <div class="card mini"><span class="big">🎭</span><b>Organizational Secretary &amp; Theatre Artist</b><small>Theatre Repertory, Bagerhat</small></div>
-        <div class="card mini"><span class="big">🎬</span><b>Assistant Director</b><small>Prekkha Greehoo Visual Factory</small></div>
-      </div>
-    </section>
+<!-- CODE SNIPPETS -->
+{% if site.data.snippets.size > 0 %}
+<section id="code" class="wrap">
+  <h2><span class="num">06</span> Code corner <span class="emoji">⌨️</span></h2>
+  <div class="snippets">
+    {% for sn in site.data.snippets %}
+    <details class="card snippet"{% if forloop.first %} open{% endif %}>
+      <summary><span class="badge b-blue">{{ sn.language }}</span> {{ sn.title }}</summary>
+      {% if sn.description and sn.description != "" %}<p>{{ sn.description }}</p>{% endif %}
+      <div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code class="language-{{ sn.language }}">{{ sn.code | escape }}</code></pre></div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
-    <!-- CONTACT -->
-    <section id="contact" class="wrap contact">
-      <h2>Let's connect <span class="emoji wave">👋</span></h2>
-      <p>Open to internships, research collaboration and CTF teammates. Based in Dhaka, Bangladesh.</p>
-      <div class="btns center">
-        <a class="btn primary" href="mailto:jobarulislam1203@gmail.com">✉️ Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/jobarulislam/" target="_blank">💼 LinkedIn</a>
-        <a class="btn" href="https://github.com/jobarulislam" target="_blank">🐙 GitHub</a>
-        <a class="btn" href="https://codeforces.com/profile/jobarul" target="_blank">📊 Codeforces</a>
-      </div>
-      <p class="mail">jobarulislam1203@gmail.com</p>
-    </section>
-  </main>
+<!-- BLOG PREVIEW -->
+{% if site.posts.size > 0 %}
+<section id="blog" class="wrap">
+  <h2><span class="num">07</span> From the blog <span class="emoji">✍️</span></h2>
+  <div class="cards">
+    {% for post in site.posts limit: 3 %}
+    <a class="card post-card" href="{{ post.url }}">
+      {% if post.cover and post.cover != "" %}<img src="{{ post.cover }}" alt="">{% endif %}
+      <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <h3>{{ post.title }}</h3>
+      <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 25 }}{% endif %}</p>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="more"><a class="btn" href="/blog/">All posts →</a></p>
+</section>
+{% endif %}
 
-  <footer class="wrap foot">
-    <p>Built with ☕ and curiosity · © <span id="year"></span> Md Jobarul Islam</p>
-    <p class="hint">psst… try the 🌞 button a few times</p>
-  </footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<!-- SKILLS & ACHIEVEMENTS -->
+<section id="skills" class="wrap">
+  <h2><span class="num">08</span> Toolbox &amp; certifications <span class="emoji">🧰</span></h2>
+  <div class="toolbox">
+    {% for g in site.data.skills %}
+    <div class="card tool"><h4>{{ g.group }}</h4><div class="tags">{% for s in g.items %}<span>{{ s }}</span>{% endfor %}</div></div>
+    {% endfor %}
+  </div>
+  <h3>🏅 Certifications</h3>
+  <div class="certs">
+    {% for c in site.data.certifications %}
+    {% if c.link and c.link != "" %}<a class="cert" href="{{ c.link }}" target="_blank">{% else %}<div class="cert">{% endif %}
+      <span>{{ c.icon | default: "🏅" }}</span><b>{{ c.name }}</b><small>{{ c.issuer }}</small>
+    {% if c.link and c.link != "" %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% assign wins = site.data.achievements | sort: "date" | reverse %}
+{% if wins.size > 0 %}
+<section id="achievements" class="wrap">
+  <h2><span class="num">09</span> Achievements <span class="emoji">🏆</span></h2>
+  <div class="cards">
+    {% for a in wins %}
+    <div class="card win">
+      <span class="big">{{ a.icon | default: "🏆" }}</span>
+      <span class="date">{{ a.date | date: "%b %Y" }}</span>
+      <h3>{{ a.title }}</h3>
+      {% if a.description and a.description != "" %}<p>{{ a.description }}</p>{% endif %}
+      {% if a.image and a.image != "" %}<img class="win-img zoomable" src="{{ a.image }}" alt="{{ a.title }}" loading="lazy">{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- MOMENTS -->
+{% if site.data.moments.size > 0 %}
+<section id="moments" class="wrap">
+  <h2><span class="num">📸</span> Moments <span class="emoji">✨</span></h2>
+  <p class="lead">A few snapshots from life beyond the keyboard.</p>
+  <div class="moments">
+    {% for m in site.data.moments %}
+    <figure class="polaroid">
+      <img class="zoomable" src="{{ m.image }}" alt="{{ m.caption | escape }}" loading="lazy" data-caption="{{ m.caption | escape }}{% if m.year and m.year != '' %} · {{ m.year }}{% endif %}">
+      <figcaption>{{ m.caption }}{% if m.category and m.category != "" %}<small>{{ m.category }}{% if m.year and m.year != "" %} · {{ m.year }}{% endif %}</small>{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- JOURNEY -->
+<section id="journey" class="wrap">
+  <h2><span class="num">10</span> Journey <span class="emoji">🧭</span></h2>
+  <div class="timeline">
+    {% for j in site.data.journey %}
+    <article><span class="dot">{{ j.icon }}</span><span class="date">{{ j.date }}</span>
+      <h3>{{ j.title }}</h3>{% if j.sub and j.sub != "" %}<p class="sub">{{ j.sub }}</p>{% endif %}</article>
+    {% endfor %}
+  </div>
+  {% if site.data.activities.size > 0 %}
+  <h3>🤝 Beyond the screen</h3>
+  <div class="cards">
+    {% for a in site.data.activities %}
+    <div class="card mini"><span class="big">{{ a.icon }}</span><b>{{ a.role }}</b><small>{{ a.org }}</small></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap contact">
+  <h2>Let's connect <span class="emoji wave">👋</span></h2>
+  <p>{{ p.contact_text }} Based in {{ p.location }}.</p>
+  <div class="btns center">
+    <a class="btn primary" href="mailto:{{ p.email }}">✉️ Email me</a>
+    {% for s in p.socials %}<a class="btn" href="{{ s.url }}" target="_blank">{{ s.label }}</a>{% endfor %}
+  </div>
+  <p class="mail">{{ p.email }}</p>
+</section>

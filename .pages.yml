@@ -1,0 +1,277 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  # ---------- Blog ----------
+  - name: posts
+    label: "✍️ Blog posts"
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    create: { label: New blog post }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, options: { format: yyyy-MM-dd } }
+      - { name: description, label: Short summary (shown on cards), type: text }
+      - { name: cover, label: Cover image (optional), type: image }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Post content, type: rich-text }
+
+  # ---------- Quick updates ----------
+  - name: updates
+    label: "📣 Latest updates"
+    type: file
+    path: _data/updates.yml
+    list: true
+    fields:
+      - { name: date, label: Date, type: date, options: { format: yyyy-MM-dd } }
+      - { name: icon, label: Emoji, type: string, default: "✨" }
+      - { name: text, label: Update text, type: string, required: true }
+
+  # ---------- Achievements ----------
+  - name: achievements
+    label: "🏆 Achievements"
+    type: file
+    path: _data/achievements.yml
+    list: true
+    fields:
+      - { name: icon, label: Emoji, type: string, default: "🏆" }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, options: { format: yyyy-MM-dd } }
+      - { name: description, label: Description, type: text }
+      - { name: image, label: Photo / certificate (optional), type: image }
+
+  # ---------- Projects ----------
+  - name: projects
+    label: "🛠️ Projects"
+    type: file
+    path: _data/projects.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: icon, label: Emoji, type: string, default: "🧩" }
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - { value: sec, label: "Security" }
+            - { value: iot, label: "IoT" }
+            - { value: dev, label: "Dev & ML" }
+      - { name: description, label: Description, type: text }
+      - { name: tech, label: "Tools / tech (e.g. Nmap · Burp Suite)", type: string }
+      - { name: image, label: Screenshot (optional, replaces emoji), type: image }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Button text, type: string }
+          - { name: url, label: URL, type: string }
+
+  # ---------- Project shorts ----------
+  - name: shorts
+    label: "🎬 Project shorts (videos)"
+    type: file
+    path: _data/shorts.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text }
+      - { name: video_url, label: "YouTube / Shorts link", type: string, description: "Paste a YouTube or YouTube Shorts link. Best option for videos." }
+      - { name: video_file, label: "Or upload a small MP4 (under 20 MB)", type: file, options: { extensions: [mp4, webm] } }
+
+  # ---------- Code snippets ----------
+  - name: snippets
+    label: "⌨️ Code corner"
+    type: file
+    path: _data/snippets.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: language
+        label: Language
+        type: select
+        options:
+          values:
+            - { value: cpp, label: "C++" }
+            - { value: c, label: "C" }
+            - { value: python, label: "Python" }
+            - { value: javascript, label: "JavaScript" }
+            - { value: php, label: "PHP" }
+            - { value: sql, label: "SQL" }
+            - { value: bash, label: "Bash / Shell" }
+            - { value: x86asm, label: "Assembly" }
+            - { value: plaintext, label: "Plain text" }
+      - { name: description, label: Description, type: text }
+      - { name: code, label: Code (paste here), type: text }
+
+  # ---------- Moments ----------
+  - name: moments
+    label: "📸 Moments (photo gallery)"
+    type: file
+    path: _data/moments.yml
+    list: true
+    fields:
+      - { name: image, label: Photo, type: image, required: true }
+      - { name: caption, label: Caption, type: string }
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Volunteering, Theatre, Film-making, Conference, Campus, Competition, Other]
+      - { name: year, label: Year, type: string }
+
+  # ---------- Research & papers ----------
+  - name: research
+    label: "🔬 Research"
+    type: file
+    path: _data/research.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: status, label: "Status badge (e.g. 🎤 ICCIT 2026 · Accepted)", type: string }
+      - name: color
+        label: Badge colour
+        type: select
+        options: { values: [green, yellow, blue] }
+      - { name: wide, label: Full-width card, type: boolean }
+      - { name: description, label: Description, type: rich-text }
+      - { name: tags, label: "Keywords (separate with ·)", type: string }
+      - { name: link, label: Link (optional), type: string }
+
+  - name: publications
+    label: "📚 Publications"
+    type: file
+    path: _data/publications.yml
+    list: true
+    fields:
+      - { name: citation, label: "Citation (use **bold** for your name)", type: text, required: true }
+      - { name: status, label: Status, type: string }
+      - name: color
+        label: Badge colour
+        type: select
+        options: { values: [green, yellow, blue] }
+      - { name: link, label: Paper link (optional), type: string }
+
+  - name: conferences
+    label: "🎤 Conferences"
+    type: file
+    path: _data/conferences.yml
+    list: true
+    fields:
+      - { name: icon, label: Emoji, type: string }
+      - { name: name, label: Conference, type: string, required: true }
+      - { name: detail, label: "Details (date · place · role)", type: string }
+
+  # ---------- Skills, certs, CP ----------
+  - name: certifications
+    label: "🏅 Certifications"
+    type: file
+    path: _data/certifications.yml
+    list: true
+    fields:
+      - { name: icon, label: Emoji, type: string, default: "🏅" }
+      - { name: name, label: Certificate, type: string, required: true }
+      - { name: issuer, label: Issuer, type: string }
+      - { name: link, label: Certificate link (optional), type: string }
+
+  - name: skills
+    label: "🧰 Skills"
+    type: file
+    path: _data/skills.yml
+    list: true
+    fields:
+      - { name: group, label: Group, type: string, required: true }
+      - { name: items, label: Skills, type: string, list: true }
+
+  - name: cp
+    label: "🏁 Competitive programming"
+    type: file
+    path: _data/cp.yml
+    fields:
+      - { name: course, label: Course, type: string }
+      - { name: course_status, label: Status, type: string }
+      - name: steps
+        label: Progress steps
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Step, type: string }
+          - name: state
+            label: State
+            type: select
+            options: { values: [done, next, todo] }
+      - { name: course_text, label: Description, type: text }
+      - { name: course_link, label: Code link, type: string }
+      - name: profiles
+        label: Profiles
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: Emoji, type: string }
+          - { name: name, label: Site, type: string }
+          - { name: handle, label: Handle, type: string }
+          - { name: url, label: URL, type: string }
+
+  # ---------- Journey & activities ----------
+  - name: journey
+    label: "🧭 Journey timeline"
+    type: file
+    path: _data/journey.yml
+    list: true
+    fields:
+      - { name: icon, label: Emoji, type: string }
+      - { name: date, label: "When (e.g. Dec 2026)", type: string }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: sub, label: Subtitle, type: string }
+
+  - name: activities
+    label: "🤝 Activities"
+    type: file
+    path: _data/activities.yml
+    list: true
+    fields:
+      - { name: icon, label: Emoji, type: string }
+      - { name: role, label: Role, type: string, required: true }
+      - { name: org, label: Organization, type: string }
+
+  # ---------- Profile ----------
+  - name: profile
+    label: "👤 Profile & homepage"
+    type: file
+    path: _data/profile.yml
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: hello, label: Greeting, type: string }
+      - { name: roles, label: Typing roles, type: string, list: true }
+      - { name: lead, label: Intro line, type: text }
+      - { name: status, label: Status pill, type: string }
+      - { name: photo, label: Profile photo, type: image }
+      - { name: cv, label: CV (PDF), type: file, options: { extensions: [pdf] } }
+      - { name: photo_tags, label: Stickers on photo (max 2), type: string, list: true }
+      - name: stats
+        label: Stats boxes (max 4)
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Number, type: number }
+          - { name: suffix, label: "Suffix (e.g. +)", type: string }
+          - { name: label, label: Label, type: string }
+      - { name: about, label: About me, type: rich-text }
+      - { name: fun_facts, label: Fun facts, type: string, list: true }
+      - { name: interests, label: Interests, type: string, list: true }
+      - { name: email, label: Email, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: contact_text, label: Contact text, type: string }
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Button text, type: string }
+          - { name: url, label: URL, type: string }
