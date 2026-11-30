@@ -1,9 +1,9 @@
 - group: "🔐 Cybersecurity"
-  items: [Penetration Testing, Vulnerability Assessment, Web App Security, OSINT, MITM, Social Engineering]
+  items: [Penetration Testing, Vulnerability Assessment, Vulnerability Scanning, Web App Security, OSINT, MITM, Social Engineering]
 - group: "🌐 Networking"
   items: ["TCP/IP & OSI", DNS, Network Scanning, Packet Analysis]
 - group: "🧰 Security tools"
-  items: [Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, Bettercap, Hydra, Nikto, BeEF]
+  items: [Kali Linux, Nmap, Metasploit, Burp Suite, Wireshark, Bettercap, Hydra, Nikto, BeEF, TryHackMe, Hack The Box]
 - group: "⌨️ Programming"
   items: [C, C++, Python, JavaScript, PHP, SQL, Assembly, Git]
 - group: "🖥️ Web"

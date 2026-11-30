@@ -8,7 +8,7 @@ roles:
   - Researcher
   - Web Developer
 lead: "Final-year CSE student at **AIUB** majoring in **Cybersecurity & Networking**. I break things to make them safer, solve problems for fun, and publish research along the way."
-status: Open to internships from January 2027
+status: "Open to internships from Jan 2027 · on-site, hybrid or remote"
 photo: /photo.jpg
 cv: /cv.pdf
 photo_tags:
@@ -20,7 +20,7 @@ stats:
   - { value: 30, suffix: "+", label: GitHub repos }
   - { value: 6, suffix: "", label: certifications }
 about: |
-  I'm a final-year Computer Science & Engineering student at **American International University-Bangladesh (AIUB)**, majoring in **Cybersecurity & Networking**. I completed a CEH-track ethical hacking course at Creative IT Institute and have hands-on experience in penetration testing, network reconnaissance and web application security.
+  I'm a final-year Computer Science & Engineering student at **American International University-Bangladesh (AIUB)**, majoring in **Cybersecurity & Networking**. I completed a CEH course in ethical hacking at Creative IT Institute, and since January 2025 I have been sharpening my skills on **TryHackMe** and **Hack The Box**: vulnerability scanning, penetration testing, reconnaissance and web application security.
 
   I'm also a **competitive programmer** in training. I'm working through Phitron's CP course (C and C++ done, Python next) and solving problems on Codeforces and HackerRank.
 

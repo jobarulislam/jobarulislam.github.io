@@ -1,6 +1,7 @@
-- { icon: "🎯", date: "Jan 2027 →", title: Looking for an internship, sub: Cybersecurity · Networking · Software }
+- { icon: "🎯", date: "Jan 2027 →", title: Looking for an internship, sub: "Cybersecurity · Networking · Software — on-site, hybrid or remote" }
 - { icon: "🎤", date: Dec 2026, title: Oral presentation at ICCIT 2026, sub: Log anomaly detection paper }
 - { icon: "🏁", date: "2026", title: Started competitive programming at Phitron, sub: "C & C++ modules completed" }
+- { icon: "🛡️", date: Jan 2026, title: Completed CEH course in ethical hacking, sub: Creative IT Institute }
 - { icon: "🅿️", date: Oct 2025, title: First paper accepted at IEEE COMPAS 2025, sub: SmartParkX }
-- { icon: "🛡️", date: "2025", title: Completed CEH-track ethical hacking course, sub: Creative IT Institute }
+- { icon: "🧪", date: "Jan 2025 →", title: "Hands-on security practice on TryHackMe & Hack The Box", sub: "Vulnerability scanning, pen testing and recon labs" }
 - { icon: "🎓", date: "2022", title: Started B.Sc. in CSE at AIUB, sub: "Major: Cybersecurity & Networking" }

@@ -1,6 +1,6 @@
-- { icon: "🛡️", name: CEH-track Ethical Hacking Course, issuer: Creative IT Institute · Completed, link: "" }
-- { icon: "🕵️", name: Ethical Hacker, issuer: Cisco Networking Academy, link: "" }
-- { icon: "🔒", name: Cybersecurity Essentials, issuer: Cisco Networking Academy, link: "" }
-- { icon: "🖥️", name: IT Essentials, issuer: Cisco Networking Academy, link: "" }
-- { icon: "💳", name: Cybersecurity Job Simulation, issuer: Mastercard (Forage), link: "" }
-- { icon: "🐍", name: Python, issuer: "codedex.io · UniAthena & Cambridge Intl.", link: "" }
+- { icon: "🛡️", name: "CEH Course: Ethical Hacking", issuer: "Creative IT Institute · Jan 2026", link: "" }
+- { icon: "🕵️", name: Ethical Hacker, issuer: "Cisco Networking Academy · Jan 2025", link: "" }
+- { icon: "🔒", name: Introduction to Cybersecurity, issuer: "Cisco Networking Academy · Mar 2025", link: "" }
+- { icon: "🖥️", name: IT Essentials, issuer: "Cisco · Dec 2022", link: "https://www.credly.com/badges/cadbb9ed-ede1-4481-ab5f-1608998fca80" }
+- { icon: "💳", name: Cybersecurity Job Simulation, issuer: "Mastercard (Forage) · Jun 2025", link: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/mfxGwGDp6WkQmtmTf/vcKAB5yYAgvemepGQ_mfxGwGDp6WkQmtmTf_TTJYtWtviYCvoybuz_1750636618571_completion_certificate.pdf" }
+- { icon: "🐍", name: Basics of Python, issuer: "UniAthena · May 2025 · also codedex.io", link: "" }
