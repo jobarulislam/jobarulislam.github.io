@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { background: var(--bg); color: var(--text); font: 16px/1.7 var(--sans); overflow-x: hidden; transition: background-color .3s, color .3s; }
 a { color: inherit; }
 img { max-width: 100%; }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 h1, h2, h3, h4 { font-family: var(--head); line-height: 1.25; letter-spacing: -.01em; }
 section { padding: 72px 20px; }
 section p + p { margin-top: 12px; }
