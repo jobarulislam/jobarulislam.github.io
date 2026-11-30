@@ -2,11 +2,53 @@
 layout: default
 ---
 {% assign p = site.data.profile %}
+<!-- SPLIT HERO: security | code -->
+{% assign sp = p.split %}
+<section class="split-hero" id="splitHero" aria-label="Security and code">
+  <div class="sh-head wrap">
+    <p class="hello">{{ p.hello }}</p>
+    <h1>{{ p.name }}</h1>
+  </div>
+  <div class="sh-stage wrap" id="shStage">
+    <div class="sh-bg" aria-hidden="true">
+      <div class="bg-left"><canvas id="netCanvas"></canvas></div>
+      <div class="bg-right"><pre class="code-bg">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    int n; cin &gt;&gt; n;
+    vector&lt;int&gt; a(n);
+    for (auto &amp;x : a) cin &gt;&gt; x;
+    sort(a.begin(), a.end());
+    long long best = 0;
+    for (int i = 0; i &lt; n; i++)
+        best = max(best, 1LL * a[i] * (n - i));
+    cout &lt;&lt; best &lt;&lt; '\n';
+}
+// verdict: Accepted</pre></div>
+      <div class="bg-seam"></div>
+    </div>
+    <a class="sh-side sh-left" href="#projects" data-filter="sec">
+      <span class="sh-kicker">// {{ sp.left_kicker | default: "security & networking" }}</span>
+      <span class="sh-title sec-title">{{ sp.left_title | default: "secure_" }}</span>
+      <span class="sh-text">{{ sp.left_text }}</span>
+      <span class="sh-link">See security work →</span>
+    </a>
+    <div class="sh-photo">
+      <img src="{{ p.photo }}" alt="Portrait of {{ p.name }}" width="800" height="1000" fetchpriority="high">
+    </div>
+    <a class="sh-side sh-right" href="#cp">
+      <span class="sh-kicker">// {{ sp.right_kicker | default: "code & problem solving" }}</span>
+      <span class="sh-title code-title">{{ sp.right_title | default: "<coder/>" | escape }}</span>
+      <span class="sh-text">{{ sp.right_text }}</span>
+      <span class="sh-link">See code &amp; CP →</span>
+    </a>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero wrap">
   <div class="hero-text">
-    <p class="hello">{{ p.hello }}</p>
-    <h1>{{ p.name }}</h1>
     <p class="role"><span id="typed" class="typed">{{ p.roles | first }}</span><span class="caret">|</span></p>
     <p class="lead">{{ p.lead | markdownify | remove: "<p>" | remove: "</p>" }}</p>
     {% if p.status and p.status != "" %}<p class="status"><span class="pulse"></span> {{ p.status }}</p>{% endif %}
@@ -16,10 +58,6 @@ layout: default
     </div>
   </div>
   <div class="hero-art">
-    <div class="sticker">
-      <img src="{{ p.photo }}" alt="Portrait of {{ p.name }}" width="210" height="210" fetchpriority="high">
-      {% for t in p.photo_tags limit: 2 %}<span class="tag t{{ forloop.index }}">{{ t }}</span>{% endfor %}
-    </div>
     <div class="terminal" id="terminal">
       <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span><b class="ctf-badge" id="ctfBadge" hidden>flag captured</b></div>
       <div class="term-body" id="termBody">

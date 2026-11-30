@@ -188,10 +188,66 @@ const revealIO = new IntersectionObserver(es => es.forEach(e => {
   revealIO.unobserve(e.target);
 }), { threshold: 0.05 });
 $$("main section").forEach(s => {
-  if (!s.classList.contains("hero")) s.classList.add("reveal");
+  if (!s.classList.contains("hero") && !s.classList.contains("split-hero")) s.classList.add("reveal");
   navIO.observe(s); revealIO.observe(s);
 });
 if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "/blog/"));
+
+// ---- Split hero: move the seam with the mouse, network animation on the security side ----
+(function splitHero() {
+  const stage = $("#shStage"), canvas = $("#netCanvas");
+  if (!stage || !canvas) return;
+  const fine = matchMedia("(hover: hover) and (min-width: 921px)").matches;
+  if (fine && !reduced) {
+    stage.addEventListener("mousemove", e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;            // 0..1
+      stage.style.setProperty("--split", (50 + (0.5 - x) * 28).toFixed(1) + "%");
+    });
+    stage.addEventListener("mouseleave", () => stage.style.setProperty("--split", "50%"));
+  }
+  $$(".sh-side[data-filter]").forEach(a => a.addEventListener("click", () => {
+    const b = $(`.filters button[data-f="${a.dataset.filter}"]`); if (b) b.click();
+  }));
+
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, nodes = [], edges = [], packets = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  function setup() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.max(12, Math.min(26, W / 45)));
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    nodes = Array.from({ length: n }, () => ({ x: 16 + rnd() * (W * 0.62 - 16), y: 16 + rnd() * (H - 32), r: 1.6 + rnd() * 1.8 }));
+    edges = [];
+    nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && Math.hypot(a.x - b.x, a.y - b.y) < 135) edges.push([a, b]); }));
+    packets = edges.length ? Array.from({ length: 7 }, () => ({ e: edges[Math.floor(rnd() * edges.length)], t: rnd(), s: 0.004 + rnd() * 0.006 })) : [];
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(94,227,154,0.16)";
+    edges.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); });
+    ctx.fillStyle = "rgba(94,227,154,0.55)";
+    nodes.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+    ctx.fillStyle = "#5ee39a";
+    packets.forEach(k => {
+      const [a, b] = k.e, x = a.x + (b.x - a.x) * k.t, y = a.y + (b.y - a.y) * k.t;
+      ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill();
+    });
+  }
+  function tick() {
+    if (!document.hidden) {
+      packets.forEach(k => { k.t += k.s; if (k.t > 1) { k.t = 0; k.e = edges[Math.floor(Math.random() * edges.length)]; } });
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  setup(); draw();
+  addEventListener("resize", () => { setup(); draw(); });
+  if (!reduced && packets.length) requestAnimationFrame(tick);
+})();
 
 // ---- Live GitHub activity (public API, no token needed) ----
 (async function ghActivity() {
