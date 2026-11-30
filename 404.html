@@ -1,0 +1,19 @@
+---
+layout: default
+title: Page not found
+description: This page does not exist.
+permalink: /404.html
+sitemap: false
+---
+<section class="wrap notfound">
+  <div class="terminal nf-term">
+    <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span></div>
+    <pre><span class="p">$ </span><span class="c">curl -I {{ page.url }}</span>
+<span class="h">HTTP/1.1 404 Not Found</span>
+<span class="o">The page you're looking for isn't here.</span>
+<span class="p">$ </span><span class="c">cd ~</span></pre>
+  </div>
+  <h1>404: nothing to exploit here</h1>
+  <p class="lead">The link may be old or mistyped. Head back to the home page to see my projects and research.</p>
+  <div class="btns center"><a class="btn primary" href="/">Go to home page</a><a class="btn" href="/blog/">Read the blog</a></div>
+</section>

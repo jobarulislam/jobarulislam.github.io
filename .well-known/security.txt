@@ -1,0 +1,4 @@
+Contact: mailto:jobarulislam1203@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, bn
+Canonical: https://jobarulislam.github.io/.well-known/security.txt

@@ -23,7 +23,8 @@ $("#burger").onclick = () => menu.classList.toggle("open");
 $$("a", menu).forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
 
 // ---- Typed roles ----
-const roles = (window.SITE_ROLES && window.SITE_ROLES.length) ? window.SITE_ROLES : [];
+let roles = [];
+try { roles = JSON.parse(document.body.dataset.roles || "[]"); } catch (e) {}
 const typed = $("#typed");
 if (typed && roles.length > 1 && !reduced) {
   let r = 0, i = roles[0].length, del = true;
@@ -103,12 +104,28 @@ if (term) {
 
 // ---- Project filters (hide buttons for empty categories) ----
 const projs = $$(".proj");
+const showMore = $("#showMore");
+const VISIBLE = 6;
+function collapse(on) {
+  projs.forEach((p, i) => p.classList.toggle("collapsed", on && i >= VISIBLE));
+  if (showMore) showMore.hidden = !on || projs.length <= VISIBLE;
+}
+let expanded = false;
+collapse(true);
+if (showMore) showMore.onclick = () => { expanded = true; collapse(false); };
 $$(".filters button").forEach(b => {
   if (b.dataset.f !== "all" && !projs.some(p => p.dataset.cat === b.dataset.f)) b.remove();
   b.onclick = () => {
     $$(".filters button").forEach(x => x.classList.toggle("on", x === b));
     projs.forEach(p => p.classList.toggle("hide", b.dataset.f !== "all" && p.dataset.cat !== b.dataset.f));
+    collapse(b.dataset.f === "all" && !expanded);
   };
+});
+
+// ---- Safe external links + close mobile menu on outside click ----
+$$('a[target="_blank"]').forEach(a => a.rel = "noopener noreferrer");
+document.addEventListener("click", e => {
+  if (menu.classList.contains("open") && !menu.contains(e.target) && e.target.id !== "burger") menu.classList.remove("open");
 });
 
 // ---- Shorts: YouTube / Shorts / mp4 ----

@@ -4,6 +4,7 @@ url: https://jobarulislam.github.io
 markdown: kramdown
 permalink: /blog/:year/:title/
 exclude: [ADMIN-GUIDE.md, README.md]
+include: [".well-known"]
 plugins:
   - jekyll-sitemap
 defaults:

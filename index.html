@@ -17,7 +17,7 @@ layout: default
   </div>
   <div class="hero-art">
     <div class="sticker">
-      <img src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.parentElement.style.display='none'">
+      <img src="{{ p.photo }}" alt="Portrait of {{ p.name }}" width="210" height="210" fetchpriority="high">
       {% for t in p.photo_tags limit: 2 %}<span class="tag t{{ forloop.index }}">{{ t }}</span>{% endfor %}
     </div>
     <div class="terminal" id="terminal">
@@ -115,6 +115,7 @@ layout: default
     </article>
     {% endfor %}
   </div>
+  <p class="more"><button class="btn show-more" id="showMore" type="button" hidden>Show all {{ site.data.projects.size }} projects</button></p>
 
   {% if site.data.shorts.size > 0 %}
   <h3 class="sub-h">Project videos</h3>

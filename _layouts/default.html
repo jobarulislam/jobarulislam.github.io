@@ -8,6 +8,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ seo_title | strip }}</title>
   <meta name="description" content="{{ seo_desc | strip | escape }}">
   <meta name="author" content="{{ p.name }}">
@@ -67,7 +69,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <link rel="stylesheet" href="/style.css?v={{ site.time | date: '%s' }}">
 </head>
-<body>
+<body data-roles="{{ p.roles | jsonify | escape }}">
+  <a class="skip" href="#top">Skip to content</a>
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="/" class="logo" aria-label="{{ p.name }}, home"><span class="logo-bracket">&lt;</span>MJI<span class="logo-bracket">/&gt;</span></a>
@@ -88,7 +91,7 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 {{ content }}
   </main>
 
@@ -102,7 +105,6 @@
     <figure><img alt=""><figcaption></figcaption></figure>
   </div>
 
-  <script>window.SITE_ROLES = {{ p.roles | jsonify }};</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script src="/ctf.js?v={{ site.time | date: '%s' }}"></script>
   <script src="/script.js?v={{ site.time | date: '%s' }}"></script>
