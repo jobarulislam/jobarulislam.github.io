@@ -1,11 +1,11 @@
-course: Phitron CP course
+course: "CS Fundamentals with Phitron · Fall 2026, Batch 10"
 course_status: Ongoing
 steps:
-  - { label: "C ✓", state: done }
-  - { label: "C++ ✓", state: done }
-  - { label: "Python ⏳", state: next }
+  - { label: "Intro to Programming (C) · 100% ✓", state: done }
+  - { label: "C++ for DSA · 64% · mid-term done", state: next }
+  - { label: "Python", state: todo }
   - { label: "Rated contests", state: todo }
-course_text: Data structures, algorithms and problem solving in C and C++. Graded mid-term and assignment contests are held on HackerRank and marked by Phitron. Next goal is regular rated Codeforces contests.
+course_text: "Completed the C programming course (18 lectures, 2 exams, 2 assignments). Now in Introduction to C++ for DSA, currently on strings, with the C++ mid-term done. Graded mid-term and assignment contests run on HackerRank and are marked by Phitron. Next goal: regular rated Codeforces contests."
 course_link: https://github.com/jobarulislam/Phitron
 solved: 49
 solved_since: Oct 2026

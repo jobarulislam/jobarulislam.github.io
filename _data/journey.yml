@@ -1,6 +1,6 @@
 - { icon: "🎤", date: "18 Dec 2026 · upcoming", title: "Oral presentation at ICCIT 2026, Cox's Bazar", sub: "Co-author · log anomaly detection paper" }
 - { icon: "📝", date: "2026", title: Submitted first lead-author paper, sub: "Lightweight cryptography for IoT video · under review at ICEEICT 2027" }
-- { icon: "🏁", date: "2026", title: Started competitive programming course, sub: "Phitron · C & C++ modules completed" }
+- { icon: "🏁", date: "2026", title: Started CS Fundamentals with Phitron, sub: "C course completed · C++ for DSA in progress" }
 - { icon: "🛡️", date: Jan 2026, title: Completed Certified Ethical Hacker (CEH) course, sub: "Creative IT Institute · Grade A" }
 - { icon: "📄", date: Oct 2025, title: First paper accepted, sub: "IEEE COMPAS 2025 · SmartParkX · co-author" }
 - { icon: "🧪", date: "Jan 2025", title: "Started hands-on practice on TryHackMe & Hack The Box", sub: "Recon, scanning and web exploitation labs, ongoing" }

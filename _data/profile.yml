@@ -20,7 +20,7 @@ stats:
 about: |
   I'm a final-year Computer Science & Engineering student at **American International University-Bangladesh (AIUB)**, majoring in **Cybersecurity & Networking**. I completed the Certified Ethical Hacker (CEH) course at Creative IT Institute with grade A, and since January 2025 I have been practising on **TryHackMe** and **Hack The Box**: reconnaissance, vulnerability scanning, penetration testing and web application security, documented in written reports.
 
-  I'm also learning **competitive programming** through Phitron's course (C and C++ modules done, Python next), and I co-authored two accepted conference papers on log anomaly detection and IoT systems. My undergraduate thesis looks at post-quantum cryptography on constrained devices.
+  I'm also learning **competitive programming** through Phitron's CS Fundamentals programme (C course completed, C++ for DSA in progress), and I co-authored two accepted conference papers on log anomaly detection and IoT systems. My undergraduate thesis looks at post-quantum cryptography on constrained devices.
 fun_facts: []
 interests:
   - Penetration Testing
