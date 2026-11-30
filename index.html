@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md Jobarul Islam — Portfolio</title>
+  <meta name="description" content="Md Jobarul Islam — final-year CSE student at AIUB. Software development, cybersecurity, networking and post-quantum cryptography research.">
+  <meta property="og:title" content="Md Jobarul Islam — Portfolio">
+  <meta property="og:description" content="Software Developer • Cybersecurity & Networking • Post-Quantum Cryptography research">
+  <meta property="og:image" content="https://jobarulislam.github.io/photo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo">MJI</a>
+      <nav id="menu">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#learning">Learning</a>
+        <a href="#career">Career</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme" aria-label="Toggle dark mode">◐</button>
+        <button id="burger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <img class="avatar" src="photo.jpg" alt="Md Jobarul Islam" onerror="this.style.display='none'">
+      <div>
+        <p class="eyebrow">Software Developer · Cybersecurity &amp; Networking</p>
+        <h1>Md Jobarul Islam</h1>
+        <p class="lead">Final-year CSE student at American International University-Bangladesh (AIUB), Dhaka.
+          I build web applications, break and secure systems, and research post-quantum cryptography.</p>
+        <p class="status">● Available for internship from January 2027</p>
+        <div class="btns">
+          <a class="btn primary" href="cv.pdf" target="_blank">Download CV</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap">
+      <h2>About Me</h2>
+      <p>I'm a final-year Computer Science &amp; Engineering student at AIUB who enjoys both
+        <strong>building software</strong> and <strong>securing systems</strong>. I build web apps with JavaScript,
+        PHP and MySQL, practise competitive programming in C/C++, and have hands-on experience in penetration testing,
+        network reconnaissance and web application security.</p>
+      <p>For my undergraduate thesis I'm working on <strong>post-quantum cryptography</strong>: how the new NIST
+        standards perform across different kinds of devices, from small IoT boards to servers.</p>
+      <p>Outside the lab I volunteer with the Bangladesh Red Crescent Society and have a long-standing love for theatre
+        and visual storytelling. I'm looking for an internship in <strong>software development</strong>,
+        <strong>cybersecurity</strong> or <strong>networking</strong>.</p>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="interests" class="wrap">
+      <h2>Academic &amp; Research Interests</h2>
+      <div class="tags">
+        <span>Post-Quantum Cryptography</span><span>Lightweight Cryptography</span><span>IoT Security</span>
+        <span>Penetration Testing</span><span>Web Application Security</span><span>Computer Networks</span>
+        <span>Software Development</span><span>Machine Learning</span>
+      </div>
+      <h3>Beyond academics</h3>
+      <p>Theatre and acting, film direction, volunteering and community work, and competitive programming.</p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="wrap">
+      <h2>Education</h2>
+      <div class="timeline">
+        <article>
+          <span class="date">2022 — Present</span>
+          <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+          <p class="sub">American International University-Bangladesh (AIUB), Dhaka</p>
+          <p>Thesis area: Post-Quantum Cryptography: benchmarking NIST PQC algorithms across device classes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="wrap">
+      <h2>Research</h2>
+      <div class="cards">
+        <article class="card wide">
+          <span class="badge">Undergraduate Thesis · Ongoing</span>
+          <h3>Hardware-Independent, Reproducible Benchmarking of NIST Post-Quantum KEMs and Signatures Across Device Classes</h3>
+          <p>Quantum computers threaten today's public-key cryptography, and NIST has standardised replacements
+            (ML-KEM, ML-DSA, SLH-DSA, HQC). These schemes differ a lot in speed, memory and key sizes, and
+            existing benchmarks are scattered across platforms and setups that can't be compared. This work builds a
+            reproducible, emulation-based method to benchmark them across device classes, from microcontrollers and IoT
+            boards to servers, to help choose the right algorithm for each device.</p>
+          <p class="meta">ML-KEM · HQC · ML-DSA · Falcon · IoT · Benchmarking · Reproducibility</p>
+        </article>
+      </div>
+      <h3>Publications</h3>
+      <ul class="list">
+        <li><strong>Md Jobarul Islam</strong> et al. “Hardware-Independent, Reproducible Benchmarking of NIST
+          Post-Quantum KEMs and Signatures Across Device Classes.” <em>Manuscript in preparation.</em></li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+      <h3 class="group">Cybersecurity &amp; Networking</h3>
+      <div class="cards">
+        <article class="card">
+          <h3>Network Pen-Testing Lab (Metasploitable2)</h3>
+          <p>Exploited Telnet, FTP and SSH services; performed sniffing and man-in-the-middle attacks.</p>
+          <p class="meta">Nmap · Hydra · Bettercap</p>
+          <a class="link" href="https://drive.google.com/drive/folders/1bfmuQxHG0j2C5mU7z7vWp5gSOYEB_NN8" target="_blank">View on Drive →</a>
+        </article>
+        <article class="card">
+          <h3>Reconnaissance &amp; Information Gathering</h3>
+          <p>Mapped open ports, DNS records, IP ranges and subdomains of a target.</p>
+          <p class="meta">Nmap · Whois · DNSenum · Google Dorking</p>
+          <a class="link" href="https://drive.google.com/drive/folders/1Uo4kLSw7jEkouULMwdvaXEwk8CnqBIcv" target="_blank">View on Drive →</a>
+        </article>
+        <article class="card">
+          <h3>Penetration Test Report</h3>
+          <p>A structured penetration test with findings, risk levels and remediation documented.</p>
+          <p class="meta">Reporting · Risk assessment</p>
+          <a class="link" href="https://github.com/jobarulislam/PENETRATION_TEST_REPORT_CEH_1" target="_blank">GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Web App Security: bWAPP &amp; DVWA</h3>
+          <p>Exploited SQL Injection, XSS and other web flaws with Burp Suite and reported the fixes.</p>
+          <p class="meta">Burp Suite · SQLi · XSS</p>
+          <span class="links">
+            <a class="link" href="https://github.com/jobarulislam/Exploit2_web_application-_PENETRATION_TEST_REPORT-" target="_blank">bWAPP →</a>
+            <a class="link" href="https://github.com/jobarulislam/SQL-Injection-Attacks-on-DVWA" target="_blank">SQLi →</a>
+            <a class="link" href="https://github.com/jobarulislam/Cross-Site-Scripting-XSS-vulnerabilities" target="_blank">XSS →</a>
+          </span>
+        </article>
+      </div>
+
+      <h3 class="group">Software Development</h3>
+      <div class="cards">
+        <article class="card">
+          <h3>Amazon Clone: E-commerce Front-end</h3>
+          <p>Product listing and a working shopping cart in vanilla JavaScript.</p>
+          <p class="meta">HTML · CSS · JavaScript</p>
+          <a class="link" href="https://github.com/jobarulislam/Amazon_clone_project" target="_blank">GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Web Technologies Team Project</h3>
+          <p>A database-driven web application built as a team, collaborating through Git/GitHub.</p>
+          <p class="meta">PHP · MySQL · JavaScript</p>
+          <a class="link" href="https://github.com/jobarulislam/WebTech_Summer25-26_Group_2" target="_blank">GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>CNN Image Classification</h3>
+          <p>Built and trained a convolutional neural network for image classification.</p>
+          <p class="meta">Python · Jupyter · Deep Learning</p>
+          <a class="link" href="https://github.com/jobarulislam/CVPR_ASSIGNMENT_CNN_22-49971-3" target="_blank">GitHub →</a>
+        </article>
+        <article class="card">
+          <h3>Python Mini-Projects</h3>
+          <p>A collection of utilities, functions and small programs.</p>
+          <p class="meta">Python</p>
+          <a class="link" href="https://github.com/jobarulislam/Python_code" target="_blank">GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- LEARNING -->
+    <section id="learning" class="wrap">
+      <h2>Learning</h2>
+      <div class="cols">
+        <div>
+          <h3>Currently learning</h3>
+          <ul class="list">
+            <li><strong>Phitron: Competitive Programming Course</strong> (ongoing). C &amp; C++ modules completed,
+              Python next. <a href="https://github.com/jobarulislam/Phitron" target="_blank">GitHub</a></li>
+            <li>50+ problems solved on
+              <a href="https://codeforces.com/profile/jobarul" target="_blank">Codeforces</a> &amp;
+              <a href="https://www.hackerrank.com/profile/jobarulislam1203" target="_blank">HackerRank</a></li>
+            <li>Post-quantum cryptography (thesis research)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul class="list">
+            <li>Ethical Hacking Course, Creative IT Institute</li>
+            <li>Cisco: Ethical Hacker, Cybersecurity Essentials, IT Essentials</li>
+            <li>Cybersecurity Job Simulation, Mastercard</li>
+            <li>Python: codedex.io; UniAthena &amp; Cambridge Intl.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Technical skills</h3>
+      <div class="skills">
+        <div><h4>Programming</h4><div class="tags"><span>Python</span><span>JavaScript</span><span>C</span><span>C++</span><span>PHP</span><span>SQL</span><span>Git &amp; GitHub</span></div></div>
+        <div><h4>Web Development</h4><div class="tags"><span>HTML5</span><span>CSS3</span><span>JS (DOM, ES6)</span><span>MySQL</span></div></div>
+        <div><h4>Cybersecurity</h4><div class="tags"><span>Penetration Testing</span><span>Vulnerability Assessment</span><span>Web App Security</span><span>OSINT</span><span>MITM</span></div></div>
+        <div><h4>Networking</h4><div class="tags"><span>TCP/IP &amp; OSI</span><span>DNS</span><span>Network Scanning</span><span>Packet Analysis</span></div></div>
+        <div><h4>Security Tools</h4><div class="tags"><span>Kali Linux</span><span>Nmap</span><span>Metasploit</span><span>Burp Suite</span><span>Wireshark</span><span>Bettercap</span><span>Hydra</span></div></div>
+      </div>
+    </section>
+
+    <!-- CAREER -->
+    <section id="career" class="wrap">
+      <h2>Career &amp; Activities</h2>
+      <h3>Career goal</h3>
+      <p>To start my career through an internship in software development, cybersecurity or networking (available
+        from January 2027), and to keep growing as a researcher in applied cryptography and system security.</p>
+
+      <h3>Extracurricular &amp; leadership</h3>
+      <div class="timeline">
+        <article>
+          <h3>Volunteer</h3>
+          <p class="sub">Bangladesh Red Crescent Society</p>
+        </article>
+        <article>
+          <h3>Organizational Secretary &amp; Theatre Artist</h3>
+          <p class="sub">Theatre Repertory, Bagerhat</p>
+        </article>
+        <article>
+          <h3>Assistant Director</h3>
+          <p class="sub">Prekkha Greehoo Visual Factory</p>
+        </article>
+      </div>
+
+      <h3>Soft skills</h3>
+      <div class="tags">
+        <span>Problem solving &amp; analytical thinking</span><span>Punctual, reliable &amp; disciplined</span>
+        <span>Teamwork</span><span>Self-motivation</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap contact">
+      <h2>Contact</h2>
+      <p>Open to internships, research collaboration and interesting projects. Based in Dhaka, Bangladesh.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:jobarulislam1203@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/jobarulislam/" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/jobarulislam" target="_blank">GitHub</a>
+        <a class="btn" href="https://codeforces.com/profile/jobarul" target="_blank">Codeforces</a>
+        <a class="btn" href="https://www.hackerrank.com/profile/jobarulislam1203" target="_blank">HackerRank</a>
+      </div>
+      <p class="mail">jobarulislam1203@gmail.com</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">© <span id="year"></span> Md Jobarul Islam</footer>
+  <script src="script.js"></script>
+</body>
+</html>
