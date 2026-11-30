@@ -20,10 +20,14 @@ layout: default
       <img src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.parentElement.style.display='none'">
       {% for t in p.photo_tags limit: 2 %}<span class="tag t{{ forloop.index }}">{{ t }}</span>{% endfor %}
     </div>
-    <div class="terminal" aria-label="Terminal animation">
-      <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span></div>
-      <pre id="term"></pre>
+    <div class="terminal" id="terminal">
+      <div class="term-bar"><i></i><i></i><i></i><span>jobarul@kali: ~</span><b class="ctf-badge" id="ctfBadge" hidden>🏴 flag captured</b></div>
+      <div class="term-body" id="termBody">
+        <pre id="term"></pre>
+        <div class="term-input" id="termLine" hidden><span class="p">$&nbsp;</span><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a terminal command"></div>
+      </div>
     </div>
+    <p class="ctf-hint">🏴 This terminal is real! Click it, type <code>help</code> and capture the flag.</p>
   </div>
 </section>
 

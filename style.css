@@ -294,3 +294,22 @@ h1 { font-size: clamp(40px, 6.5vw, 66px); margin: 6px 0 10px; letter-spacing: -1
 .post-body blockquote { border-left: 4px solid var(--accent); padding-left: 14px; color: var(--muted); }
 .back { display: inline-block; margin: 16px 0; font-weight: 600; color: var(--accent); text-decoration: none; }
 @media (max-width: 520px) { .updates li { grid-template-columns: 24px 1fr; } .updates li .date { display: none; } }
+
+/* ===== Interactive CTF terminal ===== */
+.terminal { cursor: text; }
+.term-body { max-height: 330px; overflow-y: auto; scrollbar-width: thin; }
+#term { padding-bottom: 4px; min-height: 0; }
+#term a { color: #7ee787; }
+#term .hid { color: #ff7b72; }
+.term-input { display: flex; align-items: center; padding: 0 16px 14px; font: 13px var(--mono); }
+.term-input[hidden] { display: none; }
+.term-input .p { color: #7ee787; }
+.term-input input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #e6edf3;
+  font: 13px var(--mono); caret-color: #7ee787; padding: 0; }
+.ctf-badge { margin-left: auto; font: 600 11px var(--mono); color: #1b1b1f; background: #ffd23f; padding: 2px 8px; border-radius: 999px; }
+.ctf-badge[hidden] { display: none; }
+.ctf-hint { margin-top: 14px; font-size: 14px; font-weight: 500; text-align: center; color: var(--muted); max-width: 440px; }
+.ctf-hint code { font-family: var(--mono); background: var(--tag); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 6px; color: var(--text); }
+.confetti { position: fixed; top: -40px; z-index: 200; pointer-events: none; animation: fall 3s ease-in forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: .8; } }
+@media (max-width: 420px) { .term-input, .term-input input { font-size: 16px; } }

@@ -51,15 +51,34 @@ const script = [
   ["h", "[✓] ready to join your team 🚀"],
 ];
 const term = $("#term");
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const termIn = $("#termIn"), termLine = $("#termLine"), termBody = $("#termBody");
+let interactive = false, introDone = false;
+
+function out(text, cls = "o") {
+  term.insertAdjacentHTML("beforeend", `<span class="${cls}">${text}</span>\n`);
+  termBody.scrollTop = termBody.scrollHeight;
+}
+function echoCmd(cmd) { term.insertAdjacentHTML("beforeend", `<span class="p">$ </span><span class="c">${esc(cmd)}</span>\n`); }
+
+function startInteractive() {
+  if (interactive) return;
+  interactive = true; introDone = true;
+  term.innerHTML = script.map(([p, t]) => p === "$ " ? `<span class="p">$ </span><span class="c">${esc(t)}</span>` :
+    `<span class="${p === "h" ? "h" : "o"}">${esc(t)}</span>`).join("\n") + "\n";
+  out("");
+  out("🏴 Psst… this terminal is real. Type <b>help</b> and capture the flag!", "h");
+  termLine.hidden = false;
+  termBody.scrollTop = termBody.scrollHeight;
+}
+
 if (term) {
-  if (reduced) {
-    term.innerHTML = script.map(([p, t]) => p === "$ " ? `<span class="p">$ </span><span class="c">${esc(t)}</span>` :
-      `<span class="${p === "h" ? "h" : "o"}">${esc(t)}</span>`).join("\n");
-  } else {
+  if (reduced) startInteractive();
+  else {
     let line = 0, ch = 0, html = "";
     (function type() {
-      if (line >= script.length) { setTimeout(() => { line = 0; ch = 0; html = ""; type(); }, 6000); return; }
+      if (introDone) return;
+      if (line >= script.length) return startInteractive();
       const [p, t] = script[line];
       if (p === "$ ") {
         if (ch === 0) html += `<span class="p">$ </span>`;
@@ -75,6 +94,11 @@ if (term) {
       setTimeout(type, p === "$ " ? 350 : 120);
     })();
   }
+  $("#terminal").addEventListener("click", () => {
+    if (!interactive) startInteractive();
+    if (window.getSelection().toString() === "") termIn.focus({ preventScroll: true });
+  });
+  if (window.CTF) window.CTF.init({ out, echoCmd, esc, term, termIn, termBody });
 }
 
 // ---- Project filters (hide buttons for empty categories) ----
