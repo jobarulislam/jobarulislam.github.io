@@ -9,4 +9,4 @@
 - group: Web & IoT
   items: [HTML, CSS, "JavaScript (DOM, ES6)", MySQL, Arduino, ESP8266 / ESP32, Raspberry Pi]
 - group: Practice platforms
-  items: [TryHackMe, Hack The Box, Codeforces, HackerRank]
+  items: [Codeforces, HackerRank]
