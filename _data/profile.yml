@@ -14,7 +14,7 @@ photo_tags:
   - "2 papers accepted"
 stats:
   - { value: 2, suffix: "", label: conference papers accepted }
-  - { value: 1, suffix: "", label: oral presentation (ICCIT 2026) }
+  - { value: 1, suffix: "", label: selected for oral presentation }
   - { value: 12, suffix: "", label: projects with reports & code }
   - { value: 6, suffix: "", label: completed certifications }
 about: |
