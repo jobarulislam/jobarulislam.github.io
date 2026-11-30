@@ -9,8 +9,7 @@ lead: "Final-year CSE student at **AIUB**, majoring in **Cybersecurity & Network
 status: "Open to internships from Jan 2027 · on-site, hybrid or remote"
 photo: /photo.jpg
 cv: /cv.pdf
-photo_tags:
-  - "CEH course · Grade A"
+photo_tags: []
 stats:
   - { value: 2, suffix: "", label: conference papers accepted }
   - { value: 1, suffix: "", label: selected for oral presentation }
