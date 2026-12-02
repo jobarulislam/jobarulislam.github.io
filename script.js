@@ -261,7 +261,8 @@ if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle
     const c = document.createElement("canvas");
     c.width = vp.width; c.height = vp.height;
     holder.style.aspectRatio = base.width + " / " + base.height;
-    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    // "print" intent renders in one pass without requestAnimationFrame, so it never stalls in background tabs
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp, intent: "print" }).promise;
     if (my !== token) return;
     // Convert to an image: lighter on memory and paints reliably on every browser
     const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
