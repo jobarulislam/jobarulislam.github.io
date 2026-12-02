@@ -72,6 +72,7 @@ content:
         fields:
           - { name: label, label: Button text, type: string }
           - { name: file, label: PDF file, type: file, options: { extensions: [pdf] } }
+          - { name: page, label: "Open at page (optional)", type: number }
       - name: links
         label: Links
         type: object

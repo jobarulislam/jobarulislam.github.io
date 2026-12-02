@@ -213,7 +213,7 @@ if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle
     return libPromise;
   }
 
-  async function open(file, title, push = true) {
+  async function open(file, title, push = true, startPage = 1) {
     const my = ++token;
     lastFocus = document.activeElement;
     titleEl.textContent = title || "Report";
@@ -245,6 +245,8 @@ if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle
         if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = "1"; render(e.target, my); }
       }), { root: body, rootMargin: "800px 0px" });
       holders.forEach(h => io.observe(h));
+      const target = holders[Math.min(Math.max(startPage, 1), holders.length) - 1];
+      if (target && startPage > 1) body.scrollTop = target.offsetTop - body.offsetTop - 12;
     } catch (err) {
       if (my !== token) return;
       body.innerHTML = '<p class="rv-msg">This report could not be shown here. <a href="' + file + '" target="_blank" rel="noopener">Open the PDF directly ↗</a></p>';
@@ -291,7 +293,7 @@ if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle
     const a = e.target.closest("[data-report]");
     if (!a) return;
     e.preventDefault();
-    open(a.dataset.report, a.dataset.title);
+    open(a.dataset.report, a.dataset.title, true, +(a.dataset.page || 1));
   });
   $("#rvClose").onclick = () => close();
   box.addEventListener("click", e => { if (e.target === box) close(); });

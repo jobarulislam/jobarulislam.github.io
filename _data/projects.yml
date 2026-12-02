@@ -8,13 +8,14 @@
     - { label: Read report, file: /reports/ceh-penetration-test-report.pdf }
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/PENETRATION_TEST_REPORT_CEH_1" }
-- title: Network Pen-Testing Lab
+- title: "Network Pen-Testing Lab (Metasploitable2)"
   icon: "🧨"
   category: sec
-  description: Exploited Telnet, FTP and SSH on Metasploitable2 in a home lab; performed sniffing and man-in-the-middle attacks.
-  tech: Nmap · Hydra · Bettercap · Metasploit
+  description: In an isolated lab, scanned a Metasploitable2 host, exploited its exposed VNC service (port 5900) with Metasploit, and documented the risk and remediation.
+  tech: Nmap · Metasploit · VNC · Kali Linux
   image: ""
-  reports: []
+  reports:
+    - { label: Read lab section, file: /reports/ceh-penetration-test-report.pdf, page: 7 }
   links: []
 - title: "Web App Exploitation: bWAPP & DVWA"
   icon: "🕸️"
