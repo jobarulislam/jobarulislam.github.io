@@ -1,0 +1,79 @@
+---
+layout: default
+title: Write a post
+description: Private writing page.
+noindex: true
+editor: true
+sitemap: false
+---
+<section class="wrap editor-page">
+  <div class="ed-head">
+    <h2><span class="num">✍</span> Write</h2>
+    <div class="ed-conn">
+      <span class="ed-status" id="edStatus"><i></i> Not connected</span>
+      <button class="btn" id="edConnectBtn" type="button">Connect GitHub</button>
+    </div>
+  </div>
+
+  <div class="card ed-connect" id="edConnect" hidden>
+    <h3>Connect to publish</h3>
+    <p>Paste your <b>fine-grained GitHub token</b>. It should only have access to <code>jobarulislam.github.io</code> with <b>Contents: Read and write</b>. It is sent only to GitHub, never anywhere else.</p>
+    <input type="password" id="edToken" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <label class="ed-check"><input type="checkbox" id="edRemember"> Remember on this device (leave off on shared computers)</label>
+    <div class="btns">
+      <button class="btn primary" id="edSave" type="button">Connect</button>
+      <button class="btn" id="edCancel" type="button">Cancel</button>
+    </div>
+    <p class="ed-error" id="edConnError" hidden></p>
+  </div>
+
+  <div class="ed-layout">
+    <aside class="card ed-side">
+      <button class="btn primary ed-new" id="edNew" type="button">+ New post</button>
+      <h4>Your posts</h4>
+      <ul class="ed-posts" id="edPosts"><li class="ed-muted">Loading…</li></ul>
+      <button class="ed-link" id="edDisconnect" type="button" hidden>Disconnect GitHub</button>
+    </aside>
+
+    <div class="card ed-main">
+      <p class="ed-mode" id="edMode">New post</p>
+      <input class="ed-title" id="edTitle" placeholder="Post title" maxlength="140">
+      <div class="ed-meta">
+        <label>Date<input type="date" id="edDate"></label>
+        <label>Tags<input id="edTags" placeholder="security, ctf, notes"></label>
+      </div>
+      <textarea class="ed-desc" id="edDesc" rows="2" maxlength="220" placeholder="Short summary (shown on the blog card)"></textarea>
+
+      <div class="ed-bar">
+        <div class="ed-tabs" role="tablist">
+          <button type="button" class="on" data-tab="write">Write</button>
+          <button type="button" data-tab="preview">Preview</button>
+        </div>
+        <div class="ed-tools" id="edTools">
+          <button type="button" data-md="bold" title="Bold"><b>B</b></button>
+          <button type="button" data-md="italic" title="Italic"><i>I</i></button>
+          <button type="button" data-md="h2" title="Heading">H2</button>
+          <button type="button" data-md="link" title="Link">🔗</button>
+          <button type="button" data-md="list" title="List">• List</button>
+          <button type="button" data-md="quote" title="Quote">❝</button>
+          <button type="button" data-md="code" title="Code block">&lt;/&gt;</button>
+          <button type="button" data-md="image" title="Upload image">🖼 Image</button>
+        </div>
+      </div>
+      <textarea class="ed-body" id="edBody" placeholder="Write your post here. Markdown works: **bold**, ## heading, - list, ```code```…"></textarea>
+      <div class="ed-preview post-body" id="edPreview" hidden></div>
+      <input type="file" id="edImage" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+      <div class="ed-actions">
+        <span class="ed-msg" id="edMsg"></span>
+        <button class="btn" id="edDraft" type="button">Save draft</button>
+        <button class="btn primary" id="edPublish" type="button">Publish</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script src="/write.js?v={{ site.time | date: '%s' }}"></script>

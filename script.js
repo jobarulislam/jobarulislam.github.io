@@ -209,7 +209,7 @@ if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle
       let tried = null;
       try { tried = sessionStorage.getItem("reloadedFor"); } catch (e) {}
       // Just opened and not reloaded for this build yet: reload quietly once
-      if (Date.now() - started < 5000 && tried !== String(latest)) {
+      if (!document.body.dataset.editor && Date.now() - started < 5000 && tried !== String(latest)) {
         try { sessionStorage.setItem("reloadedFor", String(latest)); } catch (e) {}
         location.reload();
         return;
@@ -228,6 +228,41 @@ if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle
   check();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && Date.now() - lastCheck > 60000) check();
+  });
+})();
+
+// ---- Feedback box: sends privately to my email (Web3Forms); falls back to a prefilled email ----
+(function feedback() {
+  const f = $("#feedbackForm");
+  if (!f) return;
+  const msg = $("#fbMsg"), btn = f.querySelector('button[type="submit"]');
+  const key = (f.dataset.key || "").trim();
+  const show = (t, kind) => { msg.textContent = t; msg.className = "fb-msg" + (kind ? " " + kind : ""); };
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d.botcheck) return;                                   // spam bot filled the hidden field
+    if (!String(d.name || "").trim() || !String(d.message || "").trim()) { show("Please add your name and a message.", "err"); return; }
+    if (d.email && !f.email.checkValidity()) { show("That email address doesn't look right.", "err"); return; }
+    if (!key) {                                              // not configured yet: open the visitor's email app instead
+      const body = d.message + "\n\n— " + d.name + (d.email ? " (" + d.email + ")" : "");
+      location.href = "mailto:" + f.dataset.email + "?subject=" + encodeURIComponent("Portfolio feedback from " + d.name) + "&body=" + encodeURIComponent(body);
+      show("Opening your email app…", "ok");
+      return;
+    }
+    btn.disabled = true; show("Sending…");
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: key, subject: "Portfolio feedback from " + d.name, from_name: "Portfolio feedback",
+          name: d.name, email: d.email || undefined, replyto: d.email || undefined, message: d.message, page: location.href })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === false) throw new Error(j.message || "Failed");
+      f.reset(); show("Thank you! Your feedback was sent.", "ok");
+    } catch (err) {
+      show("Couldn't send right now. Please email me instead: " + f.dataset.email, "err");
+    } finally { btn.disabled = false; }
   });
 })();
 

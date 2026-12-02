@@ -283,4 +283,19 @@ layout: default
     </div>
     {% endif %}
   </div>
+
+  <form class="card feedback" id="feedbackForm" data-key="{{ p.feedback_key }}" data-email="{{ p.email }}" novalidate>
+    <h3>Leave feedback</h3>
+    <p class="fb-sub">Thoughts on my work, a question, or an opportunity? Your message comes straight to me and is not shown publicly.</p>
+    <div class="fb-row">
+      <label>Name<input name="name" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
+      <label>Email <span class="fb-opt">(optional, if you'd like a reply)</span><input name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+    </div>
+    <label>Message<textarea name="message" required rows="4" maxlength="3000" placeholder="Write your feedback…"></textarea></label>
+    <input type="checkbox" name="botcheck" class="fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="fb-actions">
+      <span class="fb-msg" id="fbMsg" role="status"></span>
+      <button class="btn primary" type="submit">Send feedback</button>
+    </div>
+  </form>
 </section>

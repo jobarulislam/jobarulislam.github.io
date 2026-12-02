@@ -8,12 +8,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://cdnjs.cloudflare.com https://api.web3forms.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ seo_title | strip }}</title>
   <meta name="description" content="{{ seo_desc | strip | escape }}">
   <meta name="author" content="{{ p.name }}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="{% if page.noindex %}noindex, nofollow{% else %}index, follow{% endif %}">
   <link rel="canonical" href="{{ canonical | strip }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}profile{% endif %}">
   <meta property="og:site_name" content="{{ p.name }}">
@@ -69,7 +69,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <link rel="stylesheet" href="/style.css?v={{ site.time | date: '%s' }}">
 </head>
-<body data-roles="{{ p.roles | jsonify | escape }}" data-build="{{ site.time | date: '%s' }}">
+<body data-roles="{{ p.roles | jsonify | escape }}" data-build="{{ site.time | date: '%s' }}"{% if page.editor %} data-editor="1"{% endif %}>
   <a class="skip" href="#top">Skip to content</a>
   <header class="nav">
     <div class="wrap nav-inner">
