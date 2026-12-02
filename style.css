@@ -48,6 +48,11 @@ main:focus { outline: none; }
 .nf-term pre { font: 13px/1.7 var(--mono); padding: 14px 16px; white-space: pre-wrap; }
 .nf-term .p { color: #7ee787; } .nf-term .c { color: #e6edf3; } .nf-term .o { color: #8b949e; } .nf-term .h { color: #ffd23f; }
 
+/* ===== Update toast ===== */
+.update-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 150; display: flex; align-items: center; gap: 12px;
+  background: var(--ink); color: var(--bg); padding: 8px 8px 8px 16px; border-radius: 999px; font: 500 14px var(--sans); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.update-toast button { font: 600 13px var(--sans); padding: 6px 14px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+
 /* ===== Report buttons & viewer ===== */
 .report-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .report-btn { font: 600 13.5px var(--sans); text-decoration: none; padding: 6px 12px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); border: 1px solid transparent; cursor: pointer; }

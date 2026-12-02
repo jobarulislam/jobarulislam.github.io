@@ -193,6 +193,44 @@ $$("main section").forEach(s => {
 });
 if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "/blog/"));
 
+// ---- Always show the latest version (GitHub Pages caches HTML for 10 minutes) ----
+(function updateChecker() {
+  const mine = +(document.body.dataset.build || 0);
+  if (!mine) return;
+  const started = Date.now();
+  let lastCheck = 0, toastShown = false;
+  async function check() {
+    lastCheck = Date.now();
+    try {
+      const r = await fetch("/version.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const latest = +((await r.json()).build || 0);
+      if (latest <= mine) return;
+      let tried = null;
+      try { tried = sessionStorage.getItem("reloadedFor"); } catch (e) {}
+      // Just opened and not reloaded for this build yet: reload quietly once
+      if (Date.now() - started < 5000 && tried !== String(latest)) {
+        try { sessionStorage.setItem("reloadedFor", String(latest)); } catch (e) {}
+        location.reload();
+        return;
+      }
+      // Page has been open a while: don't interrupt, offer a refresh
+      if (!toastShown) {
+        toastShown = true;
+        const t = document.createElement("div");
+        t.className = "update-toast"; t.setAttribute("role", "status");
+        t.innerHTML = '<span>Site updated</span><button type="button">Refresh</button>';
+        t.querySelector("button").onclick = () => location.reload();
+        document.body.appendChild(t);
+      }
+    } catch (e) { /* offline or blocked: ignore */ }
+  }
+  check();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && Date.now() - lastCheck > 60000) check();
+  });
+})();
+
 // ---- Copy email button ----
 $$(".mail-copy").forEach(btn => btn.addEventListener("click", async () => {
   const text = btn.dataset.copy;
