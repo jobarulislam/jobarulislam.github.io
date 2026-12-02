@@ -280,6 +280,7 @@ content:
       - { name: fun_facts, label: Fun facts, type: string, list: true }
       - { name: interests, label: Interests, type: string, list: true }
       - { name: email, label: Email, type: string }
+      - { name: academic_email, label: "Academic email (remove after graduation)", type: string }
       - { name: location, label: Location, type: string }
       - { name: contact_text, label: Contact text, type: string }
       - name: socials

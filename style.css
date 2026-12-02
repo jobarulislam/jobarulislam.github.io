@@ -296,7 +296,12 @@ h1 { font-size: clamp(40px, 6vw, 62px); margin: 4px 0 10px; letter-spacing: -.02
 .contact { text-align: center; }
 .contact h2 { justify-content: center; }
 .contact > p { color: var(--muted); max-width: 620px; margin: 0 auto; }
-.mail-pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; max-width: 100%; padding: 6px 6px 6px 16px;
+.mail-list { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 28px; }
+.mail-pill.academic { box-shadow: none; background: transparent; padding-top: 4px; padding-bottom: 4px; }
+.mail-pill.academic a { font-size: 13px; color: var(--muted); }
+.mail-pill.academic .mail-copy { padding: 4px 12px; font-size: 12px; }
+.mail-tag { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--blue); background: var(--blue-soft); padding: 2px 8px; border-radius: 999px; }
+.mail-pill { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 6px 6px 6px 16px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
 .mail-ico { color: var(--accent); font-size: 16px; line-height: 1; }
 .mail-pill a { font: 500 14.5px var(--mono); color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

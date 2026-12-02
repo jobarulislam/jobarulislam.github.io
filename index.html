@@ -263,9 +263,18 @@ layout: default
     <a class="btn primary" href="mailto:{{ p.email }}">Email me</a>
     {% for s in p.socials %}<a class="btn" href="{{ s.url }}" target="_blank">{{ s.label }}</a>{% endfor %}
   </div>
-  <div class="mail-pill">
-    <span class="mail-ico" aria-hidden="true">✉</span>
-    <a href="mailto:{{ p.email }}">{{ p.email }}</a>
-    <button class="mail-copy" type="button" data-copy="{{ p.email }}" aria-label="Copy email address">Copy</button>
+  <div class="mail-list">
+    <div class="mail-pill">
+      <span class="mail-ico" aria-hidden="true">✉</span>
+      <a href="mailto:{{ p.email }}">{{ p.email }}</a>
+      <button class="mail-copy" type="button" data-copy="{{ p.email }}" aria-label="Copy email address">Copy</button>
+    </div>
+    {% if p.academic_email and p.academic_email != "" %}
+    <div class="mail-pill academic">
+      <span class="mail-tag">Academic</span>
+      <a href="mailto:{{ p.academic_email }}">{{ p.academic_email }}</a>
+      <button class="mail-copy" type="button" data-copy="{{ p.academic_email }}" aria-label="Copy academic email address">Copy</button>
+    </div>
+    {% endif %}
   </div>
 </section>
