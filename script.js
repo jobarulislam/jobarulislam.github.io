@@ -188,7 +188,7 @@ const revealIO = new IntersectionObserver(es => es.forEach(e => {
   revealIO.unobserve(e.target);
 }), { threshold: 0.05 });
 $$("main section").forEach(s => {
-  if (!s.classList.contains("hero")) s.classList.add("reveal");
+  if (!s.classList.contains("hero") && !s.classList.contains("editor-page")) s.classList.add("reveal");
   navIO.observe(s); revealIO.observe(s);
 });
 if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "/blog/"));
