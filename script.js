@@ -425,3 +425,10 @@ $$(".mail-copy").forEach(btn => btn.addEventListener("click", async () => {
 })();
 
 $("#year").textContent = new Date().getFullYear();
+
+// Owner-only shortcuts: visible only on a device that has opened /write/ before.
+(function () {
+  let owner = false;
+  try { owner = localStorage.getItem("mji_owner") === "1"; } catch (e) {}
+  if (owner) document.querySelectorAll(".owner-only").forEach(function (b) { b.hidden = false; });
+})();

@@ -4,6 +4,8 @@
   const REPO = "jobarulislam/jobarulislam.github.io";
   const API = "https://api.github.com";
   const SITE = "https://jobarulislam.github.io";
+  // Remember this device as the owner's, so the blog shows a "Write a new post" button here.
+  try { localStorage.setItem("mji_owner", "1"); } catch (e) {}
   const DRAFT_KEY = "post_draft_v1";
   const $ = s => document.querySelector(s);
 
