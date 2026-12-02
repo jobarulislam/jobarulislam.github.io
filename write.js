@@ -6,13 +6,16 @@
   const SITE = "https://jobarulislam.github.io";
   // Remember this device as the owner's, so the blog shows a "Write a new post" button here.
   try { localStorage.setItem("mji_owner", "1"); } catch (e) {}
+  const OWNER = "jobarulislam";          // the only GitHub account allowed to publish
+  const SESSION_KEY = "gh_session";      // sign-in token from the login Worker, with its expiry
   const DRAFT_KEY = "post_draft_v1";
   const $ = s => document.querySelector(s);
+  const LOGIN = ((($(".editor-page") || {}).dataset || {}).login || "").trim().replace(/\/+$/, "");
 
   const el = {
     status: $("#edStatus"), connectBtn: $("#edConnectBtn"), connect: $("#edConnect"), token: $("#edToken"),
     remember: $("#edRemember"), save: $("#edSave"), cancel: $("#edCancel"), connErr: $("#edConnError"),
-    posts: $("#edPosts"), newBtn: $("#edNew"), disconnect: $("#edDisconnect"), mode: $("#edMode"),
+    useToken: $("#edUseToken"), posts: $("#edPosts"), newBtn: $("#edNew"), disconnect: $("#edDisconnect"), mode: $("#edMode"),
     title: $("#edTitle"), date: $("#edDate"), tags: $("#edTags"), desc: $("#edDesc"), body: $("#edBody"),
     preview: $("#edPreview"), image: $("#edImage"), msg: $("#edMsg"), draft: $("#edDraft"), publish: $("#edPublish")
   };
@@ -44,6 +47,7 @@
     if (!r.ok) {
       let m = r.status + " " + r.statusText;
       try { const j = await r.json(); if (j.message) m = j.message; } catch (e) {}
+      if (r.status === 401) m = "Your sign-in has ended or the token was not accepted. Please sign in again.";
       const err = new Error(m); err.status = r.status; throw err;
     }
     return r.status === 204 ? null : r.json();
@@ -54,20 +58,50 @@
     el.status.innerHTML = on ? '<i class="on"></i> Connected as ' : "<i></i> Not connected";
     if (on) el.status.append(document.createTextNode(login));
     el.connectBtn.hidden = on; el.disconnect.hidden = !on;
+    if (el.useToken) el.useToken.hidden = on || !LOGIN;
     el.publish.disabled = false;
   }
+  // persist: true = localStorage, false = sessionStorage, null = do not store (sign-in sessions are stored separately)
   async function connect(t, persist) {
     token = t;
     const repo = await gh("/repos/" + REPO);
-    if (!repo.permissions || !repo.permissions.push) { token = null; throw new Error("This token cannot write to " + REPO + ". Give it Contents: Read and write."); }
+    if (!repo.permissions || !repo.permissions.push) { token = null; throw new Error("This account cannot write to " + REPO + "."); }
     let login = "GitHub";
     try { login = (await gh("/user")).login; } catch (e) { /* fine-grained tokens may not read /user */ }
+    if (login !== "GitHub" && login.toLowerCase() !== OWNER) { token = null; throw new Error("Only the site owner can publish here."); }
     user = login;
-    store.set("gh_tok", t, persist);
+    if (persist !== null) store.set("gh_tok", t, persist);
     setConnected(true, login);
     return login;
   }
-  el.connectBtn.onclick = () => { el.connect.hidden = false; el.connErr.hidden = true; el.token.focus(); };
+  function readSession() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (s && s.t && s.exp > Date.now() + 60000) return s;
+      localStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
+    return null;
+  }
+  // Coming back from "Sign in with GitHub": the Worker puts the token in the URL fragment (never sent to any server).
+  function takeTokenFromUrl() {
+    if (!location.hash.startsWith("#gh_token=")) return null;
+    const p = new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null, "", location.pathname + location.search);
+    const s = { t: p.get("gh_token"), exp: Number(p.get("gh_exp")) || Date.now() + 8 * 3600e3, user: p.get("gh_user") || "" };
+    if (!s.t) return null;
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
+  function signIn() {
+    saveDraft(true); dirty = false;    // keep the draft; it is restored after sign-in
+    location.href = LOGIN + "/login";
+  }
+  if (LOGIN) el.connectBtn.textContent = "Sign in with GitHub";
+  el.connectBtn.onclick = () => {
+    if (LOGIN) return signIn();
+    el.connect.hidden = false; el.connErr.hidden = true; el.token.focus();
+  };
+  if (el.useToken) el.useToken.onclick = () => { el.connect.hidden = false; el.connErr.hidden = true; el.token.focus(); };
   el.cancel.onclick = () => { el.connect.hidden = true; el.token.value = ""; };
   el.save.onclick = async () => {
     const t = el.token.value.trim();
@@ -85,7 +119,10 @@
     } finally { el.save.disabled = false; }
   };
   el.token.addEventListener("keydown", e => { if (e.key === "Enter") el.save.click(); });
-  el.disconnect.onclick = () => { store.del("gh_tok"); token = null; user = null; setConnected(false); say("Disconnected. The token was removed from this browser."); };
+  el.disconnect.onclick = () => {
+    store.del("gh_tok"); try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    token = null; user = null; setConnected(false); say("Signed out on this browser.");
+  };
 
   // ---------- posts list ----------
   async function loadPosts() {
@@ -251,8 +288,17 @@
       el.mode.textContent = editing ? "Editing: " + editing.path.split("/").pop() : "New post";
       say("Restored your unsaved draft from " + new Date(draft.saved).toLocaleString() + ".");
     } else fill({});
+    const fresh = takeTokenFromUrl();
+    const session = fresh || readSession();
     const saved = store.get("gh_tok");
-    if (saved) {
+    if (session) {
+      try { await connect(session.t, null); if (fresh) say("Signed in. You can publish now.", "ok"); }
+      catch (e) {
+        try { localStorage.removeItem(SESSION_KEY); } catch (x) {}
+        token = null; setConnected(false);
+        say(e.status === 401 ? "Your sign-in has ended. Please sign in again." : e.message, "err");
+      }
+    } else if (saved) {
       try { await connect(saved, !!(function () { try { return localStorage.getItem("gh_tok"); } catch (e) { return null; } })()); }
       catch (e) { store.del("gh_tok"); token = null; setConnected(false); say("Saved token no longer works. Please connect again.", "err"); }
     } else setConnected(false);

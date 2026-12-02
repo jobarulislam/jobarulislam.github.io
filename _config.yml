@@ -3,7 +3,10 @@ description: Cybersecurity & Networking student at AIUB · ethical hacking · co
 url: https://jobarulislam.github.io
 markdown: kramdown
 permalink: /blog/:year/:title/
-exclude: [ADMIN-GUIDE.md, README.md]
+exclude: [ADMIN-GUIDE.md, README.md, auth-worker]
+# Address of your Cloudflare login Worker for the /write/ page, e.g. https://portfolio-login.NAME.workers.dev
+# Leave empty to use a pasted GitHub token instead.
+writer_login: ""
 include: [".well-known"]
 plugins:
   - jekyll-sitemap

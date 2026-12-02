@@ -6,6 +6,44 @@
 ## ✍️ Site থেকেই blog লেখা: `jobarulislam.github.io/write/`
 এই পাতাটা menu-তে নেই, Google-এও আসবে না। Bookmark করে রাখুন।
 
+### 🔐 "Sign in with GitHub" চালু করা (একবারই, প্রায় ১৫ মিনিট)
+এটা চালু হলে token লাগবে না। শুধু **jobarulislam** GitHub account দিয়েই ঢোকা যাবে। অন্য কেউ চেষ্টা করলে "Not allowed" দেখাবে, আর তার login সাথে সাথে বাতিল হয়ে যাবে।
+নিরাপত্তার তিনটা স্তর আছে: (১) login service শুধু আপনার username গ্রহণ করে, (২) GitHub App শুধু এই একটা repo-তে install করা, (৩) লেখার পাতাও যাচাই করে যে account-টা আপনার আর তার লেখার অনুমতি আছে কি না।
+
+**ধাপ A: Cloudflare Worker (free)**
+1. **dash.cloudflare.com** → নিজের email দিয়ে Sign up
+2. বাম পাশে **Workers & Pages → Create → Start with Hello World** → নাম দিন `portfolio-login` → **Deploy**
+3. **Edit code** → সব লেখা মুছে দিন → এই repo-র `auth-worker/worker.js` file-এর পুরো লেখা paste করুন → **Deploy**
+4. Worker-এর ঠিকানাটা লিখে রাখুন, যেমন `https://portfolio-login.আপনার-নাম.workers.dev`
+
+**ধাপ B: GitHub App**
+1. GitHub → Settings → Developer settings → **GitHub Apps → New GitHub App**
+2. GitHub App name: `jobarul-portfolio-writer` · Homepage URL: `https://jobarulislam.github.io`
+3. **Callback URL**: ধাপ A-র ঠিকানা + `/callback` (যেমন `https://portfolio-login.আপনার-নাম.workers.dev/callback`)
+4. ✅ Expire user authorization tokens (টিক থাকুক) · ❌ Request user authorization during installation · ❌ Enable Device Flow
+5. Webhook → **Active-এর টিক তুলে দিন**
+6. Permissions → Repository permissions → **Contents: Read and write** (আর কিছু না)
+7. Where can this GitHub App be installed? → **Only on this account** → **Create GitHub App**
+8. **Client ID** copy করুন। তারপর **Generate a new client secret** → secret copy করুন (একবারই দেখায়)
+9. বাম পাশে **Install App** → Install → **Only select repositories** → `jobarulislam.github.io` → Install
+
+**ধাপ C: Worker-এ settings বসানো**
+Cloudflare → আপনার Worker → **Settings → Variables and Secrets → Add**:
+| Name | Type | Value |
+|---|---|---|
+| `GITHUB_CLIENT_ID` | Text | ধাপ B-র Client ID |
+| `GITHUB_CLIENT_SECRET` | **Secret** | ধাপ B-র client secret |
+| `ALLOWED_USER` | Text | `jobarulislam` |
+| `SITE_ORIGIN` | Text | `https://jobarulislam.github.io` |
+তারপর **Deploy**।
+
+**ধাপ D: site-কে Worker-এর ঠিকানা জানানো**
+`_config.yml`-এ `writer_login: ""`-এর ভেতরে Worker-এর ঠিকানা বসান (শেষে `/` ছাড়া)। Client secret কোথাও লিখবেন না, শুধু Cloudflare-এ থাকবে।
+এরপর `/write/` পাতায় **Sign in with GitHub** বোতাম আসবে। একবার login করলে প্রায় ৮ ঘণ্টা চলে। তারপর আবার এক click-এ ঢুকে যাবেন।
+
+### (বিকল্প) GitHub token দিয়ে connect করা
+Sign-in চালু থাকলেও "Use a token instead" লেখায় click করে এই পুরোনো পদ্ধতি ব্যবহার করা যায়।
+
 **একবারের কাজ: নিরাপদ GitHub token বানানো**
 1. GitHub → উপরে ডানদিকে ছবি → **Settings** → একদম নিচে **Developer settings**
 2. **Personal access tokens → Fine-grained tokens → Generate new token**

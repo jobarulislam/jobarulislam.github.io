@@ -437,3 +437,4 @@ h1 { font-size: clamp(40px, 6vw, 62px); margin: 4px 0 10px; letter-spacing: -.02
 .blog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
 .blog-head .btn { margin-bottom: 22px; }
 .owner-only[hidden] { display: none; }
+.ed-alt { margin-top: 0; }

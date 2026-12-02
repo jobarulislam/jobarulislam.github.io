@@ -6,11 +6,12 @@ noindex: true
 editor: true
 sitemap: false
 ---
-<section class="wrap editor-page">
+<section class="wrap editor-page" data-login="{{ site.writer_login }}">
   <div class="ed-head">
     <h2><span class="num">✍</span> Write</h2>
     <div class="ed-conn">
       <span class="ed-status" id="edStatus"><i></i> Not connected</span>
+      <button class="ed-link ed-alt" id="edUseToken" type="button" hidden>Use a token instead</button>
       <button class="btn" id="edConnectBtn" type="button">Connect GitHub</button>
     </div>
   </div>
