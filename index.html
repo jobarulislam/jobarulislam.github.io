@@ -137,17 +137,23 @@ layout: default
   <h2><span class="num">04</span> Skills &amp; certifications</h2>
   <div class="toolbox">
     {% for g in site.data.skills %}
-    <div class="tool"><h4>{{ g.group }}</h4><div class="tags">{% for s in g.items %}<span>{{ s }}</span>{% endfor %}</div></div>
+    <div class="tool">
+      <h4>{{ g.group }}<span class="tool-count">{{ g.items.size }}</span></h4>
+      <div class="tags">{% for s in g.items %}<span>{{ s }}</span>{% endfor %}</div>
+    </div>
     {% endfor %}
   </div>
   <h3 class="sub-h">Certifications</h3>
   <div class="certs">
     {% for c in site.data.certifications %}
-    <div class="cert{% if c.name contains 'in progress' %} pending{% endif %}">
+    {% assign pending = false %}{% if c.name contains 'in progress' %}{% assign pending = true %}{% endif %}
+    <div class="cert{% if pending %} pending{% endif %}">
       <span class="cert-icon">{{ c.icon | default: "🏅" }}</span>
-      <div>
-        <b>{{ c.name }}</b>
+      <div class="cert-body">
+        <b>{{ c.name | remove: " (in progress)" }}</b>
+        {% if pending %}<span class="badge b-yellow cert-status">In progress</span>{% endif %}
         <small>{{ c.issuer }}</small>
+        {% if c.note and c.note != "" %}<small class="cert-note">{{ c.note }}</small>{% endif %}
         {% if c.link and c.link != "" %}<a class="verify" href="{{ c.link }}" target="_blank" rel="noopener">Verify ↗</a>{% endif %}
       </div>
     </div>

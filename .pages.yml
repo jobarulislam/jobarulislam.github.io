@@ -187,6 +187,7 @@ content:
       - { name: icon, label: Emoji, type: string, default: "🏅" }
       - { name: name, label: Certificate, type: string, required: true }
       - { name: issuer, label: Issuer, type: string }
+      - { name: note, label: "Extra detail (optional, e.g. modules completed)", type: string }
       - { name: link, label: Certificate link (optional), type: string }
 
   - name: skills
