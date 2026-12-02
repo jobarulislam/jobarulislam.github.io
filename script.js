@@ -193,6 +193,18 @@ $$("main section").forEach(s => {
 });
 if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "/blog/"));
 
+// ---- Copy email button ----
+$$(".mail-copy").forEach(btn => btn.addEventListener("click", async () => {
+  const text = btn.dataset.copy;
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove();
+  }
+  btn.textContent = "Copied ✓"; btn.classList.add("done");
+  setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1800);
+}));
+
 // ---- In-page report viewer (PDF.js, loaded only when needed) ----
 (function reportViewer() {
   const box = $("#reportViewer");

@@ -263,5 +263,9 @@ layout: default
     <a class="btn primary" href="mailto:{{ p.email }}">Email me</a>
     {% for s in p.socials %}<a class="btn" href="{{ s.url }}" target="_blank">{{ s.label }}</a>{% endfor %}
   </div>
-  <p class="mail">{{ p.email }}</p>
+  <div class="mail-pill">
+    <span class="mail-ico" aria-hidden="true">✉</span>
+    <a href="mailto:{{ p.email }}">{{ p.email }}</a>
+    <button class="mail-copy" type="button" data-copy="{{ p.email }}" aria-label="Copy email address">Copy</button>
+  </div>
 </section>
