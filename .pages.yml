@@ -65,6 +65,13 @@ content:
       - { name: description, label: Description, type: text }
       - { name: tech, label: "Tools / tech (e.g. Nmap · Burp Suite)", type: string }
       - { name: image, label: Screenshot (optional, replaces emoji), type: image }
+      - name: reports
+        label: Reports (open in a popup on the site)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Button text, type: string }
+          - { name: file, label: PDF file, type: file, options: { extensions: [pdf] } }
       - name: links
         label: Links
         type: object

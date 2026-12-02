@@ -193,6 +193,122 @@ $$("main section").forEach(s => {
 });
 if (location.pathname.startsWith("/blog")) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "/blog/"));
 
+// ---- In-page report viewer (PDF.js, loaded only when needed) ----
+(function reportViewer() {
+  const box = $("#reportViewer");
+  if (!box) return;
+  const body = $("#rvBody"), titleEl = $("#rvTitle"), pagesEl = $("#rvPages"), dl = $("#rvDownload");
+  const CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  let libPromise = null, doc = null, io = null, lastFocus = null, token = 0, urls = [];
+
+  function loadLib() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (!libPromise) libPromise = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = CDN + "pdf.min.js";
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + "pdf.worker.min.js"; res(window.pdfjsLib); };
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return libPromise;
+  }
+
+  async function open(file, title, push = true) {
+    const my = ++token;
+    lastFocus = document.activeElement;
+    titleEl.textContent = title || "Report";
+    pagesEl.textContent = "";
+    dl.href = file;
+    body.innerHTML = '<p class="rv-msg">Loading report…</p>';
+    box.hidden = false;
+    document.documentElement.classList.add("rv-open");
+    $("#rvClose").focus();
+    if (push) history.pushState({ report: file }, "", "#report=" + encodeURIComponent(file.split("/").pop().replace(/\.pdf$/, "")));
+    try {
+      const lib = await loadLib();
+      const pdf = await lib.getDocument(file).promise;
+      if (my !== token) { pdf.destroy(); return; }
+      doc = pdf;
+      pagesEl.textContent = pdf.numPages + (pdf.numPages === 1 ? " page" : " pages");
+      body.innerHTML = "";
+      const first = await pdf.getPage(1);
+      const v1 = first.getViewport({ scale: 1 });
+      const holders = [];
+      for (let n = 1; n <= pdf.numPages; n++) {
+        const d = document.createElement("div");
+        d.className = "rv-page"; d.dataset.n = n;
+        d.style.aspectRatio = v1.width + " / " + v1.height;
+        d.innerHTML = '<span class="rv-num">' + n + "</span>";
+        body.appendChild(d); holders.push(d);
+      }
+      io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = "1"; render(e.target, my); }
+      }), { root: body, rootMargin: "800px 0px" });
+      holders.forEach(h => io.observe(h));
+    } catch (err) {
+      if (my !== token) return;
+      body.innerHTML = '<p class="rv-msg">This report could not be shown here. <a href="' + file + '" target="_blank" rel="noopener">Open the PDF directly ↗</a></p>';
+    }
+  }
+
+  async function render(holder, my) {
+    if (!doc || my !== token) return;
+    const page = await doc.getPage(+holder.dataset.n);
+    const base = page.getViewport({ scale: 1 });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = (holder.clientWidth / base.width) * dpr;
+    const vp = page.getViewport({ scale });
+    const c = document.createElement("canvas");
+    c.width = vp.width; c.height = vp.height;
+    holder.style.aspectRatio = base.width + " / " + base.height;
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    if (my !== token) return;
+    // Convert to an image: lighter on memory and paints reliably on every browser
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
+    if (my !== token || !blob) return;
+    const img = new Image();
+    img.alt = "Page " + holder.dataset.n;
+    img.src = URL.createObjectURL(blob);
+    urls.push(img.src);
+    holder.innerHTML = ""; holder.appendChild(img);
+    c.width = c.height = 0;
+  }
+
+  function close(fromPop = false) {
+    if (box.hidden) return;
+    token++;
+    if (io) { io.disconnect(); io = null; }
+    if (doc) { doc.destroy(); doc = null; }
+    urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+    box.hidden = true; body.innerHTML = "";
+    document.documentElement.classList.remove("rv-open");
+    if (!fromPop && location.hash.startsWith("#report=")) history.back();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-report]");
+    if (!a) return;
+    e.preventDefault();
+    open(a.dataset.report, a.dataset.title);
+  });
+  $("#rvClose").onclick = () => close();
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  addEventListener("popstate", () => {
+    if (location.hash.startsWith("#report=")) {
+      const slug = decodeURIComponent(location.hash.slice(8));
+      const a = $(`[data-report$="/${slug}.pdf"]`);
+      if (a) open(a.dataset.report, a.dataset.title, false);
+    } else close(true);
+  });
+  if (location.hash.startsWith("#report=")) {
+    const slug = decodeURIComponent(location.hash.slice(8));
+    const a = $(`[data-report$="/${slug}.pdf"]`);
+    if (a) open(a.dataset.report, a.dataset.title, false);
+  }
+})();
+
 // ---- Live GitHub activity (public API, no token needed) ----
 (async function ghActivity() {
   const box = $("#ghActivity");

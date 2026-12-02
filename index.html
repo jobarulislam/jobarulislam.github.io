@@ -111,7 +111,8 @@ layout: default
       <div class="p-head">{% unless pr.image and pr.image != "" %}<span class="p-icon">{{ pr.icon | default: "🧩" }}</span>{% endunless %}<h3>{{ pr.title }}</h3></div>
       <p>{{ pr.description }}</p>
       {% if pr.tech and pr.tech != "" %}<p class="meta">{{ pr.tech }}</p>{% endif %}
-      {% if pr.links.size > 0 %}<span class="links">{% for l in pr.links %}<a class="link" href="{{ l.url }}" target="_blank">{{ l.label }} →</a>{% endfor %}</span>{% endif %}
+      {% if pr.reports.size > 0 %}<div class="report-btns">{% for r in pr.reports %}<a class="report-btn" href="{{ r.file }}" data-report="{{ r.file }}" data-title="{{ pr.title | escape }} · {{ r.label | escape }}">📄 {{ r.label }}</a>{% endfor %}</div>{% endif %}
+      {% if pr.links.size > 0 %}<span class="links">{% for l in pr.links %}<a class="link" href="{{ l.url }}" target="_blank">{% if l.label == "GitHub" and pr.reports.size > 0 %}Source on GitHub{% else %}{{ l.label }}{% endif %} →</a>{% endfor %}</span>{% endif %}
     </article>
     {% endfor %}
   </div>

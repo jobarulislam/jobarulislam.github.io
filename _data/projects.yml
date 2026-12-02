@@ -1,35 +1,42 @@
-- title: Network Pen-Testing Lab
-  icon: "🧨"
-  category: sec
-  description: Exploited Telnet, FTP and SSH on Metasploitable2; performed sniffing and man-in-the-middle attacks.
-  tech: Nmap · Hydra · Bettercap · Metasploit
-  image: ""
-  links:
-    - { label: View report, url: "https://drive.google.com/drive/folders/1bfmuQxHG0j2C5mU7z7vWp5gSOYEB_NN8" }
 - title: Penetration Test Report (CEH)
   icon: "📝"
   category: sec
-  description: A structured penetration test report with findings, risk ratings and remediation steps, written for the CEH course.
-  tech: Reporting · Risk assessment
+  description: A full penetration test report for a simulated engagement against MegaCorp One, a practice target, with findings, risk ratings and remediation steps. Written for the CEH course.
+  tech: Recon · Scanning · Exploitation · Reporting
   image: ""
+  reports:
+    - { label: Read report, file: /reports/ceh-penetration-test-report.pdf }
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/PENETRATION_TEST_REPORT_CEH_1" }
+- title: Network Pen-Testing Lab
+  icon: "🧨"
+  category: sec
+  description: Exploited Telnet, FTP and SSH on Metasploitable2 in a home lab; performed sniffing and man-in-the-middle attacks.
+  tech: Nmap · Hydra · Bettercap · Metasploit
+  image: ""
+  reports: []
+  links: []
 - title: "Web App Exploitation: bWAPP & DVWA"
   icon: "🕸️"
   category: sec
-  description: Exploited SQL Injection, XSS and other web flaws with Burp Suite, and reported the fixes.
+  description: Exploited SQL Injection, XSS and other web flaws in deliberately vulnerable apps with Burp Suite, and documented the fixes.
   tech: Burp Suite · SQLi · XSS
   image: ""
+  reports:
+    - { label: bWAPP report, file: /reports/bwapp-exploitation-report.pdf }
+    - { label: SQLi report, file: /reports/dvwa-sql-injection-report.pdf }
+    - { label: Stored XSS, file: /reports/dvwa-xss-stored-report.pdf }
+    - { label: Reflected XSS, file: /reports/dvwa-xss-reflected-report.pdf }
   links:
-    - { label: bWAPP, url: "https://github.com/jobarulislam/Exploit2_web_application-_PENETRATION_TEST_REPORT-" }
-    - { label: SQLi, url: "https://github.com/jobarulislam/SQL-Injection-Attacks-on-DVWA" }
-    - { label: XSS, url: "https://github.com/jobarulislam/Cross-Site-Scripting-XSS-vulnerabilities" }
+    - { label: GitHub, url: "https://github.com/jobarulislam/SQL-Injection-Attacks-on-DVWA" }
 - title: Website Vulnerability Scanning
   icon: "🔎"
   category: sec
   description: Scanned a web server with Nikto to find misconfigurations and outdated components, with a written report.
   tech: Nikto · Web server security
   image: ""
+  reports:
+    - { label: Read report, file: /reports/nikto-vulnerability-scan-report.pdf }
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/Website-Vulnerability-Scanning-by-nikto" }
 - title: Social Engineering with BeEF
@@ -38,23 +45,27 @@
   description: Demonstrated browser-hooking social engineering attacks in an isolated lab using the Browser Exploitation Framework.
   tech: BeEF · Social engineering
   image: ""
+  reports:
+    - { label: Read report, file: /reports/beef-social-engineering-report.pdf }
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/use-of-BeEF" }
-- title: "Recon & Information Gathering"
+- title: "Kali Linux Tools Walkthrough"
   icon: "🗺️"
   category: sec
-  description: Mapped open ports, DNS records, IP ranges and subdomains of a target, plus a Kali tools walkthrough.
-  tech: Nmap · Whois · DNSenum · Dorking
+  description: Hands-on walkthrough of reconnaissance and information-gathering tools in Kali Linux, with commands and screenshots.
+  tech: Nmap · Whois · DNSenum · OSINT
   image: ""
+  reports:
+    - { label: Read walkthrough, file: /reports/kali-tools-walkthrough.pdf }
   links:
-    - { label: Recon, url: "https://drive.google.com/drive/folders/1Uo4kLSw7jEkouULMwdvaXEwk8CnqBIcv" }
-    - { label: Kali tools, url: "https://github.com/jobarulislam/Use-of-kali-tools" }
+    - { label: GitHub, url: "https://github.com/jobarulislam/Use-of-kali-tools" }
 - title: SmartParkX
   icon: "🅿️"
   category: iot
   description: IoT smart parking with RFID gate entry, infrared slot detection and a live web dashboard. Team project, paper accepted at IEEE COMPAS 2025.
   tech: Arduino Mega · ESP8266 · RFID · IR sensors
   image: ""
+  reports: []
   links: []
 - title: SoilSyncX
   icon: "🌱"
@@ -62,6 +73,8 @@
   description: Smart irrigation that senses soil moisture, rain and water level, and runs the pump automatically or from a web dashboard.
   tech: Arduino Uno · ESP8266 · Sensors
   image: ""
+  reports:
+    - { label: Read project report, file: /reports/soilsyncx-report.pdf }
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/SoilSyncX" }
 - title: CNN Image Classification
@@ -70,6 +83,7 @@
   description: Built and trained a convolutional neural network for image classification.
   tech: Python · Jupyter · Deep Learning
   image: ""
+  reports: []
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/CVPR_ASSIGNMENT_CNN_22-49971-3" }
 - title: Amazon Clone
@@ -78,6 +92,7 @@
   description: E-commerce front-end with product listing and a working cart in vanilla JavaScript.
   tech: HTML · CSS · JavaScript
   image: ""
+  reports: []
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/Amazon_clone_project" }
 - title: Web Technologies Team Project
@@ -86,6 +101,7 @@
   description: A database-driven web application built as a team with Git/GitHub.
   tech: PHP · MySQL · JavaScript
   image: ""
+  reports: []
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/WebTech_Summer25-26_Group_2" }
 - title: T-Rex Run Game
@@ -94,5 +110,6 @@
   description: "The classic offline dino game rebuilt in Python with Pygame: jumping physics, obstacles and graphics."
   tech: Python · Pygame
   image: ""
+  reports: []
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/T_REX_RUN" }

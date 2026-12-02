@@ -8,7 +8,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ seo_title | strip }}</title>
   <meta name="description" content="{{ seo_desc | strip | escape }}">
@@ -99,6 +99,18 @@
     <p>© <span id="year"></span> {{ p.name }} · Dhaka, Bangladesh</p>
     <p class="hint">Tip: the terminal on the home page is interactive, and the theme button has a third mode.</p>
   </footer>
+
+  <div class="rv" id="reportViewer" hidden role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+    <div class="rv-panel">
+      <div class="rv-bar">
+        <b id="rvTitle">Report</b>
+        <span class="rv-pages" id="rvPages"></span>
+        <a class="rv-btn" id="rvDownload" href="#" download>Download PDF</a>
+        <button class="rv-close" id="rvClose" type="button" aria-label="Close report">✕</button>
+      </div>
+      <div class="rv-body" id="rvBody"></div>
+    </div>
+  </div>
 
   <div id="lightbox" class="lightbox" hidden>
     <button class="lb-close" aria-label="Close">✕</button>
