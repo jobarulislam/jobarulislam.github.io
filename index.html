@@ -65,7 +65,7 @@ layout: default
 <!-- RESEARCH & PUBLICATIONS -->
 <section id="research" class="wrap">
   <h2><span class="num">02</span> Research &amp; publications</h2>
-  <div class="cards">
+  <div class="cards research-cards">
     {% for r in site.data.research %}
     <article class="card{% if r.wide %} wide{% endif %}">
       <div class="badges"><span class="badge b-{{ r.color | default: 'blue' }}">{{ r.status }}</span>{% if r.role and r.role != "" %}<span class="badge b-plain">{{ r.role }}</span>{% endif %}</div>
@@ -208,7 +208,7 @@ layout: default
       <div class="card highlights">
         <h3>Highlights</h3>
         <ul>
-          {% for a in wins %}
+          {% for a in wins limit: 3 %}
           <li><b>{{ a.title }}</b><span class="date">{{ a.date | date: "%b %Y" }}</span>
             {% if a.description and a.description != "" %}<small>{{ a.description }}</small>{% endif %}
             {% if a.image and a.image != "" %}<img class="win-img zoomable" src="{{ a.image }}" alt="{{ a.title }}" loading="lazy">{% endif %}</li>

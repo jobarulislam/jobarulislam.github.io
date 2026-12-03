@@ -3,7 +3,7 @@
 {% if page.title %}{% capture seo_title %}{{ page.title }} · {{ p.name }}{% endcapture %}{% else %}{% capture seo_title %}{{ p.name }} | Cybersecurity & Networking · AIUB{% endcapture %}{% endif %}
 {% if page.description %}{% assign seo_desc = page.description %}{% else %}{% capture seo_desc %}{{ p.name }} (Jobarul Islam) is a final-year CSE student at American International University-Bangladesh (AIUB) majoring in Cybersecurity & Networking: ethical hacking, penetration testing reports, competitive programming and published research.{% endcapture %}{% endif %}
 {% capture canonical %}{{ site.url }}{{ page.url | replace: 'index.html', '' }}{% endcapture %}
-{% if page.cover and page.cover != "" %}{% capture seo_img %}{{ site.url }}{{ page.cover }}{% endcapture %}{% else %}{% capture seo_img %}{{ site.url }}{{ p.photo }}{% endcapture %}{% endif %}
+{% if page.cover and page.cover != "" %}{% capture seo_img %}{{ site.url }}{{ page.cover }}{% endcapture %}{% else %}{% capture seo_img %}{{ site.url }}/og-card.png{% endcapture %}{% endif %}
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -21,7 +21,10 @@
   <meta property="og:description" content="{{ seo_desc | strip | escape }}">
   <meta property="og:url" content="{{ canonical | strip }}">
   <meta property="og:image" content="{{ seo_img | strip }}">
-  <meta name="twitter:card" content="summary">
+  {% unless page.cover and page.cover != "" %}<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">{% endunless %}
+  <meta property="og:image:alt" content="{{ p.name }}, {{ p.roles | first }}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ seo_title | strip | escape }}">
   <meta name="twitter:description" content="{{ seo_desc | strip | escape }}">
   <meta name="twitter:image" content="{{ seo_img | strip }}">

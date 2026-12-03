@@ -438,3 +438,7 @@ h1 { font-size: clamp(40px, 6vw, 62px); margin: 4px 0 10px; letter-spacing: -.02
 .blog-head .btn { margin-bottom: 22px; }
 .owner-only[hidden] { display: none; }
 .ed-alt { margin-top: 0; }
+
+/* Research: two even columns so the second row has no empty slot */
+.research-cards { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .research-cards { grid-template-columns: 1fr; } }
