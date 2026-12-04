@@ -411,14 +411,18 @@ $$(".mail-copy").forEach(btn => btn.addEventListener("click", async () => {
     return Math.floor(d / 365) + " years ago";
   };
   try {
-    const r = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=12`);
+    const r = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=40`);
     if (!r.ok) return;
-    const repos = (await r.json()).filter(x => !x.fork && x.name !== `${user}.github.io`).slice(0, 4);
+    // Only repos that are presentable: own, not archived, and with a description written on GitHub.
+    const repos = (await r.json()).filter(x => !x.fork && !x.archived && x.description && x.description.trim() &&
+      x.name !== `${user}.github.io`).slice(0, 4);
     if (!repos.length) return;
+    const lang = l => (l === "Hack" ? "PHP" : l);   // GitHub labels some PHP files as "Hack"
     $("#ghList").innerHTML = repos.map(x => `
       <a class="gh-item" href="${x.html_url}" target="_blank" rel="noopener">
         <b>${esc(x.name.replace(/[_-]+/g, " "))}</b>
-        <small>${x.language ? esc(x.language) + " · " : ""}updated ${ago(x.pushed_at)}</small>
+        <span class="gh-desc">${esc(x.description.trim())}</span>
+        <small>${x.language ? esc(lang(x.language)) + " · " : ""}updated ${ago(x.pushed_at)}</small>
       </a>`).join("");
     box.hidden = false;
   } catch (e) { /* stay hidden if GitHub is unreachable */ }
