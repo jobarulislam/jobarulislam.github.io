@@ -1,6 +1,6 @@
 <!doctype html>
 {% assign p = site.data.profile %}
-{% if page.title %}{% capture seo_title %}{{ page.title }} · {{ p.name }}{% endcapture %}{% else %}{% capture seo_title %}{{ p.name }} | Cybersecurity & Networking · AIUB{% endcapture %}{% endif %}
+{% if page.title %}{% capture seo_title %}{{ page.title }} · {{ p.name }}{% endcapture %}{% else %}{% capture seo_title %}{{ p.name }} – Cybersecurity & Networking Portfolio · AIUB{% endcapture %}{% endif %}
 {% if page.description %}{% assign seo_desc = page.description %}{% else %}{% capture seo_desc %}{{ p.name }} (Jobarul Islam) is a final-year CSE student at American International University-Bangladesh (AIUB) majoring in Cybersecurity & Networking: ethical hacking, penetration testing reports, competitive programming and published research.{% endcapture %}{% endif %}
 {% capture canonical %}{{ site.url }}{{ page.url | replace: 'index.html', '' }}{% endcapture %}
 {% if page.cover and page.cover != "" %}{% capture seo_img %}{{ site.url }}{{ page.cover }}{% endcapture %}{% else %}{% capture seo_img %}{{ site.url }}/og-card.png{% endcapture %}{% endif %}
@@ -72,8 +72,13 @@
       {
         "@type": "BlogPosting",
         "headline": {{ page.title | jsonify }},
+        "description": {{ seo_desc | strip | jsonify }},
+        "image": "{{ seo_img | strip }}",
         "datePublished": "{{ page.date | date_to_xmlschema }}",
+        "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
         "author": { "@id": "{{ site.url }}/#person" },
+        "publisher": { "@id": "{{ site.url }}/#person" },
+        "mainEntityOfPage": "{{ canonical | strip }}",
         "url": "{{ canonical | strip }}"
       }{% endif %}
     ]
