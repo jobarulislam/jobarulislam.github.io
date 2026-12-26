@@ -105,7 +105,7 @@ if (term) {
 // ---- Project filters (hide buttons for empty categories) ----
 const projs = $$(".proj");
 const showMore = $("#showMore");
-const VISIBLE = 6;
+const VISIBLE = matchMedia("(max-width: 640px)").matches ? 4 : 6;
 function collapse(on) {
   projs.forEach((p, i) => p.classList.toggle("collapsed", on && i >= VISIBLE));
   if (showMore) showMore.hidden = !on || projs.length <= VISIBLE;

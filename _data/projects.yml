@@ -3,7 +3,8 @@
   category: sec
   description: A full penetration test report for a simulated engagement against MegaCorp One, a practice target, with findings, risk ratings and remediation steps. Written for the CEH course.
   tech: Recon · Scanning · Exploitation · Reporting
-  image: ""
+  image: /images/projects/ceh-recon.jpg
+  image_alt: "Search results found during reconnaissance of the practice target MegaCorp One"
   reports:
     - { label: Read report, file: /reports/ceh-penetration-test-report.pdf }
   links:
@@ -13,7 +14,8 @@
   category: sec
   description: In an isolated lab, scanned a Metasploitable2 host, exploited its exposed VNC service (port 5900) with Metasploit, and documented the risk and remediation.
   tech: Nmap · Metasploit · VNC · Kali Linux
-  image: ""
+  image: /images/projects/metasploit-vnc.jpg
+  image_alt: "Metasploit session connecting to the VNC service on Metasploitable2"
   reports:
     - { label: Read lab section, file: /reports/ceh-penetration-test-report.pdf, page: 7 }
   links: []
@@ -22,7 +24,8 @@
   category: sec
   description: Exploited SQL Injection, XSS and other web flaws in deliberately vulnerable apps with Burp Suite, and documented the fixes.
   tech: Burp Suite · SQLi · XSS
-  image: ""
+  image: /images/projects/dvwa-sqli.jpg
+  image_alt: "SQL injection listing every user in DVWA"
   reports:
     - { label: bWAPP report, file: /reports/bwapp-exploitation-report.pdf }
     - { label: SQLi report, file: /reports/dvwa-sql-injection-report.pdf }
@@ -35,7 +38,8 @@
   category: sec
   description: Scanned a web server with Nikto to find misconfigurations and outdated components, with a written report.
   tech: Nikto · Web server security
-  image: ""
+  image: /images/projects/nikto-scan.jpg
+  image_alt: "Nikto scan output in the terminal"
   reports:
     - { label: Read report, file: /reports/nikto-vulnerability-scan-report.pdf }
   links:
@@ -45,11 +49,23 @@
   category: sec
   description: Demonstrated browser-hooking social engineering attacks in an isolated lab using the Browser Exploitation Framework.
   tech: BeEF · Social engineering
-  image: ""
+  image: /images/projects/beef-panel.jpg
+  image_alt: "BeEF control panel with a hooked lab browser"
   reports:
     - { label: Read report, file: /reports/beef-social-engineering-report.pdf }
   links:
     - { label: GitHub, url: "https://github.com/jobarulislam/use-of-BeEF" }
+- title: SoilSyncX
+  icon: "🌱"
+  category: iot
+  description: Smart irrigation that senses soil moisture, rain and water level, and runs the pump automatically or from a web dashboard.
+  tech: Arduino Uno · ESP8266 · Sensors
+  image: /images/projects/soilsyncx-hardware.jpg
+  image_alt: "SoilSyncX hardware: Arduino Uno, ESP8266, sensors and pump"
+  reports:
+    - { label: Read project report, file: /reports/soilsyncx-report.pdf }
+  links:
+    - { label: GitHub, url: "https://github.com/jobarulislam/SoilSyncX" }
 - title: "Kali Linux Tools Walkthrough"
   icon: "🗺️"
   category: sec
@@ -68,16 +84,6 @@
   image: ""
   reports: []
   links: []
-- title: SoilSyncX
-  icon: "🌱"
-  category: iot
-  description: Smart irrigation that senses soil moisture, rain and water level, and runs the pump automatically or from a web dashboard.
-  tech: Arduino Uno · ESP8266 · Sensors
-  image: ""
-  reports:
-    - { label: Read project report, file: /reports/soilsyncx-report.pdf }
-  links:
-    - { label: GitHub, url: "https://github.com/jobarulislam/SoilSyncX" }
 - title: CNN Image Classification
   icon: "🧠"
   category: dev

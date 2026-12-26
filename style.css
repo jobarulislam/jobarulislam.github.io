@@ -443,3 +443,23 @@ h1 { font-size: clamp(40px, 6vw, 62px); margin: 4px 0 10px; letter-spacing: -.02
 .research-cards { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 760px) { .research-cards { grid-template-columns: 1fr; } }
 .gh-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 2px 0 4px; }
+
+/* Foldable details (research, citations, CP course) */
+.fold summary { cursor: pointer; list-style: none; font: 600 14.5px var(--head); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 0; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::before { content: "▸"; color: var(--accent); transition: transform .2s; }
+.fold[open] > summary::before { transform: rotate(90deg); }
+.fold[open] > summary { margin-bottom: 8px; }
+.card .fold { margin-top: 10px; }
+.pubs-fold { margin-top: 20px; padding: 12px 22px; }
+.cp-main .fold { margin-top: 0; }
+.cp-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cp-pills a { font: 500 14px var(--sans); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+.cp-pills a:hover { border-color: var(--accent); }
+.p-img { height: auto; object-position: top; }
+
+/* Phones: shorter home page (Highlights repeats the timeline, Recent updates repeats Latest) */
+@media (max-width: 640px) {
+  .highlights, .focus .mini-list, .focus .tags + h3 { display: none; }
+  .gh-item:nth-child(n+3) { display: none; }
+}

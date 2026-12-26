@@ -70,14 +70,16 @@ layout: default
     <article class="card{% if r.wide %} wide{% endif %}">
       <div class="badges"><span class="badge b-{{ r.color | default: 'blue' }}">{{ r.status }}</span>{% if r.role and r.role != "" %}<span class="badge b-plain">{{ r.role }}</span>{% endif %}</div>
       <h3>{{ r.title }}</h3>
-      <div class="md">{{ r.description | markdownify }}</div>
+      {% if r.summary and r.summary != "" %}<p>{{ r.summary }}</p>
+      <details class="fold"><summary>Details and results</summary><div class="md">{{ r.description | markdownify }}</div></details>
+      {% else %}<div class="md">{{ r.description | markdownify }}</div>{% endif %}
       {% if r.tags and r.tags != "" %}<p class="meta">{{ r.tags }}</p>{% endif %}
       {% if r.link and r.link != "" %}<a class="link" href="{{ r.link }}" target="_blank">Read more →</a>{% endif %}
     </article>
     {% endfor %}
   </div>
 
-  <h3 class="sub-h">Publications</h3>
+  <details class="fold card pubs-fold"><summary>Full citations ({{ site.data.publications.size }})</summary>
   <ol class="pubs">
     {% for pub in site.data.publications %}
     <li>{{ pub.citation | markdownify | remove: "<p>" | remove: "</p>" }}
@@ -85,6 +87,7 @@ layout: default
       {% if pub.link and pub.link != "" %}<a class="link" href="{{ pub.link }}" target="_blank">Paper →</a>{% endif %}</li>
     {% endfor %}
   </ol>
+  </details>
   {% if site.data.conferences.size > 0 %}
   <div class="confs">
     {% for c in site.data.conferences %}
@@ -107,7 +110,7 @@ layout: default
   <div class="cards" id="project-grid">
     {% for pr in site.data.projects %}
     <article class="card proj" data-cat="{{ pr.category }}">
-      {% if pr.image and pr.image != "" %}<img class="p-img" src="{{ pr.image }}" alt="{{ pr.title }}" loading="lazy">{% endif %}
+      {% if pr.image and pr.image != "" %}<img class="p-img" src="{{ pr.image }}" alt="{{ pr.image_alt | default: pr.title | escape }}" width="720" height="405" loading="lazy">{% endif %}
       <div class="p-head">{% unless pr.image and pr.image != "" %}<span class="p-icon">{{ pr.icon | default: "🧩" }}</span>{% endunless %}<h3>{{ pr.title }}</h3></div>
       <p>{{ pr.description }}</p>
       {% if pr.tech and pr.tech != "" %}<p class="meta">{{ pr.tech }}</p>{% endif %}
@@ -165,24 +168,21 @@ layout: default
 {% assign cp = site.data.cp %}
 <section id="cp" class="wrap">
   <h2><span class="num">05</span> Competitive programming</h2>
-  <div class="cp-grid">
-    <div class="card cp-main">
-      {% if cp.solved and cp.solved > 0 %}
-      <div class="solved">
-        <b>{{ cp.solved }}+</b>
-        <div><span>{{ cp.solved_note }}</span>
-          <small>Since {{ cp.solved_since }}{% if cp.solved_updated %} · count updated {{ cp.solved_updated | date: "%b %-d, %Y" }}{% endif %}{% if cp.submissions_url and cp.submissions_url != "" %} · <a href="{{ cp.submissions_url }}" target="_blank" rel="noopener">see every submission ↗</a>{% endif %}</small></div>
-      </div>
-      {% endif %}
-      <h3>{{ cp.course }} <span class="badge b-yellow">{{ cp.course_status }}</span></h3>
+  <div class="card cp-main">
+    {% if cp.solved and cp.solved > 0 %}
+    <div class="solved">
+      <b>{{ cp.solved }}+</b>
+      <div><span>{{ cp.solved_note }}</span>
+        <small>Since {{ cp.solved_since }}{% if cp.solved_updated %} · count updated {{ cp.solved_updated | date: "%b %-d, %Y" }}{% endif %}{% if cp.submissions_url and cp.submissions_url != "" %} · <a href="{{ cp.submissions_url }}" target="_blank" rel="noopener">see every submission ↗</a>{% endif %}</small></div>
+    </div>
+    {% endif %}
+    <details class="fold"><summary>{{ cp.course }} <span class="badge b-yellow">{{ cp.course_status }}</span></summary>
       <div class="progress">{% for s in cp.steps %}<div class="step {{ s.state }}">{{ s.label }}</div>{% endfor %}</div>
       <p>{{ cp.course_text }}</p>
       {% if cp.course_link and cp.course_link != "" %}<a class="link" href="{{ cp.course_link }}" target="_blank">Practice code on GitHub →</a>{% endif %}
-    </div>
-    <div class="cp-links">
-      {% for pf in cp.profiles %}
-      <a class="cp-link" href="{{ pf.url }}" target="_blank"><span>{{ pf.icon }}</span><b>{{ pf.name }}</b><small>{{ pf.handle }}</small></a>
-      {% endfor %}
+    </details>
+    <div class="cp-pills">
+      {% for pf in cp.profiles %}<a href="{{ pf.url }}" target="_blank" title="{{ pf.handle | escape }}">{{ pf.icon }} {{ pf.name }}</a>{% endfor %}
     </div>
   </div>
   <div class="gh-activity" id="ghActivity" data-user="jobarulislam" hidden>

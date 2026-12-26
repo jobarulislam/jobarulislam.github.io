@@ -12,8 +12,8 @@ cv: /cv.pdf
 photo_tags: []
 stats:
   - { value: 2, suffix: "", label: conference papers accepted }
-  - { value: 1, suffix: "", label: selected for oral presentation }
-  - { value: 12, suffix: "", label: projects with reports & code }
+  - { value: 8, suffix: "", label: security lab reports }
+  - { value: 12, suffix: "", label: security, IoT & software projects }
   - { value: 6, suffix: "", label: completed certifications }
 about: |
   I'm Md Jobarul Islam, a final-year Computer Science & Engineering student at **American International University-Bangladesh (AIUB)**, majoring in **Cybersecurity & Networking**. I completed the Certified Ethical Hacker (CEH) course at Creative IT Institute with grade A, and I practise reconnaissance, vulnerability scanning, penetration testing and web application security in lab environments, documented in written reports.

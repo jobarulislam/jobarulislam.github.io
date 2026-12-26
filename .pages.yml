@@ -65,6 +65,7 @@ content:
       - { name: description, label: Description, type: text }
       - { name: tech, label: "Tools / tech (e.g. Nmap · Burp Suite)", type: string }
       - { name: image, label: Screenshot (optional, replaces emoji), type: image }
+      - { name: image_alt, label: Screenshot description (optional), type: string }
       - name: reports
         label: Reports (open in a popup on the site)
         type: object
@@ -149,6 +150,7 @@ content:
         type: select
         options: { values: [green, yellow, blue] }
       - { name: wide, label: Full-width card, type: boolean }
+      - { name: summary, label: "Short summary (always visible)", type: text }
       - { name: description, label: Description, type: rich-text }
       - { name: tags, label: "Keywords (separate with ·)", type: string }
       - { name: link, label: Link (optional), type: string }
