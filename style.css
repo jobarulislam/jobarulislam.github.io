@@ -462,4 +462,5 @@ h1 { font-size: clamp(40px, 6vw, 62px); margin: 4px 0 10px; letter-spacing: -.02
 @media (max-width: 640px) {
   .highlights, .focus .mini-list, .focus .tags + h3 { display: none; }
   .gh-item:nth-child(n+3) { display: none; }
+  section { padding-top: 38px; padding-bottom: 38px; }
 }
