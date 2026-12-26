@@ -42,7 +42,7 @@ const script = [
   ["", "md-jobarul-islam  // CSE @ AIUB"],
   ["$ ", "cat major.txt"],
   ["", "Cybersecurity & Networking"],
-  ["$ ", "nmap -sV jobarul.github.io"],
+  ["$ ", "nmap -sV jobarulislam.github.io"],
   ["h", "PORT      STATE  SERVICE"],
   ["", "22/tcp    open   pentesting"],
   ["", "80/tcp    open   networking"],
